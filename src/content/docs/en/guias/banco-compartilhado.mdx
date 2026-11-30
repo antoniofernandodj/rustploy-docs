@@ -39,19 +39,20 @@ The list shows, per database, the project and the variable that receives the con
 `name → VARIABLE`, and **Copy** puts the full connection string on the clipboard. The whole value, password
 included, is never displayed.
 
-## From the consumer side
+## From the consumer side (on the project screen)
 
-The same setup can also be done **from the service that uses the database**. On any regular service, the
-**Databases** tab appears whenever a shared server exists (or when its project already uses one). It shows:
+The database belongs to the consumer **project** (the variable belongs to the project and applies to all of its
+services), so the same setup can also be done **on the project screen**, in the **Shared databases** tab. It
+shows:
 
 - **Shared databases of this project**: each database with the server it comes from (for example
   `rdo_itemize ← pg-central · infra`) and the variable that receives the connection string. Clicking the name
   shows the **URL** row with **Copy**; **Edit** and **✕** work as on the server side.
 - **Use a shared database**: pick the **server**, the database **name** and, optionally, the variable and the
-  limits, and click **Use shared database**. The consumer project is the service's own, so there is nothing
-  to pick.
+  limits, and click **Use shared database**. The consumer project is the one that is open. If there is no
+  shared server yet, the tab says so instead of showing the form.
 
-Since the variable belongs to the **project**, the same usage appears on all of its services.
+A service's **Databases** tab only exists on the shared server itself.
 
 ## Edit a database
 

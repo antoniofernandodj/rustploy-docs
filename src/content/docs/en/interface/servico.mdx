@@ -302,7 +302,9 @@ how to roll back and how to discard the old database, see [Migrate a database](/
 The tab appears on a **shared database server**. In **DATABASES (N)**, each row is a database with its own
 user, with **no access to the others**. It shows the database, the project that consumes it and the variable that
 receives the connection string. The red **×** **deletes the database and the user, with the data**: there is no way
-to recover it.
+to recover it. **Edit** changes the variable, the connection limit and the timeout without deleting data (see
+[edit a database](/en/guias/banco-compartilhado/#edit-a-database)). The same usage shows up, from the consumer side,
+in the **Shared databases** tab of the [project screen](/en/interface/projetos/).
 
 Clicking a database **name** opens the **URL** row with **Copy**: it puts the full connection string on the clipboard without displaying it.
 

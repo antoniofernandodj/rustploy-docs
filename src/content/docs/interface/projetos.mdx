@@ -1,6 +1,6 @@
 ---
 title: Projetos no app desktop
-description: Como listar, criar, abrir e editar projetos no app desktop do Rustploy, e usar as abas Serviços, Variáveis, Secrets e Jobs de um projeto.
+description: Como listar, criar, abrir e editar projetos no app desktop do Rustploy, e usar as abas Serviços, Variáveis, Secrets, Jobs, Ambientes e Bancos compartilhados de um projeto.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -57,7 +57,7 @@ vez que ela é necessária.
 ficam **Deploy** (mostra a ordem de todos os serviços e das dependências e, ao aceitar, enfileira tudo; veja [dependências](/guias/dependencias-e-religar/)), **+ Novo serviço** (abre o [assistente](/interface/novo-servico/)) e **Reordenar serviços**. O **nome** e a **descrição** do projeto ficam no
 cabeçalho e se editam no lugar: clique, digite e ele grava meio segundo depois da última tecla (não há botão Editar).
 
-Quatro abas:
+Seis abas:
 
 | Aba | O que tem |
 |---|---|
@@ -65,6 +65,8 @@ Quatro abas:
 | **Variáveis (N)** | as variáveis de ambiente do projeto |
 | **Secrets (N)** | os valores cifrados do projeto |
 | **Jobs (N)** | os [jobs](/guias/jobs/) do projeto |
+| **Ambientes** | os [ambientes](/guias/ambientes/) do projeto (cópias para teste, com promover e trazer) |
+| **Bancos compartilhados (N)** | os [databases de um banco compartilhado](/guias/banco-compartilhado/) que o projeto usa: ver a URL, editar, remover e usar um novo |
 
 O número entre parênteses é a contagem de itens de cada aba.
 

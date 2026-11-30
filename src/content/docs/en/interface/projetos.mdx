@@ -1,6 +1,6 @@
 ---
 title: Projects in the desktop app
-description: How to list, create, open and edit projects in the Rustploy desktop app, and use a project's Services, Variables, Secrets and Jobs tabs.
+description: How to list, create, open and edit projects in the Rustploy desktop app, and use a project's Services, Variables, Secrets, Jobs, Environments and Shared databases tabs.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -54,7 +54,7 @@ Confirm with **Create project**. Rustploy creates the project's Docker network t
 **Open ›** takes you to the project screen. At the top, **‹ Projects** returns to the list, and on the right are **Deploy** (shows the order of every service and dependency and, once accepted, queues them all; see [dependencies](/en/guias/dependencias-e-religar/)), **Reorder services**, **+ New service**
 (opens the [wizard](/en/interface/novo-servico/)). The project **name** and **description** sit in the header and are edited in place: click, type, and it saves half a second after the last keystroke (there is no Edit button).
 
-Four tabs:
+Six tabs:
 
 | Tab | What it has |
 |---|---|
@@ -62,6 +62,8 @@ Four tabs:
 | **Variables (N)** | the project's environment variables |
 | **Secrets (N)** | the project's encrypted values |
 | **Jobs (N)** | the project's [jobs](/en/guias/jobs/) |
+| **Environments** | the project's [environments](/en/guias/ambientes/) (copies for testing, with promote and bring) |
+| **Shared databases (N)** | the [shared-database databases](/en/guias/banco-compartilhado/) the project uses: see the URL, edit, remove and use a new one |
 
 The number in parentheses is each tab's item count.
 

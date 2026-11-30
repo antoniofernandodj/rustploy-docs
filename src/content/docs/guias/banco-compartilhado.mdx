@@ -40,20 +40,20 @@ A lista mostra, por database, o projeto e a variável que recebe a connection st
 `nome → VARIÁVEL`, e **Copiar** leva a connection string completa para a área de transferência. O valor
 inteiro, com a senha, nunca é exibido.
 
-## Pelo lado de quem usa
+## Pelo lado de quem usa (na tela do projeto)
 
-A mesma configuração também se faz **no serviço que usa o banco**. Em qualquer serviço comum, a aba
-**Databases** aparece sempre que existir um servidor compartilhado (ou quando o projeto dele já usa um).
-Ela mostra:
+O database pertence ao **projeto** consumidor (a variável é do projeto e vale para todos os serviços
+dele), então a mesma configuração também se faz **na tela do projeto**, na aba **Bancos
+compartilhados**. Ela mostra:
 
 - **Bancos compartilhados deste projeto**: cada database com o servidor de onde vem (por exemplo
   `rdo_itemize ← pg-central · infra`) e a variável que recebe a connection string. Clicar no nome mostra a
   linha **URL** com **Copiar**; **Editar** e **✕** funcionam como do lado do servidor.
 - **Usar um banco compartilhado**: escolha o **servidor**, o **nome** do database e, se quiser, a variável e os
-  limites, e clique em **Usar banco compartilhado**. O projeto consumidor é o do próprio serviço, então não
-  é preciso escolher.
+  limites, e clique em **Usar banco compartilhado**. O projeto consumidor é o que está aberto. Se ainda não
+  houver nenhum servidor compartilhado, a aba avisa no lugar do formulário.
 
-Como a variável é **do projeto**, o mesmo uso aparece em todos os serviços dele.
+A aba **Databases** de um serviço só existe no próprio servidor compartilhado.
 
 ## Editar um database
 
