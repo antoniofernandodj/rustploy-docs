@@ -1,9 +1,9 @@
 ---
 title: Protocol commands
-description: "Reference of the 170 Rustploy API commands (POST /api/rpc): name, fields, JSON example and whether the GUI or the web UI use them."
+description: "Reference of the 171 Rustploy API commands (POST /api/rpc): name, fields, JSON example and whether the GUI or the web UI use them."
 ---
 
-The whole Rustploy API goes through **one** endpoint, `POST /api/rpc`, which takes a JSON **command** and returns a **response**. This page lists the **170 commands**. The same list applies to the `rpc` tool of the [MCP](/en/agentes/ferramentas/).
+The whole Rustploy API goes through **one** endpoint, `POST /api/rpc`, which takes a JSON **command** and returns a **response**. This page lists the **171 commands**. The same list applies to the `rpc` tool of the [MCP](/en/agentes/ferramentas/).
 
 ## How to call
 
@@ -734,6 +734,18 @@ Removes the database + user from the server (**deletes the data**).
 | Field | Type |
 |---|---|
 | `id` | `String` |
+
+**Used by:** GUI and web UI.
+
+### ManagedDatabaseUpdate
+
+Edits a managed database without deleting data: renames the env var (removing the old one only where it still holds this connection string) and applies the connection limit / query timeout on the server.
+
+```json
+{"ManagedDatabaseUpdate":{…}}
+```
+
+The value is a `crate::domain::ManagedDatabaseUpdateReq`.
 
 **Used by:** GUI and web UI.
 

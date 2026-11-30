@@ -40,6 +40,36 @@ A lista mostra, por database, o projeto e a variável que recebe a connection st
 `nome → VARIÁVEL`, e **Copiar** leva a connection string completa para a área de transferência. O valor
 inteiro, com a senha, nunca é exibido.
 
+## Pelo lado de quem usa
+
+A mesma configuração também se faz **no serviço que usa o banco**. Em qualquer serviço comum, a aba
+**Databases** aparece sempre que existir um servidor compartilhado (ou quando o projeto dele já usa um).
+Ela mostra:
+
+- **Bancos compartilhados deste projeto**: cada database com o servidor de onde vem (por exemplo
+  `rdo_itemize ← pg-central · infra`) e a variável que recebe a connection string. Clicar no nome mostra a
+  linha **URL** com **Copiar**; **Editar** e **✕** funcionam como do lado do servidor.
+- **Usar um banco compartilhado**: escolha o **servidor**, o **nome** do database e, se quiser, a variável e os
+  limites, e clique em **Usar banco compartilhado**. O projeto consumidor é o do próprio serviço, então não
+  é preciso escolher.
+
+Como a variável é **do projeto**, o mesmo uso aparece em todos os serviços dele.
+
+## Editar um database
+
+O botão **Editar**, nas duas pontas, muda **sem apagar dados**:
+
+- a **env var**: a nova recebe a connection string e a antiga sai **só onde ainda tem a connection string
+  deste database** (um valor que alguém escreveu à mão por cima fica). Se a nova já existir no projeto, a
+  edição é recusada, a menos que você marque **Sobrescrever**;
+- o **limite de conexões** e o **timeout de query**, aplicados no servidor na hora (deixar o campo vazio tira
+  o limite). O servidor precisa estar no ar para isso;
+- **"Não mexer em env var (só o registro)"** muda só o nome que a tela mostra, sem tocar nas variáveis.
+
+O nome do database e o projeto consumidor não mudam: isso seria outro database.
+
+Depois de trocar a variável, **faça um novo deploy** dos serviços para a aplicação ler o nome novo.
+
 ## Isolamento
 
 Cada database tem um usuário **sem acesso aos demais**. O usuário de um é

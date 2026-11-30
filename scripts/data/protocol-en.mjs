@@ -25,6 +25,7 @@ export const DOCS = {
   ManagedDatabaseList: 'Managed databases of a shared server.',
   ManagedDatabaseCreate: 'Creates a database + user, authorizes the project and writes the env var into it.',
   ManagedDatabaseDelete: 'Removes the database + user from the server (**deletes the data**).',
+  ManagedDatabaseUpdate: 'Edits a managed database without deleting data: renames the env var (removing the old one only where it still holds this connection string) and applies the connection limit / query timeout on the server.',
   ManagedDatabaseListAll: 'All managed databases (from all servers).',
   MigrationStart: 'Starts the migration (runs in the background; follow it with `MigrationGet`).',
   MigrationRollback: 'Points the app back to the old database (env var + services).',

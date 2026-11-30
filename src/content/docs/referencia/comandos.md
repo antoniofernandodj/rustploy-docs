@@ -1,9 +1,9 @@
 ---
 title: Comandos do protocolo
-description: "Referência dos 170 comandos da API do Rustploy (POST /api/rpc): nome, campos, exemplo JSON e se a GUI ou a web UI os usam."
+description: "Referência dos 171 comandos da API do Rustploy (POST /api/rpc): nome, campos, exemplo JSON e se a GUI ou a web UI os usam."
 ---
 
-Toda a API do Rustploy passa por **um** endpoint, `POST /api/rpc`, que recebe um **comando** em JSON e devolve uma **resposta**. Esta página lista os **170 comandos**. A mesma lista vale para a ferramenta `rpc` do [MCP](/agentes/ferramentas/).
+Toda a API do Rustploy passa por **um** endpoint, `POST /api/rpc`, que recebe um **comando** em JSON e devolve uma **resposta**. Esta página lista os **171 comandos**. A mesma lista vale para a ferramenta `rpc` do [MCP](/agentes/ferramentas/).
 
 ## Como chamar
 
@@ -734,6 +734,18 @@ Remove database + usuário do servidor (**apaga os dados**).
 | Campo | Tipo |
 |---|---|
 | `id` | `String` |
+
+**Usado por:** GUI e web UI.
+
+### ManagedDatabaseUpdate
+
+Edita um database gerenciado sem apagar dados: renomeia a env var (tira a antiga só onde ela ainda tem esta connection string) e aplica limite de conexões / timeout no servidor.
+
+```json
+{"ManagedDatabaseUpdate":{…}}
+```
+
+O valor é um `crate::domain::ManagedDatabaseUpdateReq`.
 
 **Usado por:** GUI e web UI.
 

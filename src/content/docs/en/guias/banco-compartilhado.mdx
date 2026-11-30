@@ -39,6 +39,36 @@ The list shows, per database, the project and the variable that receives the con
 `name → VARIABLE`, and **Copy** puts the full connection string on the clipboard. The whole value, password
 included, is never displayed.
 
+## From the consumer side
+
+The same setup can also be done **from the service that uses the database**. On any regular service, the
+**Databases** tab appears whenever a shared server exists (or when its project already uses one). It shows:
+
+- **Shared databases of this project**: each database with the server it comes from (for example
+  `rdo_itemize ← pg-central · infra`) and the variable that receives the connection string. Clicking the name
+  shows the **URL** row with **Copy**; **Edit** and **✕** work as on the server side.
+- **Use a shared database**: pick the **server**, the database **name** and, optionally, the variable and the
+  limits, and click **Use shared database**. The consumer project is the service's own, so there is nothing
+  to pick.
+
+Since the variable belongs to the **project**, the same usage appears on all of its services.
+
+## Edit a database
+
+The **Edit** button, on both sides, changes things **without deleting data**:
+
+- the **env var**: the new one receives the connection string and the old one is removed **only where it still
+  holds this database's connection string** (a value someone wrote by hand over it stays). If the new one
+  already exists in the project, the edit is refused unless you tick **Overwrite**;
+- the **connection limit** and the **query timeout**, applied on the server right away (leaving the field empty
+  removes the limit). The server must be running for this;
+- **"Do not touch env vars (record only)"** changes only the name the screen shows, without touching the
+  variables.
+
+The database name and the consumer project do not change: that would be another database.
+
+After changing the variable, **run a new deploy** of the services so the application reads the new name.
+
 ## Isolation
 
 Each database has a user **with no access to the others**. One database's user is refused on another. Consumer
