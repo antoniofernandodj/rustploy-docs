@@ -82,6 +82,26 @@ See [Server security](/en/operacao/seguranca-do-servidor/).
 If the other port is a **web interface** (a console, a dashboard), a domain works too: each domain has its own
 container port.
 
+### HTTPS on a port, without its own domain
+
+A test **HTTP** app (a RustFS, a dashboard) that you don't want to put behind a domain can be served over
+**HTTPS** on the TCP port itself: turn on **HTTPS (uses the server's certificate)** when adding the port, or
+click the port's **plain TCP** button to turn it on (and **HTTPS** to turn it off). Both ask for confirmation.
+
+When it's on, Rustploy terminates TLS at the port and forwards plain text to the container, so the app
+doesn't change. The certificate is chosen by the **name** the client asks for:
+
+- **the server's API domain** (`[api] domain`, the same one the desktop app uses): use
+  `https://<API domain>:<port>`, for example `https://rustploy.example.com:20005`. This is the recommended
+  way: a valid certificate and no DNS record to create;
+- the domain of another service pointing to the same server works too;
+- by **IP** (no name), the API domain's certificate is used: the connection is encrypted, but the browser
+  warns that the name doesn't match.
+
+The screen shows the `https://…` URL next to the port. **Don't turn it on** for a database or queue port:
+Postgres, Redis or RabbitMQ clients don't expect TLS right at the start of the connection and stop
+connecting. When it's off (the default), the port forwards bytes as always.
+
 ## Is the server returning 502?
 
 See [Diagnose a 502 error](/en/guias/diagnosticar-502/).

@@ -85,6 +85,27 @@ A porta que leva à porta padrão do serviço aparece em **Porta do host** e **U
 Se a outra porta é uma **interface web** (um console, um painel), um domínio também serve:
 cada domínio tem a sua porta do container.
 
+### HTTPS numa porta, sem domínio próprio
+
+Um app **HTTP** de teste (um RustFS, um painel) que você não quer pôr atrás de um domínio pode
+sair em **HTTPS** pela própria porta TCP: ligue **HTTPS (usa o certificado do servidor)** ao
+adicionar a porta, ou clique no botão **TCP puro** da porta para ligar (e em **HTTPS** para
+desligar). Os dois pedem confirmação.
+
+Ligado, o Rustploy faz o TLS na entrada e repassa ao container em texto puro, então o app não
+muda nada. O certificado é escolhido pelo **nome** que o cliente pede:
+
+- **o domínio da API do servidor** (`[api] domain`, o mesmo do app desktop): use
+  `https://<domínio da API>:<porta>`, por exemplo `https://rustploy.exemplo.com:20005`. É o
+  jeito recomendado, com certificado válido e sem criar registro DNS;
+- o domínio de outro serviço que aponte para o mesmo servidor também serve;
+- pelo **IP** (sem nome), entra o certificado do domínio da API: a conexão sai cifrada, mas o
+  navegador avisa que o nome não bate.
+
+A tela mostra a URL `https://…` ao lado da porta. **Não ligue** numa porta de banco de dados ou
+de fila: o cliente do Postgres, do Redis ou do RabbitMQ não espera TLS direto na conexão e para
+de conectar. Desligado (o padrão), a porta repassa os bytes como sempre.
+
 ## O servidor responde 502?
 
 Veja [Diagnosticar um 502](/guias/diagnosticar-502/).

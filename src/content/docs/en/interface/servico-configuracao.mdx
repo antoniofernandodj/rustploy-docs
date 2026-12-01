@@ -44,6 +44,8 @@ routing. A service can have up to 8.
 | **Container port** | where the port leads. Empty = the service's default port |
 | **Suggest container ports** | lists the ports the service probably has (what the container listens on, what the image and the compose file declare, and a per-product table); clicking one fills in the container port and the label |
 | **Label** | optional, only names the port on screen ("console", "dashboard") |
+| **HTTPS (uses the server's certificate)** | the new port starts in HTTPS: Rustploy terminates TLS at the port and forwards plain text to the container. HTTP apps only; see [HTTPS on a port, without its own domain](/en/guias/dominios-e-tls/#https-on-a-port-without-its-own-domain) |
+| **plain TCP** / **HTTPS** (on the port's row) | shows the port's mode and toggles it, with confirmation. With HTTPS, the row shows the `https://<server>:<port>` URL |
 | **Add port** | saves. A host port that already exists is edited instead of repeated |
 | **✕** | removes the port and closes it in the firewall (if no other service uses it) |
 

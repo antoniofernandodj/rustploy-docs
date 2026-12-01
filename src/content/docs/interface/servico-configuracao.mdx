@@ -49,6 +49,8 @@ a uma porta do container, sem passar pelo roteamento por domínio. Um serviço p
 | **Porta do container** | para onde a porta leva. Vazio = a porta padrão do serviço |
 | **Sugerir portas do container** | lista as portas que o serviço provavelmente tem (o que o container escuta, o que a imagem e o compose declaram, e uma tabela por produto); clicar numa preenche a porta do container e o rótulo |
 | **Rótulo** | opcional, só dá nome à porta na tela ("console", "painel") |
+| **HTTPS (usa o certificado do servidor)** | a porta nova já nasce em HTTPS: o Rustploy faz o TLS na entrada e repassa ao container em texto puro. Só para apps HTTP; veja [HTTPS numa porta, sem domínio próprio](/guias/dominios-e-tls/#https-numa-porta-sem-domínio-próprio) |
+| **TCP puro** / **HTTPS** (na linha da porta) | mostra o modo da porta e alterna, com confirmação. Com HTTPS, a linha mostra a URL `https://<servidor>:<porta>` |
 | **Adicionar porta** | grava. Uma porta do host que já existe é editada em vez de repetida |
 | **✕** | remove a porta e a fecha no firewall (se mais nenhum serviço a usa) |
 
