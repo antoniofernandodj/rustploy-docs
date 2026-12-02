@@ -1,6 +1,6 @@
 ---
 title: Ingress no app desktop
-description: A tela Ingress do app desktop do Rustploy - as rotas ativas do proxy reverso (domínio, serviço, porta de destino, TLS) e as portas TCP do host, e como usá-la para diagnosticar um 502.
+description: A tela Ingress do Rustploy, em três abas - os domínios ativos do proxy reverso (serviço, porta de destino, TLS), as portas TCP do host (com HTTPS ou texto puro) e as rotas próprias - e como usá-la para diagnosticar um 502.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -9,17 +9,26 @@ import ingress from '../../../assets/ui/ingress.png';
 
 <Shot
   src={ingress}
-  alt="Tela Ingress com a tabela de rotas de domínio, com os domínios borrados, e a tabela de portas TCP de host."
-  caption="Tela Ingress. Os domínios foram borrados nesta imagem."
+  alt="Tela Ingress na aba Portas TCP: duas portas de um serviço de teste, com a coluna TLS mostrando HTTPS."
+  caption="Tela Ingress, aba Portas TCP. Serviço e projeto de teste."
 />
 
 **Ingress** (menu lateral) mostra o que o proxy reverso do Rustploy está servindo **agora**.
 Containers não publicam porta: quem recebe o tráfego das portas 80 e 443 é o proxy, e ele
 encaminha pelo nome do domínio. Veja [Como o ingress funciona](/conceitos/rede-e-nomes/#nenhum-container-publica-porta).
 
-Dois indicadores no topo: **ROUTES** (rotas de domínio) e **PORTAS DE HOST** (portas TCP abertas).
+Dois indicadores no topo: **ROTAS** (rotas de domínio) e **PORTAS DE HOST** (portas TCP abertas).
 
-## Rotas de domínio
+Abaixo, **três abas**, cada uma com o total no nome. A tela abre em **Domínios**, e o app e a web
+UI têm as mesmas abas, na mesma ordem:
+
+| Aba | O que mostra |
+|---|---|
+| **Domínios (N)** | as rotas de domínio dos serviços no ar |
+| **Portas TCP (N)** | as portas TCP abertas no servidor, com HTTPS ou não |
+| **Rotas próprias (N)** | os domínios configurados fora do serviço ([Rotas](/guias/rotas/)), com o editor |
+
+## Domínios
 
 | Coluna | Significa |
 |---|---|
@@ -33,9 +42,9 @@ vários domínios aparece em várias linhas. As rotas **só existem para serviç
 um serviço parado, ou cujo deploy falhou antes de promover, não tem linha.
 O nome do serviço é um **link** para a tela dele; na tabela de portas, o projeto também é um link.
 
-## Portas TCP de host
+## Portas TCP
 
-**PORTAS TCP DE HOST (N)** lista as portas abertas no servidor, uma linha por porta (um serviço
+A aba **Portas TCP** lista as portas abertas no servidor, uma linha por porta (um serviço
 pode ter várias, como a API e o console de um storage):
 
 | Coluna | Significa |
@@ -44,6 +53,7 @@ pode ter várias, como a API e o console de um storage):
 | **PROJETO** | o projeto dele |
 | **PORTA HOST** | a porta no servidor (na faixa `[external_ports]`, padrão 20000–20999) |
 | **PORTA CONTAINER** | a porta de destino dentro do container, com o rótulo entre parênteses se houver (`9001 (console)`) |
+| **TLS** | **HTTPS** quando o daemon cifra a porta na entrada; **—** quando é repasse puro dos bytes ([HTTPS numa porta](/guias/dominios-e-tls/#https-numa-porta-sem-domínio-próprio)) |
 
 Sem nenhuma, a tela diz *"Nenhum serviço com porta de host configurada."* Para abrir uma porta,
 use a [aba Domínios do serviço](/interface/servico-configuracao/#portas-tcp-do-host).
@@ -53,6 +63,12 @@ use a [aba Domínios do serviço](/interface/servico-configuracao/#portas-tcp-do
   protegida só pela senha do serviço. Confira se todas deveriam estar abertas.
 </Aside>
 
+## Rotas próprias
+
+A aba **Rotas próprias** lista os domínios configurados fora de um serviço: caminhos para vários
+serviços, redirect ou senha. **+ Nova rota** abre o editor na própria aba; **Editar** e **✕**
+(apagar, com confirmação) ficam em cada linha. Como usar: [Rotas](/guias/rotas/).
+
 ## Usando para diagnosticar um 502
 
 Um domínio que responde **502** tem rota no proxy, mas o container não respondeu. Esta tela
@@ -60,7 +76,7 @@ ajuda a separar os casos:
 
 | O que você vê | O que significa |
 |---|---|
-| o domínio **não está** na lista | nenhum deploy registrou a rota. Veja o status do serviço e o último deploy |
+| o domínio **não está** na aba Domínios | nenhum deploy registrou a rota. Veja o status do serviço e o último deploy |
 | o domínio está, com a **UPSTREAM** errada | a porta do domínio não é a porta em que o app escuta. Corrija na aba **Domínios** |
 | o domínio está e a porta está certa | o container não está respondendo. Veja o [log de runtime](/interface/logs/) e o healthcheck |
 

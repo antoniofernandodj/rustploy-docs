@@ -1,6 +1,6 @@
 ---
 title: Ingress in the desktop app
-description: The desktop app's Ingress screen in Rustploy - the reverse proxy's active routes (domain, service, target port, TLS) and the host TCP ports, and how to use it to diagnose a 502.
+description: Rustploy's Ingress screen, in three tabs - the reverse proxy's active domains (service, target port, TLS), the host TCP ports (HTTPS or plain) and the custom routes - and how to use it to diagnose a 502.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -9,8 +9,8 @@ import ingress from '../../../../assets/ui/ingress.png';
 
 <Shot
   src={ingress}
-  alt="The Ingress screen with the table of domain routes, with the domains blurred, and the table of host TCP ports."
-  caption="The Ingress screen. The domains were blurred in this image."
+  alt="The Ingress screen on the TCP ports tab: two ports of a test service, with the TLS column showing HTTPS."
+  caption="The Ingress screen, TCP ports tab (app in Portuguese). Test service and project."
 />
 
 **Ingress** (side menu) shows what Rustploy's reverse proxy is serving **right now**. Containers do not publish ports: what
@@ -19,7 +19,16 @@ receives traffic on ports 80 and 443 is the proxy, and it forwards by domain nam
 
 Two indicators at the top: **ROUTES** (domain routes) and **HOST PORTS**.
 
-## Domain routes
+Below them, **three tabs**, each with its total in the name. The screen opens on **Domains**, and the
+app and the web UI have the same tabs, in the same order:
+
+| Tab | What it shows |
+|---|---|
+| **Domains (N)** | the domain routes of the services that are up |
+| **TCP ports (N)** | the TCP ports open on the server, with HTTPS or not |
+| **Custom routes (N)** | the domains configured outside a service ([Routes](/en/guias/rotas/)), with the editor |
+
+## Domains
 
 | Column | Means |
 |---|---|
@@ -31,9 +40,9 @@ Two indicators at the top: **ROUTES** (domain routes) and **HOST PORTS**.
 The table scrolls when there are many routes. The service name is a **link** to its screen; in the ports table the project is a link too. Each row is one route of a service: a service with several domains appears on several
 rows. Routes **only exist for services that are up**: a stopped service, or one whose deploy failed before promoting, has no row.
 
-## Host TCP ports
+## TCP ports
 
-**HOST TCP PORTS (N)** lists the ports open on the server, one row per port (a service can have several, such as a storage's API and its console):
+The **TCP ports** tab lists the ports open on the server, one row per port (a service can have several, such as a storage's API and its console):
 
 | Column | Means |
 |---|---|
@@ -41,6 +50,7 @@ rows. Routes **only exist for services that are up**: a stopped service, or one 
 | **PROJECT** | its project |
 | **HOST PORT** | the port on the server (in the `[external_ports]` range, default 20000–20999) |
 | **CONTAINER PORT** | the target port inside the container, with the label in parentheses if there is one (`9001 (console)`) |
+| **TLS** | **HTTPS** when the daemon encrypts the port on the way in; **—** when it is a plain byte passthrough ([HTTPS on a port](/en/guias/dominios-e-tls/#https-on-a-port-without-its-own-domain)) |
 
 With none, the screen says *"No service has a host port configured."* To open a
 port, use the [service's Domains tab](/en/interface/servico-configuracao/#host-tcp-ports).
@@ -50,13 +60,19 @@ port, use the [service's Domains tab](/en/interface/servico-configuracao/#host-t
   Check that all of them should really be open.
 </Aside>
 
+## Custom routes
+
+The **Custom routes** tab lists the domains configured outside a service: paths to several services, a
+redirect or a password. **+ New route** opens the editor on the tab itself; **Edit** and **✕** (delete, with
+confirmation) are on each row. How to use them: [Routes](/en/guias/rotas/).
+
 ## Using it to diagnose a 502
 
 A domain that returns **502** has a route on the proxy, but the container did not respond. This screen helps separate the cases:
 
 | What you see | What it means |
 |---|---|
-| the domain **is not** in the list | no deploy registered the route. Check the service status and the last deploy |
+| the domain **is not** on the Domains tab | no deploy registered the route. Check the service status and the last deploy |
 | the domain is there, with the wrong **UPSTREAM** | the domain's port is not the port the app listens on. Fix it on the **Domains** tab |
 | the domain is there and the port is right | the container is not responding. Check the [runtime log](/en/interface/logs/) and the healthcheck |
 
