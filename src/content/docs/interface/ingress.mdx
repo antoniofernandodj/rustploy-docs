@@ -9,7 +9,7 @@ import ingress from '../../../assets/ui/ingress.png';
 
 <Shot
   src={ingress}
-  alt="Tela Ingress na aba Portas TCP: duas portas de um serviço de teste, com a coluna TLS mostrando HTTPS."
+  alt="Tela Ingress na aba Portas TCP: duas portas de um serviço de teste, com a coluna TLS mostrando a URL https de cada uma."
   caption="Tela Ingress, aba Portas TCP. Serviço e projeto de teste."
 />
 
@@ -53,7 +53,7 @@ pode ter várias, como a API e o console de um storage):
 | **PROJETO** | o projeto dele |
 | **PORTA HOST** | a porta no servidor (na faixa `[external_ports]`, padrão 20000–20999) |
 | **PORTA CONTAINER** | a porta de destino dentro do container, com o rótulo entre parênteses se houver (`9001 (console)`) |
-| **TLS** | **HTTPS** quando o daemon cifra a porta na entrada; **—** quando é repasse puro dos bytes ([HTTPS numa porta](/guias/dominios-e-tls/#https-numa-porta-sem-domínio-próprio)) |
+| **TLS** | numa porta com HTTPS (o daemon cifra na entrada), a **URL** `https://<servidor>:<porta>`, com o nome por onde você conectou o app (ou abriu a web UI); **—** quando é repasse puro dos bytes, que não tem URL porque ali o Rustploy não sabe o protocolo ([HTTPS numa porta](/guias/dominios-e-tls/#https-numa-porta-sem-domínio-próprio)) |
 
 Sem nenhuma, a tela diz *"Nenhum serviço com porta de host configurada."* Para abrir uma porta,
 use a [aba Domínios do serviço](/interface/servico-configuracao/#portas-tcp-do-host).

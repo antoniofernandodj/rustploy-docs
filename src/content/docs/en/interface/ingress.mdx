@@ -9,7 +9,7 @@ import ingress from '../../../../assets/ui/ingress.png';
 
 <Shot
   src={ingress}
-  alt="The Ingress screen on the TCP ports tab: two ports of a test service, with the TLS column showing HTTPS."
+  alt="The Ingress screen on the TCP ports tab: two ports of a test service, with the TLS column showing each one's https URL."
   caption="The Ingress screen, TCP ports tab (app in Portuguese). Test service and project."
 />
 
@@ -50,7 +50,7 @@ The **TCP ports** tab lists the ports open on the server, one row per port (a se
 | **PROJECT** | its project |
 | **HOST PORT** | the port on the server (in the `[external_ports]` range, default 20000–20999) |
 | **CONTAINER PORT** | the target port inside the container, with the label in parentheses if there is one (`9001 (console)`) |
-| **TLS** | **HTTPS** when the daemon encrypts the port on the way in; **—** when it is a plain byte passthrough ([HTTPS on a port](/en/guias/dominios-e-tls/#https-on-a-port-without-its-own-domain)) |
+| **TLS** | on a port with HTTPS (the daemon encrypts on the way in), the **URL** `https://<server>:<port>`, with the name you connected the app through (or opened the web UI on); **—** on a plain byte passthrough, which has no URL because there Rustploy does not know the protocol ([HTTPS on a port](/en/guias/dominios-e-tls/#https-on-a-port-without-its-own-domain)) |
 
 With none, the screen says *"No service has a host port configured."* To open a
 port, use the [service's Domains tab](/en/interface/servico-configuracao/#host-tcp-ports).
