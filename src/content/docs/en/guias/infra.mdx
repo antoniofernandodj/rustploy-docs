@@ -1,0 +1,41 @@
+---
+title: "Infra: the server's databases, brokers and storage"
+description: Rustploy's Infra section creates databases, brokers and storage outside projects and grants access to them project by project.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+The **Infra** section (in the menu, below Projects) holds what the server offers to several projects. Each
+item has **resources**, and each resource belongs to a **project**. Every service of the project (API, worker,
+jobs) gets access, since they share a network.
+
+| Category | Engines | Resource | Variables delivered |
+|---|---|---|---|
+| Databases | Postgres, MySQL, MariaDB, MongoDB | database with its own user | `DATABASE_URL` (`MONGODB_URI`) |
+| Brokers and cache | RabbitMQ | vhost with its own user | `RABBITMQ_URL` |
+| Brokers and cache | Redis | the whole instance | `REDIS_URL` |
+| Storage | RustFS, MinIO | bucket | `S3_BUCKET`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` |
+
+## Create and grant access
+
+<Steps>
+
+1. In **Infra**, click **New**, pick the category, the engine and the name. The deploy starts by itself.
+2. Once the item is running, pick the project, name the resource and click **Grant access**.
+3. Redeploy the project's services. The variable arrives with the deploy.
+
+</Steps>
+
+A delivered variable does not show up in the project's variable list. If you type one with the same name,
+yours wins. In a Compose service, the YAML has to reference it (`${DATABASE_URL}`).
+
+<Aside type="caution">
+For storage, the key delivered is the **instance key**: whoever has one bucket reaches all of its buckets.
+Deleting a bucket in Infra only removes access; the files stay. Deleting a database or a vhost **deletes the data**.
+</Aside>
+
+## Move an existing shared database
+
+In **Infra**, pick the service under **Move a service to Infra**. Rustploy shows what changes and what stays
+before asking for confirmation. No container is recreated, and volume, passwords, network name and variables
+do not change. A project that only hosted infrastructure leaves the project list. **Remove from Infra** undoes it.

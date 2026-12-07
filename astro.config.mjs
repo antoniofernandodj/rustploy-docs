@@ -100,6 +100,7 @@ export default defineConfig({
           { slug: 'guias/jobs' },
           { slug: 'guias/bancos-e-brokers' },
           { slug: 'guias/templates' },
+          { slug: 'guias/infra' },
           { slug: 'guias/banco-compartilhado' },
           { slug: 'guias/migrar-banco' },
           { slug: 'guias/infra-as-code' },

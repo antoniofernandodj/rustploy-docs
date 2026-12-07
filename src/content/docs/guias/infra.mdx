@@ -1,0 +1,42 @@
+---
+title: "Infra: bancos, brokers e armazenamento do servidor"
+description: A seção Infra do Rustploy cria bancos, brokers e armazenamentos fora dos projetos e dá acesso a eles projeto por projeto.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+A seção **Infra** (no menu, abaixo de Projetos) reúne o que o servidor oferece a vários projetos. Cada item
+tem **recursos**, e cada recurso pertence a um **projeto**. Todos os serviços do projeto (a API, o worker, os
+jobs) recebem o acesso, porque compartilham a rede.
+
+| Categoria | Motores | Recurso | Variáveis entregues |
+|---|---|---|---|
+| Bancos | Postgres, MySQL, MariaDB, MongoDB | database com usuário próprio | `DATABASE_URL` (`MONGODB_URI`) |
+| Brokers e cache | RabbitMQ | vhost com usuário próprio | `RABBITMQ_URL` |
+| Brokers e cache | Redis | a instância inteira | `REDIS_URL` |
+| Armazenamento | RustFS, MinIO | bucket | `S3_BUCKET`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` |
+
+## Criar e dar acesso
+
+<Steps>
+
+1. Em **Infra**, clique em **Novo**, escolha a categoria, o motor e o nome. O deploy começa sozinho.
+2. Quando o item estiver no ar, escolha o projeto, dê o nome do recurso e clique em **Dar acesso**.
+3. Faça o redeploy dos serviços do projeto. A variável chega no deploy.
+
+</Steps>
+
+A variável entregue não aparece na lista de variáveis do projeto. Se você digitar uma com o mesmo nome, a
+sua ganha. Num serviço Compose, o YAML precisa referenciar a variável (`${DATABASE_URL}`).
+
+<Aside type="caution">
+No armazenamento, a chave entregue é a **da instância**: quem tem um bucket alcança todos os buckets dela.
+Apagar um bucket na Infra só tira o acesso; os arquivos continuam. Apagar um database ou um vhost **apaga os dados**.
+</Aside>
+
+## Mover um banco compartilhado que já existe
+
+Em **Infra**, escolha o serviço em **Mover um serviço para a Infra**. O Rustploy mostra o que muda e o que
+fica igual antes de pedir confirmação. Nenhum container é recriado, e volume, senhas, nome na rede e
+variáveis não mudam. O projeto que só hospedava a infra deixa de aparecer na lista de projetos.
+**Tirar da Infra** desfaz.
