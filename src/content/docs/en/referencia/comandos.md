@@ -1,9 +1,9 @@
 ---
 title: Protocol commands
-description: "Reference of the 172 Rustploy API commands (POST /api/rpc): name, fields, JSON example and whether the GUI or the web UI use them."
+description: "Reference of the 178 Rustploy API commands (POST /api/rpc): name, fields, JSON example and whether the GUI or the web UI use them."
 ---
 
-The whole Rustploy API goes through **one** endpoint, `POST /api/rpc`, which takes a JSON **command** and returns a **response**. This page lists the **172 commands**. The same list applies to the `rpc` tool of the [MCP](/en/agentes/ferramentas/).
+The whole Rustploy API goes through **one** endpoint, `POST /api/rpc`, which takes a JSON **command** and returns a **response**. This page lists the **178 commands**. The same list applies to the `rpc` tool of the [MCP](/en/agentes/ferramentas/).
 
 ## How to call
 
@@ -29,6 +29,7 @@ A failure comes as `{"Err":{"code":"…","message":"…"}}`. The examples below 
 - [Deploys](#deploys)
 - [Logs and metrics](#logs-and-metrics)
 - [Shared database](#shared-database)
+- [Observability](#observability)
 - [Database migration](#database-migration)
 - [Webhooks](#webhooks)
 - [Daemon](#daemon)
@@ -682,7 +683,7 @@ Authorizes a project: connects the server to its network under the global alias.
 | `server_service_id` | `String` |
 | `project_id` | `String` |
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI and web UI.
 
 ### SharedAccessRevoke
 
@@ -695,7 +696,7 @@ Authorizes a project: connects the server to its network under the global alias.
 | `server_service_id` | `String` |
 | `project_id` | `String` |
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI and web UI.
 
 ### ManagedDatabaseList
 
@@ -758,6 +759,86 @@ All managed databases (from all servers).
 ```
 
 **Used by:** GUI and web UI.
+
+## Observability
+
+### InfraList
+
+Seção Infra: itens com seus recursos e projetos autorizados.
+
+```json
+"InfraList"
+```
+
+**Used by:** GUI and web UI.
+
+### InfraCreate
+
+Cria um item de infra (o wizard de banco/broker/storage; `project_id` é ignorado).
+
+```json
+{"InfraCreate":{…}}
+```
+
+The value is a `crate::domain::WizardCreateReq`.
+
+**Used by:** GUI and web UI.
+
+### InfraAdoptPlan
+
+Prévia de adotar um serviço na Infra. Não grava nada.
+
+```json
+{"InfraAdoptPlan":{"service_id":"svc_…"}}
+```
+
+| Field | Type |
+|---|---|
+| `service_id` | `String` |
+
+**Used by:** GUI and web UI.
+
+### InfraAdopt
+
+Adota o serviço: só marca; container, dados e variáveis não mudam.
+
+```json
+{"InfraAdopt":{"service_id":"svc_…"}}
+```
+
+| Field | Type |
+|---|---|
+| `service_id` | `String` |
+
+**Used by:** GUI and web UI.
+
+### InfraRelease
+
+Desfaz a adoção.
+
+```json
+{"InfraRelease":{"service_id":"svc_…"}}
+```
+
+| Field | Type |
+|---|---|
+| `service_id` | `String` |
+
+**Used by:** GUI and web UI.
+
+### InfraProjectEnv
+
+Nomes das variáveis que a Infra entrega a um projeto.
+
+```json
+{"InfraProjectEnv":{"project_id":"prj_…"}}
+```
+
+| Field | Type |
+|---|---|
+| `project_id` | `String` |
+
+**Used by:** only by the API and the MCP (no screen).
 
 ## Database migration
 
@@ -1524,6 +1605,8 @@ Troca só a descrição do job (`""` apaga), sem reenviar o resto. Resposta: `Jo
 |---|---|
 | `job_id` | `String` |
 | `description` | `String` |
+
+**Used by:** only by the API and the MCP (no screen).
 
 ### JobList
 

@@ -1,6 +1,6 @@
 ---
 title: Respostas do protocolo
-description: "As 85 variantes de resposta de POST /api/rpc no Rustploy, com o tipo que cada uma carrega, e como reconhecer um erro."
+description: "As 88 variantes de resposta de POST /api/rpc no Rustploy, com o tipo que cada uma carrega, e como reconhecer um erro."
 ---
 
 Cada [comando](/referencia/comandos/) devolve uma destas variantes. Uma resposta **com campos** é um objeto de uma chave; **sem campos**, a string nua (`"Ok"`).
@@ -39,6 +39,9 @@ Um erro vem como `{"Err":{"code":"…","message":"…"}}`.
 | `Pong` | `uptime_secs: u64` |
 | `WebhookUrl` | `Option<String>` |
 | `SharedAccessList` | `Vec<SharedAccess>` |
+| `Infra` | `Vec<crate::domain::InfraItem>` |
+| `InfraAdoptPlan` | `crate::domain::InfraAdoptPlan` |
+| `InfraDeliveredEnv` | `Vec<crate::domain::InfraDeliveredEnv>` |
 | `Migration` | `Migration` |
 | `Migrations` | `Vec<Migration>` |
 | `ManagedDatabases` | `Vec<ManagedDatabase>` |
