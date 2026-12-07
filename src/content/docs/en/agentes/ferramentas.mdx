@@ -1,16 +1,17 @@
 ---
 title: MCP tools reference
-description: The nine tools of Rustploy's MCP server (status, list_services, list_deploys, deploy, build_logs, ingress_routes, ingress_reconcile, rpc, manual), with arguments and examples.
+description: The ten tools of Rustploy's MCP server (status, list_services, list_jobs, list_deploys, deploy, build_logs, ingress_routes, ingress_reconcile, rpc, manual), with arguments and examples.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-The MCP server exposes nine tools. They cover the frequent paths already worked out; for everything else there is `rpc`.
+The MCP server exposes ten tools. They cover the frequent paths already worked out; for everything else there is `rpc`.
 
 | Tool | Arguments | What for |
 |---|---|---|
 | `status` | | the daemon's version and uptime, and the deploy queue |
 | `list_services` | | project → service index: `service_id`, name, status, source, port and the **description** (first line) |
+| `list_jobs` | | job index: `job_id`, name, project, **description** (first line), schedule and last run, no variables (daemon 0.1.92+) |
 | `list_deploys` | `limit` (1 to 200, default 20) | the latest deploys, with the outcome resolved |
 | `deploy` | `service_id` **or** `service` (name), `wait`, `timeout_s`, `log_tail` | triggers and **waits** for the result |
 | `build_logs` | `deployment_id`, `after`, `limit` | build log paginated by cursor |
@@ -18,6 +19,16 @@ The MCP server exposes nine tools. They cover the frequent paths already worked 
 | `ingress_reconcile` | `service_id` (optional) | recomputes routes without a redeploy |
 | `rpc` | `command` | any protocol command |
 | `manual` | | the full manual the daemon serves to agents |
+
+## `list_jobs`
+
+Use it before running a job: the description says what it does. When `description_truncated: true`
+comes back, there is more text, available from `JobList` through the `rpc` tool. To write only the
+description, without resending the whole job:
+
+```json
+{ "name": "rpc", "arguments": { "command": { "JobDescriptionSet": { "job_id": "job_…", "description": "Daily database backup." } } } }
+```
 
 ## `deploy`
 

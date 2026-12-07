@@ -1,15 +1,16 @@
 ---
 title: Referência das ferramentas MCP
-description: As nove ferramentas do servidor MCP do Rustploy (status, list_services, list_deploys, deploy, build_logs, ingress_routes, ingress_reconcile, rpc, manual), com argumentos e exemplos.
+description: As dez ferramentas do servidor MCP do Rustploy (status, list_services, list_jobs, list_deploys, deploy, build_logs, ingress_routes, ingress_reconcile, rpc, manual), com argumentos e exemplos.
 ---
 
-O servidor MCP expõe nove ferramentas. Elas cobrem os caminhos frequentes já
+O servidor MCP expõe dez ferramentas. Elas cobrem os caminhos frequentes já
 resolvidos; para todo o resto existe `rpc`.
 
 | Ferramenta | Argumentos | Para quê |
 |---|---|---|
 | `status` | | versão e uptime do daemon e a fila de deploys |
 | `list_services` | | índice projeto → serviço: `service_id`, nome, status, origem, porta e a **descrição** (primeira linha) |
+| `list_jobs` | | índice dos jobs: `job_id`, nome, projeto, **descrição** (primeira linha), agendamento e última execução, sem variáveis (daemon 0.1.92+) |
 | `list_deploys` | `limit` (1 a 200, padrão 20) | últimos deploys, com o desfecho resolvido |
 | `deploy` | `service_id` **ou** `service` (nome), `wait`, `timeout_s`, `log_tail` | dispara e **espera** o resultado |
 | `build_logs` | `deployment_id`, `after`, `limit` | build log paginado por cursor |
@@ -17,6 +18,16 @@ resolvidos; para todo o resto existe `rpc`.
 | `ingress_reconcile` | `service_id` (opcional) | recalcula as rotas sem redeploy |
 | `rpc` | `command` | qualquer comando do protocolo |
 | `manual` | | o manual completo que o daemon serve aos agentes |
+
+## `list_jobs`
+
+Use antes de rodar um job: a descrição diz o que ele faz. Quando vem `description_truncated: true`, há
+mais texto, e ele está no `JobList` pela ferramenta `rpc`. Para gravar só a descrição, sem reenviar o
+job inteiro:
+
+```json
+{ "name": "rpc", "arguments": { "command": { "JobDescriptionSet": { "job_id": "job_…", "description": "Backup diário do banco." } } } }
+```
 
 ## `deploy`
 

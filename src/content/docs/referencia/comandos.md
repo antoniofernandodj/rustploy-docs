@@ -1,9 +1,9 @@
 ---
 title: Comandos do protocolo
-description: "Referência dos 171 comandos da API do Rustploy (POST /api/rpc): nome, campos, exemplo JSON e se a GUI ou a web UI os usam."
+description: "Referência dos 172 comandos da API do Rustploy (POST /api/rpc): nome, campos, exemplo JSON e se a GUI ou a web UI os usam."
 ---
 
-Toda a API do Rustploy passa por **um** endpoint, `POST /api/rpc`, que recebe um **comando** em JSON e devolve uma **resposta**. Esta página lista os **171 comandos**. A mesma lista vale para a ferramenta `rpc` do [MCP](/agentes/ferramentas/).
+Toda a API do Rustploy passa por **um** endpoint, `POST /api/rpc`, que recebe um **comando** em JSON e devolve uma **resposta**. Esta página lista os **172 comandos**. A mesma lista vale para a ferramenta `rpc` do [MCP](/agentes/ferramentas/).
 
 ## Como chamar
 
@@ -872,7 +872,7 @@ Remove o banco antigo (**apaga os dados dele**) após o período de observação
 | `acme_email` | `Option<String>` |
 | `registry_domain` | `Option<String>` |
 
-**Usado por:** GUI e web UI.
+**Usado por:** web UI.
 
 ### Ping
 
@@ -1461,7 +1461,7 @@ A chave **pública** de recuperação deste servidor (`[secrets] recovery_recipi
 ### JobCreate
 
 ```json
-{"JobCreate":{"project_id":"prj_…","trigger_service_id":"svc_…","name":"…","compose":"…","git_source":null,"main_service":"…","env_vars":[],"env_comments":[],"recurrence":null}}
+{"JobCreate":{"project_id":"prj_…","trigger_service_id":"svc_…","name":"…","description":null,"compose":"…","git_source":null,"main_service":"…","env_vars":[],"env_comments":[],"recurrence":null}}
 ```
 
 | Campo | Tipo |
@@ -1469,6 +1469,7 @@ A chave **pública** de recuperação deste servidor (`[secrets] recovery_recipi
 | `project_id` | `String` |
 | `trigger_service_id` | `String`<br />`""` = sem serviço gatilho. `null` e chave ausente valem o mesmo (o job guarda `None` de qualquer jeito, e o `JobList` devolve `null`: o agente reenviava o que leu). |
 | `name` | `String` |
+| `description` | `Option<String>`<br />Para que o job serve (até 4000 caracteres; a primeira linha é o resumo). |
 | `compose` | `String` |
 | `git_source` | `Option<JobGitSource>`<br />`Some` = clona esse repo a cada execução em vez de usar `compose` (cliente manda `compose: ""` nesse caso). `#[serde(default)]`: os clientes só incluem esta chave no modo Git (Luau/JS table constructor com valor Lua/JS `nil`/`undefined` não gera a chave). |
 | `main_service` | `String` |
@@ -1481,13 +1482,14 @@ A chave **pública** de recuperação deste servidor (`[secrets] recovery_recipi
 ### JobUpdate
 
 ```json
-{"JobUpdate":{"id":"…","name":"…","compose":"…","git_source":null,"main_service":"…","env_vars":[],"env_comments":[],"enabled":false,"recurrence":null}}
+{"JobUpdate":{"id":"…","name":"…","description":null,"compose":"…","git_source":null,"main_service":"…","env_vars":[],"env_comments":[],"enabled":false,"recurrence":null}}
 ```
 
 | Campo | Tipo |
 |---|---|
 | `id` | `String` |
 | `name` | `String` |
+| `description` | `Option<String>`<br />Ausente (ou `null`) mantém a gravada; `""` apaga. |
 | `compose` | `String` |
 | `git_source` | `Option<JobGitSource>` |
 | `main_service` | `String` |
@@ -1510,6 +1512,19 @@ A chave **pública** de recuperação deste servidor (`[secrets] recovery_recipi
 
 **Usado por:** GUI e web UI.
 
+### JobDescriptionSet
+
+Troca só a descrição do job (`""` apaga), sem reenviar o resto. Resposta: `Job`.
+
+```json
+{"JobDescriptionSet":{"job_id":"…","description":"…"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `job_id` | `String` |
+| `description` | `String` |
+
 ### JobList
 
 Jobs de um único projeto (aba "Jobs" do projeto).
@@ -1526,7 +1541,7 @@ Jobs de um único projeto (aba "Jobs" do projeto).
 
 ### JobListAll
 
-Todos os jobs, de todos os projetos (tela global da sidebar "Schedules").
+Todos os jobs, de todos os projetos (tela global da sidebar "Jobs").
 
 ```json
 "JobListAll"

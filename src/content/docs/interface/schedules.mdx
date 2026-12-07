@@ -1,6 +1,6 @@
 ---
-title: Schedules e Novo job no app desktop
-description: A tela Schedules do app desktop do Rustploy e a janela Novo job - escolher projeto, fonte do compose (colado ou Git), main service, variáveis e a recorrência manual, por intervalo, diária ou semanal.
+title: Jobs e Novo job no app desktop
+description: A tela Jobs do app desktop do Rustploy e a janela Novo job - escolher projeto, fonte do compose (colado ou Git), main service, variáveis e a recorrência manual, por intervalo, diária ou semanal.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -12,7 +12,7 @@ import compose from '../../../assets/ui/novo-job-compose.png';
 import git from '../../../assets/ui/novo-job-git.png';
 import recorrencia from '../../../assets/ui/novo-job-recorrencia.png';
 
-**Schedules** (menu lateral) lista as *tarefas one-shot em docker-compose, agendadas ou
+**Jobs** (menu lateral; até a versão 0.1.91 do daemon chamava-se *Schedules*) lista as *tarefas one-shot em docker-compose, agendadas ou
 manuais, de todos os projetos*. Os mesmos jobs de um projeto aparecem na aba **Jobs** dele.
 O que é um job e como funciona está em [Jobs e tarefas agendadas](/guias/jobs/).
 
@@ -20,15 +20,15 @@ O que é um job e como funciona está em [Jobs e tarefas agendadas](/guias/jobs/
 
 <Shot
   src={schedules}
-  alt="Tela Schedules com a tabela de jobs vazia e a primeira etapa da janela Novo job, que pede para escolher o projeto."
-  caption="Schedules, sem jobs, com a janela Novo job aberta na escolha do projeto."
+  alt="Tela Jobs com a tabela de jobs vazia e a primeira etapa da janela Novo job, que pede para escolher o projeto."
+  caption="A tela de jobs, sem jobs, com a janela Novo job aberta na escolha do projeto."
 />
 
 No topo, o contador **JOBS** e o botão **+ Novo job**. As colunas da tabela:
 
 | Coluna | Mostra |
 |---|---|
-| **NOME** | o nome do job |
+| **NOME** | o nome do job e, embaixo, a primeira linha da [descrição](#descrição-do-job) |
 | **PROJETO / GATILHO** | o projeto e o serviço gatilho (ou *autônomo*) |
 | **ÚLTIMA EXECUÇÃO** | quando rodou pela última vez |
 | **RECORRÊNCIA** | o agendamento |
@@ -57,6 +57,7 @@ Clique em **+ Novo job**. A janela tem etapas:
 | Campo | O que é |
 |---|---|
 | **NOME** | por exemplo `backup-db` |
+| **DESCRIÇÃO** | opcional: o que o job faz e o cuidado antes de rodar. Veja [Descrição do job](#descrição-do-job) |
 | **FONTE DO COMPOSE** | **Compose** (cole o YAML) ou **Git** |
 | **DOCKER-COMPOSE.YML** | o YAML. A tela traz um exemplo mínimo com `busybox` |
 | **MAIN SERVICE** | o **nome do serviço dentro do compose acima** cujo código de saída decide se o job deu certo |
@@ -96,6 +97,24 @@ execução**.
 </Aside>
 
 Clique em **Criar job**. **‹ Voltar** retorna à etapa anterior.
+
+## Descrição do job
+
+O campo **DESCRIÇÃO** da janela do job diz para que ele serve. Escreva na **primeira linha** o resumo
+(é ela que aparece nas listas e que um agente recebe em
+[`list_jobs`](/agentes/ferramentas/)) e, nas linhas seguintes, o que for preciso: o que o job altera,
+quando rodar, o que conferir antes. Por exemplo:
+
+```text
+APAGA o banco de desenvolvimento e recria do zero.
+Faz um dump antes. Depois, rode o job resetar-senhas.
+```
+
+- A descrição completa aparece no painel **⋯** do job; a busca da lista também procura nela.
+- Até **4000 caracteres**. Salvar o campo vazio apaga a descrição.
+- Ela fica no arquivo do projeto, junto do job, sem cifra: **não escreva senhas ali**.
+- Pede daemon **0.1.92** ou mais novo. Voltar para uma versão anterior perde as descrições quando o
+  daemon antigo regravar o projeto.
 
 ## O menu ⋯ de um job
 

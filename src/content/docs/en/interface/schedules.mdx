@@ -1,6 +1,6 @@
 ---
-title: Schedules and New job in the desktop app
-description: The desktop app's Schedules screen in Rustploy and the New job window - choosing the project, the compose source (pasted or Git), main service, variables and the manual, interval, daily or weekly recurrence.
+title: Jobs and New job in the desktop app
+description: The desktop app's Jobs screen in Rustploy and the New job window - choosing the project, the compose source (pasted or Git), main service, variables and the manual, interval, daily or weekly recurrence.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -12,22 +12,22 @@ import compose from '../../../../assets/ui/novo-job-compose.png';
 import git from '../../../../assets/ui/novo-job-git.png';
 import recorrencia from '../../../../assets/ui/novo-job-recorrencia.png';
 
-**Schedules** (side menu) lists *run-once docker-compose tasks, scheduled or manual, from all projects*. The same jobs of a project
+**Jobs** (side menu; up to daemon 0.1.91 it was called *Schedules*) lists *run-once docker-compose tasks, scheduled or manual, from all projects*. The same jobs of a project
 appear on its **Jobs** tab. What a job is and how it works is in [Jobs and scheduled tasks](/en/guias/jobs/).
 
 ## The list
 
 <Shot
   src={schedules}
-  alt="The Schedules screen with an empty jobs table and the first step of the New job window, which asks you to choose the project."
-  caption="Schedules, with no jobs, and the New job window open on the project choice."
+  alt="The Jobs screen with an empty jobs table and the first step of the New job window, which asks you to choose the project."
+  caption="The jobs screen, with no jobs, and the New job window open on the project choice."
 />
 
 At the top, the **JOBS** counter and the **+ New job** button. The table's columns:
 
 | Column | Shows |
 |---|---|
-| **NAME** | the job's name |
+| **NAME** | the job's name and, below it, the first line of its [description](#job-description) |
 | **PROJECT / TRIGGER** | the project and the trigger service (or *standalone*) |
 | **LAST RUN** | when it last ran |
 | **RECURRENCE** | the schedule |
@@ -56,6 +56,7 @@ Click **+ New job**. The window has steps:
 | Field | What it is |
 |---|---|
 | **NAME** | for example `backup-db` |
+| **DESCRIPTION** | optional: what the job does and what to watch out for. See [Job description](#job-description) |
 | **COMPOSE SOURCE** | **Compose** (paste the YAML) or **Git** |
 | **DOCKER-COMPOSE.YML** | the YAML. The screen brings a minimal example with `busybox` |
 | **MAIN SERVICE** | the **name of the service inside the compose above** whose exit code decides whether the job succeeded |
@@ -94,6 +95,24 @@ every run**.
 </Aside>
 
 Click **Create job**. **‹ Back** goes back to the previous step.
+
+## Job description
+
+The **DESCRIPTION** field of the job window says what the job is for. Put the summary on the **first
+line** (it is what the lists show and what an agent gets from [`list_jobs`](/en/agentes/ferramentas/))
+and, on the following lines, whatever is needed: what the job changes, when to run it, what to check
+first. For example:
+
+```text
+ERASES the development database and recreates it from scratch.
+Takes a dump first. Afterwards, run the reset-passwords job.
+```
+
+- The full description shows in the job's **⋯** panel; the list search looks in it too.
+- Up to **4000 characters**. Saving the field empty removes the description.
+- It is stored in the project file, next to the job, unencrypted: **do not write passwords there**.
+- Needs daemon **0.1.92** or newer. Going back to an earlier version loses the descriptions when the
+  old daemon rewrites the project.
 
 ## A job's ⋯ menu
 
