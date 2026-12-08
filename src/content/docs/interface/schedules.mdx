@@ -5,7 +5,7 @@ description: A tela Jobs do app desktop do Rustploy e a janela Novo job - escolh
 
 import { Aside } from '@astrojs/starlight/components';
 import Shot from '../../../components/Shot.astro';
-import jobsMenu from '../../../assets/ui/jobs-menu-acoes.png';
+import jobsCards from '../../../assets/ui/jobs-cards.png';
 import removerJob from '../../../assets/ui/jobs-remover-confirmacao.png';
 import schedules from '../../../assets/ui/schedules-novo-job.png';
 import compose from '../../../assets/ui/novo-job-compose.png';
@@ -24,17 +24,10 @@ O que é um job e como funciona está em [Jobs e tarefas agendadas](/guias/jobs/
   caption="A tela de jobs, sem jobs, com a janela Novo job aberta na escolha do projeto."
 />
 
-No topo, o contador **JOBS** e o botão **+ Novo job**. As colunas da tabela:
-
-| Coluna | Mostra |
-|---|---|
-| **NOME** | o nome do job e, embaixo, a primeira linha da [descrição](#descrição-do-job) |
-| **PROJETO / GATILHO** | o projeto e o serviço gatilho (ou *autônomo*) |
-| **ÚLTIMA EXECUÇÃO** | quando rodou pela última vez |
-| **RECORRÊNCIA** | o agendamento |
-| **PRÓXIMA EXECUÇÃO** | o próximo disparo, **no seu fuso** |
-| **AQUECIMENTO** | `quente`, `frio` ou `aquecendo…` (veja [Aquecer um job](/guias/jobs/#aquecer-um-job)) |
-| **AÇÕES** | o painel **⋯** com *Rodar agora*, *Cancelar execução*, *Aquecer*, *Reconstruir (sem cache)*, *Ver logs*, *Editar* e *Remover* |
+No topo, o contador **JOBS** e o botão **+ Novo job**. Cada job é um **card**, ordenado por projeto e nome,
+com o nome, a [descrição](#descrição-do-job), o projeto e serviço gatilho (na lista geral), o aquecimento
+(`quente`, `frio` ou `aquecendo…`, veja [Aquecer um job](/guias/jobs/#aquecer-um-job)), a última execução,
+a recorrência e a próxima execução (no seu fuso).
 
 Sem jobs: *"Nenhum job cadastrado ainda."*
 
@@ -110,36 +103,30 @@ APAGA o banco de desenvolvimento e recria do zero.
 Faz um dump antes. Depois, rode o job resetar-senhas.
 ```
 
-- A descrição completa aparece no painel **⋯** do job; a busca da lista também procura nela.
+- A descrição completa aparece ao clicar na primeira linha, no card; a busca da lista também procura nela.
 - Até **4000 caracteres**. Salvar o campo vazio apaga a descrição.
 - Ela fica no arquivo do projeto, junto do job, sem cifra: **não escreva senhas ali**.
 - Pede daemon **0.1.92** ou mais novo. Voltar para uma versão anterior perde as descrições quando o
   daemon antigo regravar o projeto.
 
-## O menu ⋯ de um job
+## Os botões de um job
 
 <Shot
-  src={jobsMenu}
-  alt="Painel de ações de um job aberto sobre a lista de jobs de um projeto, com o nome do job, o estado quente e as ações Rodar agora, Aquecer, Ver logs, Pausar, Editar e Remover."
-  caption="O painel do botão ⋯ (o nome do job e o do projeto estão borrados)."
+  src={jobsCards}
+  alt="Tela Jobs com três cards: nome, selos de aquecimento e última execução, recorrência, próxima execução e os botões de ação."
+  caption="Os cards de job (um deles em execução)."
 />
 
-O botão **⋯** no fim da linha abre um painel com o nome do job, o estado de aquecimento (*quente*, e
-*aquecido em* data e hora) e as ações:
-
-| Ação | Efeito |
+| Botão | Efeito |
 |---|---|
-| **▶ Rodar agora** | executa já, fora do agendamento. Com uma execução em andamento, vira **■ Cancelar execução** |
-| **◐ Aquecer** | baixa as imagens e monta o cache de build **sem executar** o job |
-| **↻ Reconstruir (sem cache)** | aparece com o job **quente**: refaz o build do zero e baixa as imagens de novo. Veja [Reconstruir do zero](/guias/jobs/#reconstruir-do-zero) |
-| **≡ Ver logs** | a saída (stdout e stderr) das execuções |
-| **‖ Pausar** | suspende o agendamento. Com o job pausado, o botão vira **Ativar** |
-| **🔑 Variáveis e secrets** | abre a tela das variáveis de ambiente e dos secrets do job. Veja [Variáveis e secrets de um job](#variáveis-e-secrets-de-um-job) |
 | **✎ Editar** | abre o job para alterar |
-| **✕ Remover** | apaga o job, depois de **pedir confirmação**. Não há como recuperar |
-
-**Remover** e **Reconstruir** fecham o painel e abrem uma janela de confirmação. **Cancelar** não muda nada
-(o job continua na lista); **Remover** apaga o job.
+| **▶** | executa já, fora do agendamento. Com uma execução em andamento, vira **■** (cancelar) |
+| **‖** / **⏵** | pausa ou retoma o agendamento; só em job com recorrência |
+| **◐** | aquece: baixa as imagens e monta o cache de build **sem executar** |
+| **↻** | com o job quente, [reconstrói do zero](/guias/jobs/#reconstruir-do-zero), sem cache |
+| **≡** | a saída (stdout e stderr) da última execução |
+| **$** (🔑 na web) | [variáveis e secrets](#variáveis-e-secrets-de-um-job) do job |
+| **✕** | apaga o job, depois de **pedir confirmação**. Se ele estiver na fila de pré-deploy de algum serviço, a confirmação diz quais |
 
 <Shot
   src={removerJob}
@@ -149,7 +136,7 @@ O botão **⋯** no fim da linha abre um painel com o nome do job, o estado de a
 
 ## Variáveis e secrets de um job
 
-A ação **🔑 Variáveis e secrets** do menu ⋯ abre uma tela com as variáveis de ambiente do job e os
+A ação **🔑 Variáveis e secrets** do card abre uma tela com as variáveis de ambiente do job e os
 **secrets do job**, com os mesmos botões da aba *Variáveis* de um serviço e das variáveis do projeto:
 
 | Botão | Efeito |

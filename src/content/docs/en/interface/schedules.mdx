@@ -5,7 +5,7 @@ description: The desktop app's Jobs screen in Rustploy and the New job window - 
 
 import { Aside } from '@astrojs/starlight/components';
 import Shot from '../../../../components/Shot.astro';
-import jobsMenu from '../../../../assets/ui/jobs-menu-acoes.png';
+import jobsCards from '../../../../assets/ui/jobs-cards.png';
 import removerJob from '../../../../assets/ui/jobs-remover-confirmacao.png';
 import schedules from '../../../../assets/ui/schedules-novo-job.png';
 import compose from '../../../../assets/ui/novo-job-compose.png';
@@ -23,17 +23,9 @@ appear on its **Jobs** tab. What a job is and how it works is in [Jobs and sched
   caption="The jobs screen, with no jobs, and the New job window open on the project choice."
 />
 
-At the top, the **JOBS** counter and the **+ New job** button. The table's columns:
-
-| Column | Shows |
-|---|---|
-| **NAME** | the job's name and, below it, the first line of its [description](#job-description) |
-| **PROJECT / TRIGGER** | the project and the trigger service (or *standalone*) |
-| **LAST RUN** | when it last ran |
-| **RECURRENCE** | the schedule |
-| **NEXT RUN** | the next firing, **in your time zone** |
-| **WARM-UP** (Warming) | `quente` (warm), `frio` (cold) or `aquecendo…` (warming…) (see [Warm a job](/en/guias/jobs/#warm-a-job)) |
-| **ACTIONS** | the **⋯** panel with *Rodar agora* (run now), *Cancel run*, *Aquecer*, *Reconstruir (sem cache)*, *View logs*, *Editar* and *Remover* |
+At the top, the **JOBS** counter and the **+ New job** button. Each job is a **card**, sorted by project and name,
+with its name, [description](#job-description), project and trigger service (in the global list), warm-up state
+(see [Warming a job](/en/guias/jobs/)), last run, recurrence and next run (in your time zone).
 
 With no jobs: *"No jobs registered yet."*
 
@@ -108,36 +100,30 @@ ERASES the development database and recreates it from scratch.
 Takes a dump first. Afterwards, run the reset-passwords job.
 ```
 
-- The full description shows in the job's **⋯** panel; the list search looks in it too.
+- The full description shows when you click the first line on the card; the list search looks in it too.
 - Up to **4000 characters**. Saving the field empty removes the description.
 - It is stored in the project file, next to the job, unencrypted: **do not write passwords there**.
 - Needs daemon **0.1.92** or newer. Going back to an earlier version loses the descriptions when the
   old daemon rewrites the project.
 
-## A job's ⋯ menu
+## A job's buttons
 
 <Shot
-  src={jobsMenu}
-  alt="A job's actions panel open over a project's job list, with the job name, the warm state and the Rodar agora, Aquecer, Ver logs, Pausar, Editar and Remover actions."
-  caption="The panel from the ⋯ button (the job and project names are blurred)."
+  src={jobsCards}
+  alt="Jobs screen with three cards: name, warm-up and last run badges, recurrence, next run and action buttons."
+  caption="Job cards (one of them running)."
 />
 
-The **⋯** button at the end of the row opens a panel with the job name, the warm-up state (*quente*,
-"warm", and *aquecido em*, "warmed at", with date and time) and the actions:
-
-| Action | Effect |
+| Button | Effect |
 |---|---|
-| **▶ Run now** | runs right away, outside the schedule. With a run in progress, it becomes **■ Cancel run** |
-| **◐ Warm** | pulls the images and builds the build cache **without running** the job |
-| **↻ Rebuild (no cache)** | shown with the job **warm**: rebuilds from scratch and pulls the images again. See [Rebuild from scratch](/en/guias/jobs/#rebuild-from-scratch) |
-| **≡ View logs** | the output (stdout and stderr) of the runs |
-| **‖ Pause** | suspends the schedule. With the job paused, the button becomes **Enable** |
-| **🔑 Variables and secrets** | opens the screen with the job's environment variables and secrets. See [A job's variables and secrets](#a-jobs-variables-and-secrets) |
-| **✎ Edit** | opens the job to change it |
-| **✕ Remove** | deletes the job, after **asking for confirmation**. It cannot be recovered |
-
-**Remove** and **Rebuild** close the panel and open a confirmation dialog. **Cancel**
-(Cancel) changes nothing (the job stays in the list); **Remove** deletes the job.
+| **✎ Edit** | opens the job for editing |
+| **▶** | runs now, outside the schedule. While running it becomes **■** (cancel) |
+| **‖** / **⏵** | pauses or resumes the schedule; only on jobs with a recurrence |
+| **◐** | warms up: pulls images and builds the cache **without running** |
+| **↻** | with a warm job, rebuilds from scratch, without cache |
+| **≡** | output (stdout and stderr) of the last run |
+| **$** (🔑 on the web) | the job's [variables and secrets](#a-jobs-variables-and-secrets) |
+| **✕** | deletes the job, after **asking for confirmation**. If it is in a service's pre-deploy queue, the confirmation names the services |
 
 <Shot
   src={removerJob}
@@ -147,7 +133,7 @@ The **⋯** button at the end of the row opens a panel with the job name, the wa
 
 ## A job's variables and secrets
 
-The **🔑 Variables and secrets** action in the ⋯ menu opens a screen with the job's environment variables
+The **🔑 Variables and secrets** button on the card opens a screen with the job's environment variables
 and the **job's secrets**, with the same buttons as a service's *Environment* tab and the project's variables:
 
 | Button | Effect |
