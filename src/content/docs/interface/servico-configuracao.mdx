@@ -8,7 +8,6 @@ import Shot from '../../../components/Shot.astro';
 import dominios from '../../../assets/ui/servico-dominios.png';
 import healthcheck from '../../../assets/ui/servico-healthcheck.png';
 import avancado from '../../../assets/ui/servico-avancado.png';
-import fila from '../../../assets/ui/servico-avancado-fila.png';
 import vinculos from '../../../assets/ui/servico-vinculos.png';
 import recursos from '../../../assets/ui/servico-vinculos-recursos.png';
 import nomes from '../../../assets/ui/servico-vinculos-nomes.png';
@@ -84,8 +83,8 @@ de usar em produção.
 
 <Shot
   src={avancado}
-  alt="Aba Avançado com os campos de réplicas e run command, e o início da fila de pré-deploy."
-  caption="Aba Avançado: réplicas, comando e fila de pré-deploy."
+  alt="Aba Avançado com os campos de réplicas e run command."
+  caption="Aba Avançado: réplicas e comando."
 />
 
 | Campo | O que faz |
@@ -182,13 +181,14 @@ ganha: S3_ENDPOINT (projeto)"*. Para passar a usar a do vínculo, apague a digit
 Para mudar um vínculo que já existe, clique em **Editar** na linha dele: o formulário se enche com o que está
 gravado, e **Salvar vínculo** o substitui no mesmo lugar.
 
-### Fila de pré-deploy
 
-<Shot
-  src={fila}
-  alt="Final da aba Avançado com a fila de pré-deploy vazia, o seletor de jobs e o botão Adicionar à fila."
-  caption="Fila de pré-deploy, vazia."
-/>
+## A aba Jobs
+
+A aba **Jobs (N)** reúne os jobs ligados ao serviço: a **fila de pré-deploy**, na ordem em que roda, e os
+**ligados a este serviço** (os que o têm como serviço gatilho). **+ Novo job** já vem com o projeto e o
+serviço escolhidos, e **Abrir** leva à [tela do job](/interface/schedules/#a-tela-do-job).
+
+### Fila de pré-deploy
 
 **FILA DE PRÉ-DEPLOY (N)** roda [jobs](/interface/schedules/) **em ordem** antes de cada
 deploy, *"manual ou webhook, um de cada vez. Se o exit code de algum for diferente de 0, a

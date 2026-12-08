@@ -8,7 +8,6 @@ import Shot from '../../../../components/Shot.astro';
 import dominios from '../../../../assets/ui/servico-dominios-en.png';
 import healthcheck from '../../../../assets/ui/servico-healthcheck-en.png';
 import avancado from '../../../../assets/ui/servico-avancado-en.png';
-import fila from '../../../../assets/ui/servico-avancado-fila-en.png';
 
 These are tabs of the [service screen](/en/interface/servico/). After changing any of them, **run a new Deploy** for the change to
 take effect in the container.
@@ -77,8 +76,8 @@ configure one before using it in production.
 
 <Shot
   src={avancado}
-  alt="The Advanced tab with the replicas and run command fields, and the start of the pre-deploy queue."
-  caption="The Advanced tab: replicas, command and pre-deploy queue."
+  alt="The Advanced tab with the replicas and run command fields."
+  caption="The Advanced tab: replicas and command."
 />
 
 | Field | What it does |
@@ -157,13 +156,14 @@ typed, the typed one wins: S3_ENDPOINT (project)"*. To start using the link's, d
 To change an existing link, click **Edit** on its row: the form fills with what is stored, and **Save link**
 replaces it in the same place.
 
-### The pre-deploy queue
 
-<Shot
-  src={fila}
-  alt="The end of the Advanced tab with the empty pre-deploy queue, the job selector and the Add to the queue button."
-  caption="The pre-deploy queue, empty."
-/>
+## The Jobs tab
+
+The **Jobs (N)** tab gathers the jobs tied to the service: the **pre-deploy queue**, in the order it runs, and
+the ones **linked to this service** (those using it as trigger). **+ New job** comes with project and service
+already chosen, and **Open** goes to the [job screen](/en/interface/schedules/#the-job-screen).
+
+### The pre-deploy queue
 
 **PRE-DEPLOY QUEUE (N)** runs [jobs](/en/interface/schedules/) **in order** before each deploy, *"manual or webhook, one at a time. If any one's
 exit code is different from 0, the queue stops and the deploy does not happen, and the following checks do not run."* With none, the

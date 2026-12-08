@@ -1,9 +1,9 @@
 ---
 title: Comandos do protocolo
-description: "Referência dos 178 comandos da API do Rustploy (POST /api/rpc): nome, campos, exemplo JSON e se a GUI ou a web UI os usam."
+description: "Referência dos 179 comandos da API do Rustploy (POST /api/rpc): nome, campos, exemplo JSON e se a GUI ou a web UI os usam."
 ---
 
-Toda a API do Rustploy passa por **um** endpoint, `POST /api/rpc`, que recebe um **comando** em JSON e devolve uma **resposta**. Esta página lista os **178 comandos**. A mesma lista vale para a ferramenta `rpc` do [MCP](/agentes/ferramentas/).
+Toda a API do Rustploy passa por **um** endpoint, `POST /api/rpc`, que recebe um **comando** em JSON e devolve uma **resposta**. Esta página lista os **179 comandos**. A mesma lista vale para a ferramenta `rpc` do [MCP](/agentes/ferramentas/).
 
 ## Como chamar
 
@@ -1606,7 +1606,22 @@ Troca só a descrição do job (`""` apaga), sem reenviar o resto. Resposta: `Jo
 | `job_id` | `String` |
 | `description` | `String` |
 
-**Usado por:** só pela API e pelo MCP (nenhuma tela).
+**Usado por:** GUI e web UI.
+
+### JobRename
+
+Troca só o nome do job, sem reenviar o resto nem mexer no agendamento. Resposta: `Job`.
+
+```json
+{"JobRename":{"job_id":"…","name":"…"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `job_id` | `String` |
+| `name` | `String` |
+
+**Usado por:** GUI e web UI.
 
 ### JobList
 
@@ -1671,7 +1686,7 @@ Cancela um `job_run` em andamento: mata o processo `docker compose up` de verdad
 | `job_id` | `String` |
 | `limit` | `usize` |
 
-**Usado por:** só pela API e pelo MCP (nenhuma tela).
+**Usado por:** GUI e web UI.
 
 ### GetJobLogs
 

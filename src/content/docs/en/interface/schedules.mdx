@@ -116,7 +116,7 @@ Takes a dump first. Afterwards, run the reset-passwords job.
 
 | Button | Effect |
 |---|---|
-| **✎ Edit** | opens the job for editing |
+| **Open** | opens the [job screen](#the-job-screen) |
 | **▶** | runs now, outside the schedule. While running it becomes **■** (cancel) |
 | **‖** / **⏵** | pauses or resumes the schedule; only on jobs with a recurrence |
 | **◐** | warms up: pulls images and builds the cache **without running** |
@@ -131,9 +131,24 @@ Takes a dump first. Afterwards, run the reset-passwords job.
   caption="The confirmation when removing a job (project names and the server address are blurred)."
 />
 
+## The job screen
+
+Like a service's: the **name** and **description** are edited in place and save themselves half a second after
+the last keystroke. Next to them are **Run now** (with warm and rebuild), **cancel** and **pause schedule**.
+**‹ Back** returns to where you came from.
+
+| Tab | What it holds |
+|---|---|
+| **General** | recurrence, compose source and main service. **✎ Edit** opens the form to change them |
+| **Variables** | the job's [variables and secrets](#a-jobs-variables-and-secrets) (a window in the web UI) |
+| **Runs** | the history, with start, end, exit code and each log |
+| **Advanced** | remove the job |
+
+Renaming needs daemon **0.1.99** or newer; on an older daemon the name is read-only.
+
 ## A job's variables and secrets
 
-The **🔑 Variables and secrets** button on the card opens a screen with the job's environment variables
+The **$** button (🔑 on the web) on the card opens the job's **Variables** tab, with the job's environment variables
 and the **job's secrets**, with the same buttons as a service's *Environment* tab and the project's variables:
 
 | Button | Effect |
@@ -155,4 +170,4 @@ This also applies to project and service variables.
 
 - If the job uses large images or a build, use **Warm** before the first run.
 - To run the job **before every deploy**, add it to the service's pre-deploy queue: see
-  [Domains, healthcheck and advanced options](/en/interface/servico-configuracao/#the-pre-deploy-queue).
+  [Domains, healthcheck and advanced options](/en/interface/servico-configuracao/#the-jobs-tab).

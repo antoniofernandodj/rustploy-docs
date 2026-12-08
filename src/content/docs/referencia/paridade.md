@@ -5,7 +5,7 @@ description: "Quais comandos do Rustploy existem só pela API e pelo MCP, quais 
 
 A GUI desktop e a web UI falam com a mesma API, mas cobrem conjuntos um pouco diferentes. Esta lista é gerada do código a cada versão.
 
-## Sem chamada direta de nenhuma tela (29)
+## Sem chamada direta de nenhuma tela (27)
 
 Nenhuma tela dispara estes comandos diretamente. Alguns dados (as listas do Docker, os jobs) aparecem nas telas mesmo assim, porque chegam no *snapshot* do painel. Para agir sobre eles, use `curl`, a ferramenta `rpc` do [MCP](/agentes/ferramentas/) ou um agente de IA.
 
@@ -19,9 +19,7 @@ Nenhuma tela dispara estes comandos diretamente. Alguns dados (as listas do Dock
 - [`SecretGenerate`](/referencia/comandos/#secretgenerate)
 - [`InfraAudit`](/referencia/comandos/#infraaudit)
 - [`StateGitStatus`](/referencia/comandos/#stategitstatus)
-- [`JobDescriptionSet`](/referencia/comandos/#jobdescriptionset)
 - [`JobListAll`](/referencia/comandos/#joblistall)
-- [`JobRunHistory`](/referencia/comandos/#jobrunhistory)
 - [`JobWarmStatus`](/referencia/comandos/#jobwarmstatus)
 - [`ServiceWarmStatusList`](/referencia/comandos/#servicewarmstatuslist)
 - [`PruneBuildCache`](/referencia/comandos/#prunebuildcache)

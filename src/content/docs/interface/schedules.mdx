@@ -119,7 +119,7 @@ Faz um dump antes. Depois, rode o job resetar-senhas.
 
 | Botão | Efeito |
 |---|---|
-| **✎ Editar** | abre o job para alterar |
+| **Abrir** | abre a [tela do job](#a-tela-do-job) |
 | **▶** | executa já, fora do agendamento. Com uma execução em andamento, vira **■** (cancelar) |
 | **‖** / **⏵** | pausa ou retoma o agendamento; só em job com recorrência |
 | **◐** | aquece: baixa as imagens e monta o cache de build **sem executar** |
@@ -134,9 +134,24 @@ Faz um dump antes. Depois, rode o job resetar-senhas.
   caption="A confirmação ao remover um job (os nomes dos projetos e o endereço do servidor estão borrados)."
 />
 
+## A tela do job
+
+Como a de um serviço: o **nome** e a **descrição** são editados no lugar e gravam sozinhos meio segundo depois
+da última tecla. Ao lado ficam **Rodar agora** (com aquecer e reconstruir), **cancelar** e **pausar o
+agendamento**. **‹ Voltar** retorna de onde você veio.
+
+| Aba | O que tem |
+|---|---|
+| **Geral** | recorrência, fonte do compose e main service. **✎ Editar** abre o formulário para mudá-los |
+| **Variáveis** | as [variáveis e secrets](#variáveis-e-secrets-de-um-job) do job (na web UI, abre em janela) |
+| **Execuções** | o histórico, com início, fim, código de saída e o log de cada uma |
+| **Avançado** | remover o job |
+
+Renomear pede daemon **0.1.99** ou mais novo; num daemon anterior o nome fica só leitura.
+
 ## Variáveis e secrets de um job
 
-A ação **🔑 Variáveis e secrets** do card abre uma tela com as variáveis de ambiente do job e os
+A ação **$** (🔑 na web) do card abre a aba **Variáveis** do job com as variáveis de ambiente do job e os
 **secrets do job**, com os mesmos botões da aba *Variáveis* de um serviço e das variáveis do projeto:
 
 | Botão | Efeito |
@@ -158,4 +173,4 @@ também para as variáveis de projetos e de serviços.
 
 - Se o job usa imagens grandes ou um build, use **Aquecer** antes da primeira execução.
 - Para rodar o job **antes de cada deploy**, adicione-o à fila de pré-deploy do serviço: veja
-  [Domínios, healthcheck e opções avançadas](/interface/servico-configuracao/#fila-de-pré-deploy).
+  [Domínios, healthcheck e opções avançadas](/interface/servico-configuracao/#a-aba-jobs).
