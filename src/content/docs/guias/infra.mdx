@@ -20,9 +20,13 @@ jobs) recebem o acesso, porque compartilham a rede.
 
 <Steps>
 
-1. Em **Infra**, clique em **Novo**, escolha a categoria, o motor e o nome. O deploy começa sozinho.
-2. Quando o item estiver no ar, escolha o projeto, dê o nome do recurso e clique em **Dar acesso**.
-3. Faça o redeploy dos serviços do projeto. A variável chega no deploy.
+1. Em **Infra**, clique em **Novo item**. É o mesmo assistente de "Novo serviço", só com **Banco**,
+   **Broker** e **Armazenamento**: escolha o motor e preencha os campos dele. Senha vazia = o Rustploy gera uma
+   forte e a guarda cifrada. O deploy começa sozinho.
+2. O item aparece como um card, como os serviços de um projeto. **Abrir** leva à tela dele, igual à de um serviço
+   (logs, variáveis, dados, backup), com a aba **Acessos**.
+3. Em **Acessos**, escolha o projeto, dê o nome do recurso e clique em **Dar acesso**.
+4. Faça o redeploy dos serviços do projeto. A variável chega no deploy.
 
 </Steps>
 
@@ -33,6 +37,11 @@ sua ganha. Num serviço Compose, o YAML precisa referenciar a variável (`${DATA
 No armazenamento, a chave entregue é a **da instância**: quem tem um bucket alcança todos os buckets dela.
 Apagar um bucket na Infra só tira o acesso; os arquivos continuam. Apagar um database ou um vhost **apaga os dados**.
 </Aside>
+
+## Excluir
+
+Enquanto o projeto tiver serviço **no ar**, o recurso e o acesso dele não podem ser excluídos: a aba mostra quem
+está usando. O mesmo vale para apagar o item inteiro. Pare os serviços antes.
 
 ## Mover um banco compartilhado que já existe
 

@@ -20,9 +20,13 @@ jobs) gets access, since they share a network.
 
 <Steps>
 
-1. In **Infra**, click **New**, pick the category, the engine and the name. The deploy starts by itself.
-2. Once the item is running, pick the project, name the resource and click **Grant access**.
-3. Redeploy the project's services. The variable arrives with the deploy.
+1. In **Infra**, click **New item**. It is the same wizard as "New service", with only **Database**, **Broker** and
+   **Storage**: pick the engine and fill in its fields. An empty password means Rustploy generates a strong one and
+   stores it encrypted. The deploy starts by itself.
+2. The item shows up as a card, like a project's services. **Open** takes you to its screen, the same as a service's
+   (logs, variables, data, backup), with an **Access** tab.
+3. Under **Access**, pick the project, name the resource and click **Grant access**.
+4. Redeploy the project's services. The variable arrives with the deploy.
 
 </Steps>
 
@@ -33,6 +37,11 @@ yours wins. In a Compose service, the YAML has to reference it (`${DATABASE_URL}
 For storage, the key delivered is the **instance key**: whoever has one bucket reaches all of its buckets.
 Deleting a bucket in Infra only removes access; the files stay. Deleting a database or a vhost **deletes the data**.
 </Aside>
+
+## Delete
+
+While the project has a **running** service, its resource and access cannot be deleted: the tab shows who is using
+them. The same goes for deleting the whole item. Stop the services first.
 
 ## Move an existing shared database
 
