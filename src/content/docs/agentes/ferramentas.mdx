@@ -1,9 +1,9 @@
 ---
 title: Referência das ferramentas MCP
-description: As dez ferramentas do servidor MCP do Rustploy (status, list_services, list_jobs, list_deploys, deploy, build_logs, ingress_routes, ingress_reconcile, rpc, manual), com argumentos e exemplos.
+description: As onze ferramentas do servidor MCP do Rustploy (deploy_guide, status, list_services, list_jobs, list_deploys, deploy, build_logs, ingress_routes, ingress_reconcile, rpc, manual), com argumentos e exemplos.
 ---
 
-O servidor MCP expõe dez ferramentas. Elas cobrem os caminhos frequentes já
+O servidor MCP expõe onze ferramentas. Elas cobrem os caminhos frequentes já
 resolvidos; para todo o resto existe `rpc`.
 
 | Ferramenta | Argumentos | Para quê |
@@ -18,6 +18,23 @@ resolvidos; para todo o resto existe `rpc`.
 | `ingress_reconcile` | `service_id` (opcional) | recalcula as rotas sem redeploy |
 | `rpc` | `command` | qualquer comando do protocolo |
 | `manual` | | o manual completo que o daemon serve aos agentes |
+| `deploy_guide` | | o roteiro para subir um projeto (daemon 0.1.102+) |
+
+## `deploy_guide`
+
+O agente é instruído a ler este roteiro antes de criar qualquer coisa. Ele manda **orientar, não fazer
+sozinho**: examinar o repositório, mostrar um plano e executar só o que você aprovar. O roteiro cobre:
+
+- reaproveitar a [Infra](/guias/infra/) que já existe (banco, fila, cache, storage) e os volumes;
+- segredos gerados no servidor (JWT com 50 caracteres; senhas com no mínimo 16);
+- API, frontend, worker e tarefas agendadas;
+- um job para cada um de lint, testes, migrações e seed, com Dockerfile e Compose. O seed só insere o que
+  ainda não existe, e os testes usam um banco descartável.
+
+Se o agente criar um banco, fila ou storage havendo uma instância compartilhada do mesmo tipo, a resposta
+traz um `aviso` dizendo qual é. Nada é recusado nem desfeito.
+
+Para usar, basta pedir: *"quero subir este projeto no rustploy"*.
 
 ## `list_jobs`
 

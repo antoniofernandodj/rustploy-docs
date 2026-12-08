@@ -1,11 +1,11 @@
 ---
 title: MCP tools reference
-description: The ten tools of Rustploy's MCP server (status, list_services, list_jobs, list_deploys, deploy, build_logs, ingress_routes, ingress_reconcile, rpc, manual), with arguments and examples.
+description: The eleven tools of Rustploy's MCP server (deploy_guide, status, list_services, list_jobs, list_deploys, deploy, build_logs, ingress_routes, ingress_reconcile, rpc, manual), with arguments and examples.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-The MCP server exposes ten tools. They cover the frequent paths already worked out; for everything else there is `rpc`.
+The MCP server exposes eleven tools. They cover the frequent paths already worked out; for everything else there is `rpc`.
 
 | Tool | Arguments | What for |
 |---|---|---|
@@ -19,6 +19,23 @@ The MCP server exposes ten tools. They cover the frequent paths already worked o
 | `ingress_reconcile` | `service_id` (optional) | recomputes routes without a redeploy |
 | `rpc` | `command` | any protocol command |
 | `manual` | | the full manual the daemon serves to agents |
+| `deploy_guide` | | the walkthrough for deploying a project (daemon 0.1.102+) |
+
+## `deploy_guide`
+
+The agent is told to read this walkthrough before creating anything. It says to **guide, not act alone**:
+inspect the repository, show a plan and run only what you approve. It covers:
+
+- reusing the existing shared [infra](/en/guias/infra/) (database, queue, cache, storage) and volumes;
+- secrets generated on the server (50-character JWT secrets; passwords of at least 16);
+- API, frontend, workers and scheduled tasks;
+- one job each for lint, tests, migrations and seed, with a Dockerfile and Compose file. The seed only inserts
+  what is missing, and tests use a throwaway database.
+
+If the agent creates a database, queue or storage while a shared instance of the same kind exists, the
+response carries an `aviso` (notice) naming it. Nothing is refused or undone.
+
+Just ask: *"I want to deploy this project to rustploy"*.
 
 ## `list_jobs`
 
