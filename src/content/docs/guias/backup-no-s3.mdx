@@ -55,6 +55,7 @@ Como funciona:
 
 - **Banco:** o dump é feito com o serviço **no ar** e não o interrompe.
 - **Volume comum:** o serviço é **parado** durante a cópia e religado depois (a não ser que você desmarque).
+- **Postgres compartilhado:** nunca é parado, mesmo com a opção marcada: a cópia é feita com `pg_basebackup`.
 - **Uma coisa de cada vez:** o backup espera a vez na [fila de deploys](/guias/fila-de-deploys/), então não roda junto
   com um build nem com outro backup.
 - **Retenção:** os mais antigos só são apagados **depois** que o novo subiu com sucesso, e o novo nunca é apagado.

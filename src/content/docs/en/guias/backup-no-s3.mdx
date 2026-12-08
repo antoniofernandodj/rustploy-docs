@@ -99,3 +99,7 @@ Details in the [agent manual](/en/agentes/manual/).
 - [Export and import a service's data](/en/guias/dados-do-servico/)
 - [Keys and secrets](/en/guias/chaves-e-segredos/)
 - [Backup and restore](/en/guias/backup/)
+
+:::note
+A **shared Postgres** is never stopped, even with the stop option on: it is copied with `pg_basebackup`.
+:::

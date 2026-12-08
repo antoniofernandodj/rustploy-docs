@@ -26,6 +26,7 @@ same package, with scheduling, retention and one-click restore.
 | Service | What goes | How |
 |---|---|---|
 | Postgres, MySQL, MariaDB, MongoDB | a **logical dump** of the database | made inside the service's own container, while it keeps running |
+| **Shared** Postgres (Infra item) | a **tar** of the volume, taken with `pg_basebackup` | while the server **keeps running** (stopping it would take down the apps that use it). Needs free disk space the size of the database |
 | Anything else with volumes (Redis, Kafka, uploads…) | a **tar** of each volume | the service is **stopped** during the copy and restarted afterwards |
 | No volumes | nothing | the tab says there is no data |
 

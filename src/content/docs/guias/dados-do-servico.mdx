@@ -27,6 +27,7 @@ Para fazer isso **sozinho e em horários marcados**, enviando para um S3, veja
 |---|---|---|
 | Postgres, MySQL, MariaDB, MongoDB | um **dump lógico** do banco | feito dentro do container do próprio serviço, com ele no ar |
 | Qualquer outro com volumes (Redis, Kafka, uploads…) | um **tar** de cada volume | o serviço é **parado** durante a cópia e religado depois |
+| Postgres **compartilhado** (item da Infra) | o **tar** do volume, tirado com `pg_basebackup` | com o servidor **no ar**: pará-lo derrubaria os apps que o usam. Precisa de espaço livre do tamanho do banco |
 | Sem volumes | nada | a aba avisa que não há dados |
 
 Bancos usam dump lógico porque o tar do diretório de um banco no ar pode sair corrompido e só serve para a
