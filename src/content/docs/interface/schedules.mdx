@@ -6,6 +6,7 @@ description: A tela Jobs do app desktop do Rustploy e a janela Novo job - escolh
 import { Aside } from '@astrojs/starlight/components';
 import Shot from '../../../components/Shot.astro';
 import jobsCards from '../../../assets/ui/jobs-cards.png';
+import jobTela from '../../../assets/ui/job-tela.png';
 import removerJob from '../../../assets/ui/jobs-remover-confirmacao.png';
 import schedules from '../../../assets/ui/schedules-novo-job.png';
 import compose from '../../../assets/ui/novo-job-compose.png';
@@ -54,7 +55,7 @@ Clique em **+ Novo job**. A janela tem etapas:
 | **FONTE DO COMPOSE** | **Compose** (cole o YAML) ou **Git** |
 | **DOCKER-COMPOSE.YML** | o YAML. A tela traz um exemplo mínimo com `busybox` |
 | **MAIN SERVICE** | o **nome do serviço dentro do compose acima** cujo código de saída decide se o job deu certo |
-| **VARIÁVEIS E SECRETS** | na **edição**, o botão **🔑 Variáveis e secrets** abre o painel (veja [Variáveis e secrets de um job](#variáveis-e-secrets-de-um-job)); na **criação**, esse painel aparece no passo seguinte, logo depois de **Criar job**, porque os secrets de um job precisam do id dele. As variáveis do job vencem as do projeto e as do serviço gatilho |
+| **VARIÁVEIS E SECRETS** | variáveis do job, já na criação. Os **secrets** do job são criados depois, na aba **Variáveis** da [tela do job](#a-tela-do-job), que abre ao criar. As variáveis do job vencem as do projeto e as do serviço gatilho |
 
 ### Fonte do compose: Git
 
@@ -93,7 +94,7 @@ Clique em **Criar job**. **‹ Voltar** retorna à etapa anterior.
 
 ## Descrição do job
 
-O campo **DESCRIÇÃO** da janela do job diz para que ele serve. Escreva na **primeira linha** o resumo
+O campo **DESCRIÇÃO** (na janela Novo job e no topo da tela do job) diz para que ele serve. Escreva na **primeira linha** o resumo
 (é ela que aparece nas listas e que um agente recebe em
 [`list_jobs`](/agentes/ferramentas/)) e, nas linhas seguintes, o que for preciso: o que o job altera,
 quando rodar, o que conferir antes. Por exemplo:
@@ -114,7 +115,7 @@ Faz um dump antes. Depois, rode o job resetar-senhas.
 <Shot
   src={jobsCards}
   alt="Tela Jobs com três cards: nome, selos de aquecimento e última execução, recorrência, próxima execução e os botões de ação."
-  caption="Os cards de job (um deles em execução)."
+  caption="Os cards de job."
 />
 
 | Botão | Efeito |
@@ -125,7 +126,6 @@ Faz um dump antes. Depois, rode o job resetar-senhas.
 | **◐** | aquece: baixa as imagens e monta o cache de build **sem executar** |
 | **↻** | com o job quente, [reconstrói do zero](/guias/jobs/#reconstruir-do-zero), sem cache |
 | **≡** | a saída (stdout e stderr) da última execução |
-| **$** (🔑 na web) | [variáveis e secrets](#variáveis-e-secrets-de-um-job) do job |
 | **✕** | apaga o job, depois de **pedir confirmação**. Se ele estiver na fila de pré-deploy de algum serviço, a confirmação diz quais |
 
 <Shot
@@ -139,11 +139,18 @@ Faz um dump antes. Depois, rode o job resetar-senhas.
 Como a de um serviço: o **nome** e a **descrição** são editados no lugar e gravam sozinhos meio segundo depois
 da última tecla. Ao lado ficam **Rodar agora** (com aquecer e reconstruir), **cancelar** e **pausar o
 agendamento**. **‹ Voltar** retorna de onde você veio.
+O menu lateral mantém destacado o lugar de onde você abriu o job: **Jobs**, **Projetos** ou **Infra**.
+
+<Shot
+  src={jobTela}
+  alt="Tela de um job com o nome, os selos, o botão Rodar agora, as abas e o formulário de fonte do compose, main service e recorrência."
+  caption="A tela do job, na aba Geral."
+/>
 
 | Aba | O que tem |
 |---|---|
-| **Geral** | recorrência, fonte do compose e main service. **✎ Editar** abre o formulário para mudá-los |
-| **Variáveis** | as [variáveis e secrets](#variáveis-e-secrets-de-um-job) do job (na web UI, abre em janela) |
+| **Geral** | o formulário completo: fonte do compose (colado ou Git, com conta, repositório, branch e caminho), main service e recorrência. Mudou? Clique em **Salvar** |
+| **Variáveis** | as [variáveis e secrets](#variáveis-e-secrets-de-um-job) do job |
 | **Execuções** | o histórico, com início, fim, código de saída e o log de cada uma |
 | **Avançado** | remover o job |
 
@@ -151,7 +158,7 @@ Renomear pede daemon **0.1.99** ou mais novo; num daemon anterior o nome fica s�
 
 ## Variáveis e secrets de um job
 
-A ação **$** (🔑 na web) do card abre a aba **Variáveis** do job com as variáveis de ambiente do job e os
+A aba **Variáveis** da tela do job tem as variáveis de ambiente do job e os
 **secrets do job**, com os mesmos botões da aba *Variáveis* de um serviço e das variáveis do projeto:
 
 | Botão | Efeito |

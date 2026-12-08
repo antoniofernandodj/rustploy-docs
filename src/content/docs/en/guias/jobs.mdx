@@ -63,7 +63,7 @@ With `MAIN SERVICE` = `job`. If `pg_dump` exits with a code other than 0, the ru
 
 ## A job's actions
 
-The **⋯** button on the row opens the actions panel:
+Each job is a card; **Open** takes you to the [job screen](/en/interface/schedules/#the-job-screen), where everything is configured. The actions:
 
 | Action | Effect |
 |---|---|
@@ -72,7 +72,7 @@ The **⋯** button on the row opens the actions panel:
 | **◐ Warm** | prepares the job without running it (see below) |
 | **↻ Rebuild (no cache)** | only with the job **warm**: rebuilds from scratch (see below) |
 | **≡ View logs** | output (stdout and stderr) of the runs |
-| **✎ Edit** | changes the job |
+| **Open** | the job screen: configuration, variables, runs and removal |
 | **✕ Remove** | deletes the job |
 
 Jobs and deploys share the **same queue**: one at a time on the server. A manual job may wait its turn behind a deploy.
