@@ -953,7 +953,7 @@ Removes the old database (**deletes its data**) after the observation period.
 | `acme_email` | `Option<String>` |
 | `registry_domain` | `Option<String>` |
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### Ping
 

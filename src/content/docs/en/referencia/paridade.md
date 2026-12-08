@@ -44,9 +44,8 @@ No screen fires these commands directly. Some data (the Docker lists, the jobs) 
 - [`ServiceList`](/en/referencia/comandos/#servicelist)
 - [`JobList`](/en/referencia/comandos/#joblist)
 
-## Web UI only (2)
+## Web UI only (1)
 
 - [`ServiceCreate`](/en/referencia/comandos/#servicecreate)
-- [`SetDaemonSettings`](/en/referencia/comandos/#setdaemonsettings)
 
 Everything else exists in both interfaces. The log and metrics subscription commands (`LogsSubscribe`, `MetricsSubscribe`) were replaced by the SSE streams and do not appear here.

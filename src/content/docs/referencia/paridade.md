@@ -44,9 +44,8 @@ Nenhuma tela dispara estes comandos diretamente. Alguns dados (as listas do Dock
 - [`ServiceList`](/referencia/comandos/#servicelist)
 - [`JobList`](/referencia/comandos/#joblist)
 
-## Só na web UI (2)
+## Só na web UI (1)
 
 - [`ServiceCreate`](/referencia/comandos/#servicecreate)
-- [`SetDaemonSettings`](/referencia/comandos/#setdaemonsettings)
 
 Todo o resto existe nas duas interfaces. Os comandos de assinatura de logs e métricas (`LogsSubscribe`, `MetricsSubscribe`) foram trocados pelos streams SSE e não aparecem aqui.

@@ -953,7 +953,7 @@ Remove o banco antigo (**apaga os dados dele**) após o período de observação
 | `acme_email` | `Option<String>` |
 | `registry_domain` | `Option<String>` |
 
-**Usado por:** web UI.
+**Usado por:** GUI e web UI.
 
 ### Ping
 
