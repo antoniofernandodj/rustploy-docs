@@ -67,12 +67,12 @@ An error comes as `{"Err":{"code":"…","message":"…"}}`.
 | `GitRepos` | `Vec<GitRepo>` |
 | `GitBranches` | `Vec<GitBranch>` |
 | `PruneResult` | `count: u32`, `reclaimed_bytes: u64` |
-| `DockerCleanupConfig` | `config: DockerCleanupConfig`, `last_run: Option<DockerCleanupLastRun>` |
+| `RuntimeCleanupConfig` | `config: RuntimeCleanupConfig`, `last_run: Option<RuntimeCleanupLastRun>` |
 | `EnvBackupSnapshots` | `Vec<String>` |
-| `DockerImages` | `Vec<DockerImageInfo>` |
-| `DockerVolumes` | `Vec<DockerVolumeInfo>` |
-| `DockerNetworks` | `Vec<DockerNetworkInfo>` |
-| `DockerContainers` | `Vec<DockerContainerInfo>` |
+| `RuntimeImages` | `Vec<RuntimeImageInfo>` |
+| `RuntimeVolumes` | `Vec<RuntimeVolumeInfo>` |
+| `RuntimeNetworks` | `Vec<RuntimeNetworkInfo>` |
+| `RuntimeContainers` | `Vec<RuntimeContainerInfo>` |
 | `StopAllResult` | `count: u32` |
 | `IngressRoutes` | `IngressSnapshot` |
 | `WizardCatalog` | `dbs: String`, `brokers: String`, `storages: String`, `templates: String` |

@@ -172,6 +172,12 @@ warm/cold badge), `infra_audit` and `state_git` (git sync). `status` and `engine
 tick (they carry the uptime); with `?patch=1`, a regular tick sends only those two, a few hundred
 bytes, instead of the whole snapshot.
 
+With `?names=runtime` (what the desktop app and the web UI ask for since daemon 0.1.103), the four
+`docker_*` keys arrive as `runtime_images`, `runtime_volumes`, `runtime_networks` and
+`runtime_containers`, and the `DockerCleanupCompleted` event as `RuntimeCleanupCompleted`. Without
+the parameter, the old names still apply. Commands follow the same rule: the `Docker*` ones are
+still accepted and answer under the name used.
+
 <Aside type="note">
   **Logs** (container, build and job) do **not** go through `/api/events`: a chatty service would
   overwhelm the dashboard. They have their own routes, below.

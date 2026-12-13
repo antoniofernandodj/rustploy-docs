@@ -171,6 +171,12 @@ recentes), `projects` (cada um com a lista dos nomes de `secrets`, nunca os valo
 `status` e `engine` mudam a todo tick (trazem o uptime); com `?patch=1`, o tick comum manda só
 essas duas, em poucas centenas de bytes, no lugar do snapshot inteiro.
 
+Com `?names=runtime` (o que o app desktop e a web UI pedem desde o daemon 0.1.103), as quatro
+chaves `docker_*` chegam como `runtime_images`, `runtime_volumes`, `runtime_networks` e
+`runtime_containers`, e o evento `DockerCleanupCompleted` como `RuntimeCleanupCompleted`. Sem o
+parâmetro, os nomes antigos continuam valendo. Os comandos seguem a mesma regra: os `Docker*`
+continuam aceitos e respondem no nome usado.
+
 <Aside type="note">
   Os **logs** (de container, de build e de job) **não** passam por `/api/events`: um serviço que
   loga muito sufocaria o painel. Eles têm rotas próprias, abaixo.

@@ -41,6 +41,7 @@ A failure comes as `{"Err":{"code":"…","message":"…"}}`. The examples below 
 - [Jobs (tarefas one-shot via docker-compose, agendadas ou manuais)](#jobs-tarefas-one-shot-via-docker-compose-agendadas-ou-manuais)
 - [Docker](#docker)
 - [Limpeza automática (agendada) dos recursos acima](#limpeza-automatica-agendada-dos-recursos-acima)
+- [Docker inventory (every image/volume/network on the host, not just](#docker-inventory-every-image-volume-network-on-the-host-not-just)
 - [Remoção INDIVIDUAL de um recurso Docker (o par por-item dos `Prune*`)](#remocao-individual-de-um-recurso-docker-o-par-por-item-dos-prune)
 - [Ingress](#ingress)
 - [Ingress proxy](#ingress-proxy)
@@ -113,7 +114,7 @@ Sets the display order of a project's services: `service_ids` in the desired ord
 | `project_id` | `String` |
 | `service_ids` | `Vec<String>` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### EnvironmentCreate
 
@@ -128,7 +129,7 @@ Creates an **environment** (staging, preview…) from project `project_id`: a ne
 | `project_id` | `String` |
 | `name` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### EnvironmentList
 
@@ -187,7 +188,7 @@ Compares environment `project_id` with its origin: service by service, the relea
 | `confirm_name` | `String` |
 | `delete_volumes` | `bool` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### ProjectEnvSet
 
@@ -216,7 +217,7 @@ Deploys **every service of the project** and its dependencies, queued in the ord
 | `project_id` | `String` |
 | `skip_running` | `bool` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### ProjectDeployPlan
 
@@ -231,7 +232,7 @@ Dry run of `ProjectDeploy`: returns the order in which each service would be que
 | `project_id` | `String` |
 | `skip_running` | `bool` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ## Services
 
@@ -287,7 +288,7 @@ Deletes the service. `delete_volumes`: also deletes its named volumes (the **dat
 | `delete_volumes` | `bool` |
 | `delete_external_volumes` | `bool`<br />Apaga também os volumes **emprestados** (os `external: true` do Compose, que já existiam antes da stack). Sem isso eles ficam, mesmo com `delete_volumes`. |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### ServiceVolumeAttach
 
@@ -329,7 +330,7 @@ Removes the mount at `container_path` (the data stays on the server). Applies on
 |---|---|
 | `project_id` | `String` |
 
-**Used by:** GUI.
+**Used by:** only by the API and the MCP (no screen).
 
 ### ServiceGet
 
@@ -365,7 +366,7 @@ Removes the mount at `container_path` (the data stays on the server). Applies on
 |---|---|
 | `service_id` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### ServiceConnectionInfo
 
@@ -379,7 +380,7 @@ Host and connection URL **inside** the project Docker network (assembled in the 
 |---|---|
 | `service_id` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ## Deploys
 
@@ -541,7 +542,7 @@ What changes going from `against_release_id` to `release_id`; without `against_r
 |---|---|
 | `deployment_id` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ## Logs and metrics
 
@@ -890,7 +891,7 @@ Points the app back to the old database (env var + services).
 |---|---|
 | `id` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### MigrationDiscard
 
@@ -904,7 +905,7 @@ Removes the old database (**deletes its data**) after the observation period.
 |---|---|
 | `id` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ## Webhooks
 
@@ -930,7 +931,7 @@ Removes the old database (**deletes its data**) after the observation period.
 |---|---|
 | `service_id` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ## Daemon
 
@@ -953,7 +954,7 @@ Removes the old database (**deletes its data**) after the observation period.
 | `acme_email` | `Option<String>` |
 | `registry_domain` | `Option<String>` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### Ping
 
@@ -1100,7 +1101,7 @@ Liga/desliga/configura a sincronização. `mode`: `off` | `commit` | `sync`. Lig
 | `branch` | `Option<String>` |
 | `provider_id` | `Option<String>` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### StateGitSyncNow
 
@@ -1110,7 +1111,7 @@ Liga/desliga/configura a sincronização. `mode`: `off` | `commit` | `sync`. Lig
 "StateGitSyncNow"
 ```
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### StateGitResume
 
@@ -1120,7 +1121,7 @@ Retoma a sincronização pausada por histórico divergido (depois de resolver no
 "StateGitResume"
 ```
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### StateGitResolve
 
@@ -1134,7 +1135,7 @@ Resolve a divergência **sem usar o terminal**: descarta um dos lados, com cópi
 |---|---|
 | `choice` | `StateGitResolveChoice` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### StateGitDismissRemoval
 
@@ -1148,7 +1149,7 @@ Esquece uma marca de "removido no git" (`id` vem em `StateGitStatus.removed_in_g
 |---|---|
 | `id` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### InfraAuditAllow
 
@@ -1165,11 +1166,11 @@ Marca (ou desmarca) uma **suspeita** da auditoria como "não é segredo", para n
 | `what` | `String` |
 | `allowed` | `bool` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### StopContainer
 
-Para um container (`id` completo, vindo de `DockerContainers`). **Recusa** container que ainda pertence a um serviço do estado: esses se param pelo serviço. Serve ao container órfão ("removido no git"): parar aqui e depois `RemoveContainer`.
+Para um container (`id` completo, vindo de `RuntimeContainers`). **Recusa** container que ainda pertence a um serviço do estado: esses se param pelo serviço. Serve ao container órfão ("removido no git"): parar aqui e depois `RemoveContainer`.
 
 ```json
 {"StopContainer":{"id":"…"}}
@@ -1263,7 +1264,7 @@ Downloads the infra: the same files git sync writes to the repository (`settings
 "InfraDownload"
 ```
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ## Copy a service between servers
 
@@ -1295,7 +1296,7 @@ Generates the service package (YAML). `project_env_keys` are the project variabl
 | `include_values` | `bool` |
 | `project_env_keys` | `Vec<String>` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### ServiceImport
 
@@ -1307,7 +1308,7 @@ Creates ONE new service from a package, overwriting nothing. `dry_run` only retu
 
 The value is a `ServiceImportReq`.
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ## Pacote de serviço (copiar um serviço entre servidores)
 
@@ -1337,7 +1338,7 @@ Portas do container que o serviço provavelmente tem (o que o container escuta, 
 |---|---|
 | `service_id` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### BackupDestinationGet
 
@@ -1415,7 +1416,7 @@ Faz o backup dos dados do serviço para o S3 **em segundo plano** (volumes e ban
 | `stop` | `bool` |
 | `keep` | `Option<u32>` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### ServiceBackupRestore
 
@@ -1431,7 +1432,7 @@ Restaura um backup do S3 **substituindo** os dados atuais do serviço, em segund
 | `key` | `String` |
 | `confirm` | `bool` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### ServiceBackupDelete
 
@@ -1446,7 +1447,7 @@ Apaga um backup do S3. Resposta: `Ok`.
 | `service_id` | `String` |
 | `key` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### ServiceBackupPolicySet
 
@@ -1461,7 +1462,7 @@ Grava (ou, com `None`, apaga) a política de backup automático do serviço. Lig
 | `service_id` | `String` |
 | `policy` | `Option<BackupPolicy>` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### ServerRecoverStart
 
@@ -1478,7 +1479,7 @@ Grava (ou, com `None`, apaga) a política de backup automático do serviço. Lig
 | `branch` | `Option<String>` |
 | `recovery_key` | `String`<br />A chave privada de recuperação (`AGE-SECRET-KEY-1…`). |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### ServerRecoverStatus
 
@@ -1498,7 +1499,7 @@ Recuperação (passo 2): restaura os dados e sobe cada serviço na ordem das dep
 "ServerRecoverRun"
 ```
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### ServerRecoverCancel
 
@@ -1508,7 +1509,7 @@ Desiste: esquece a chave de recuperação da memória. A infra restaurada contin
 "ServerRecoverCancel"
 ```
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### RecoveryKeyStatus
 
@@ -1535,7 +1536,7 @@ A chave **pública** de recuperação deste servidor (`[secrets] recovery_recipi
 | `infra_branch` | `Option<String>` |
 | `provider_id` | `Option<String>` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ## Jobs
 
@@ -1558,7 +1559,7 @@ A chave **pública** de recuperação deste servidor (`[secrets] recovery_recipi
 | `env_comments` | `Vec<EnvComment>` |
 | `recurrence` | `Option<Recurrence>` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### JobUpdate
 
@@ -1754,7 +1755,7 @@ Warms the service: builds its image in the single queue slot so the next deploy 
 | `service_id` | `String` |
 | `force` | `bool` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ## Docker
 
@@ -1809,68 +1810,6 @@ Warms the service: builds its image in the single queue slot so the next deploy 
 ```
 
 **Used by:** GUI and web UI.
-
-### DockerCleanupConfigGet
-
-```json
-"DockerCleanupConfigGet"
-```
-
-**Used by:** GUI and web UI.
-
-### DockerCleanupConfigSet
-
-```json
-{"DockerCleanupConfigSet":{"config":"{…}"}}
-```
-
-| Field | Type |
-|---|---|
-| `config` | `DockerCleanupConfig` |
-
-**Used by:** GUI and web UI.
-
-### DockerCleanupRunNow
-
-```json
-"DockerCleanupRunNow"
-```
-
-**Used by:** GUI and web UI.
-
-### DockerImages
-
-```json
-"DockerImages"
-```
-
-**Used by:** only by the API and the MCP (no screen).
-
-### DockerVolumes
-
-```json
-"DockerVolumes"
-```
-
-**Used by:** only by the API and the MCP (no screen).
-
-### DockerNetworks
-
-```json
-"DockerNetworks"
-```
-
-**Used by:** only by the API and the MCP (no screen).
-
-### DockerContainers
-
-Every container on the host (running + stopped), for the Containers sub-tab.
-
-```json
-"DockerContainers"
-```
-
-**Used by:** only by the API and the MCP (no screen).
 
 ### RemoveContainer
 
@@ -1928,9 +1867,37 @@ Stops every container labeled `rustploy.managed=true`, regardless of what the DB
 "StopAllManaged"
 ```
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ## Limpeza automática (agendada) dos recursos acima
+
+### RuntimeCleanupConfigGet
+
+```json
+"RuntimeCleanupConfigGet"
+```
+
+**Used by:** GUI and web UI.
+
+### RuntimeCleanupConfigSet
+
+```json
+{"RuntimeCleanupConfigSet":{"config":"{…}"}}
+```
+
+| Field | Type |
+|---|---|
+| `config` | `RuntimeCleanupConfig` |
+
+**Used by:** GUI and web UI.
+
+### RuntimeCleanupRunNow
+
+```json
+"RuntimeCleanupRunNow"
+```
+
+**Used by:** GUI and web UI.
 
 ### WarmAfterCleanupTargets
 
@@ -1957,6 +1924,42 @@ Escolhe se `id` (serviço ou job) é aquecido depois da limpeza. Escolher o padr
 
 **Used by:** GUI and web UI.
 
+## Docker inventory (every image/volume/network on the host, not just
+
+### RuntimeImages
+
+```json
+"RuntimeImages"
+```
+
+**Used by:** only by the API and the MCP (no screen).
+
+### RuntimeVolumes
+
+```json
+"RuntimeVolumes"
+```
+
+**Used by:** only by the API and the MCP (no screen).
+
+### RuntimeNetworks
+
+```json
+"RuntimeNetworks"
+```
+
+**Used by:** only by the API and the MCP (no screen).
+
+### RuntimeContainers
+
+Todo container do host (rodando + parado), para a sub-aba Containers.
+
+```json
+"RuntimeContainers"
+```
+
+**Used by:** only by the API and the MCP (no screen).
+
 ## Remoção INDIVIDUAL de um recurso Docker (o par por-item dos `Prune*`)
 
 ### VolumeList
@@ -1982,7 +1985,7 @@ Insere no texto de um Compose a declaração `external: true` de um volume que j
 | `content` | `String` |
 | `volume_name` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ## Ingress
 
@@ -2156,7 +2159,7 @@ Atualiza o daemon para a última release **estável** (a que o `CheckUpdate` vê
 |---|---|
 | `allow_active_deploys` | `bool` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### UpdateStatus
 
@@ -2176,7 +2179,7 @@ Volta os binários para os do backup da última atualização (o único caminho 
 "UpdateRollback"
 ```
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### ApplyAppUpdate
 
@@ -2229,7 +2232,7 @@ Remove uma conta git. **Recusa** (`InUse`, com a lista) enquanto algum serviço 
 | `id` | `String` |
 | `force` | `bool` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### GitOAuthStart
 
@@ -2255,7 +2258,7 @@ Returns the Gitea authorization URL for the client to open in a browser.
 |---|---|
 | `provider_id` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### GitBranchList
 
@@ -2268,7 +2271,7 @@ Returns the Gitea authorization URL for the client to open in a browser.
 | `provider_id` | `String` |
 | `repo_full_name` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ## Wizard and templates
 

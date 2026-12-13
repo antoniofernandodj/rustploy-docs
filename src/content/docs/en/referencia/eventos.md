@@ -113,14 +113,14 @@ Start/end of a job run.
 
 The global deploy queue changed (queued, started, finished, reordered, cancelled or paused/resumed). A light signal: the client re-fetches `DeployEngineStatus` when it receives it. Deliberately appended at the end of the enum.
 
-### DockerCleanupCompleted
+### RuntimeCleanupCompleted
 
-An automatic cleanup (or "Run now") finished — triggered by `maintenance::scheduler_loop` or by `Command::DockerCleanupRunNow`. It is not per-service, so it falls in the "always true" arm of `matches`.
+Uma limpeza automática (ou "Executar agora") terminou — disparada pelo `maintenance::scheduler_loop` ou por `Command::RuntimeCleanupRunNow`. Não é por-serviço, então cai no braço "sempre true" de `matches`.
 
 | Field | Type |
 |---|---|
 | `at` | `chrono::DateTime<chrono::Utc>` |
-| `results` | `Vec<DockerCleanupResourceResult>` |
+| `results` | `Vec<RuntimeCleanupResourceResult>` |
 
 ### JobWarmChanged
 

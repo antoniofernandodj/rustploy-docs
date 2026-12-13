@@ -113,14 +113,14 @@ Início/fim de uma execução de job.
 
 A fila global de deploys mudou (enfileirou, começou, terminou, reordenou, cancelou ou pausou/retomou). Sinal leve: o cliente refaz o `DeployEngineStatus` ao recebê-lo. Anexado no fim do enum de propósito.
 
-### DockerCleanupCompleted
+### RuntimeCleanupCompleted
 
-Uma limpeza automática (ou "Executar agora") terminou — disparada pelo `maintenance::scheduler_loop` ou por `Command::DockerCleanupRunNow`. Não é por-serviço, então cai no braço "sempre true" de `matches`.
+Uma limpeza automática (ou "Executar agora") terminou — disparada pelo `maintenance::scheduler_loop` ou por `Command::RuntimeCleanupRunNow`. Não é por-serviço, então cai no braço "sempre true" de `matches`.
 
 | Campo | Tipo |
 |---|---|
 | `at` | `chrono::DateTime<chrono::Utc>` |
-| `results` | `Vec<DockerCleanupResourceResult>` |
+| `results` | `Vec<RuntimeCleanupResourceResult>` |
 
 ### JobWarmChanged
 
