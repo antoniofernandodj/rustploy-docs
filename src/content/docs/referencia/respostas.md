@@ -1,6 +1,6 @@
 ---
 title: Respostas do protocolo
-description: "As 88 variantes de resposta de POST /api/rpc no Rustploy, com o tipo que cada uma carrega, e como reconhecer um erro."
+description: "As 99 variantes de resposta de POST /api/rpc no Rustploy, com o tipo que cada uma carrega, e como reconhecer um erro."
 ---
 
 Cada [comando](/referencia/comandos/) devolve uma destas variantes. Uma resposta **com campos** é um objeto de uma chave; **sem campos**, a string nua (`"Ok"`).
@@ -49,6 +49,15 @@ Um erro vem como `{"Err":{"code":"…","message":"…"}}`.
 | `DaemonSettings` | `public_base_url: String`, `acme_email: Option<String>`, `registry_domain: Option<String>` |
 | `SecretNames` | `Vec<String>` |
 | `SecretGenerated` | `name: String`, `created: bool`, `length: u32`, `fingerprint: String` |
+| `RemoteServers` | `Vec<RemoteServer>` |
+| `RemoteServer` | `RemoteServer` |
+| `SecretsPublicKey` | `public_key: String` |
+| `SecretSealed` | `name: String`, `envelope: String`, `length: u32`, `fingerprint: String` |
+| `RemoteSecretCopied` | `RemoteSecretCopyResult` |
+| `RemoteServiceSecretsCopied` | `Vec<RemoteServiceSecretCopy>` |
+| `RemoteEnvImportPlan` | `RemoteEnvImportPlan` |
+| `RemoteEnvImported` | `Vec<RemoteEnvImportItem>` |
+| `RemoteLinkPlan` | `RemoteLinkPlan` |
 | `StateGit` | `StateGitStatus` |
 | `InfraAudit` | `Vec<PlaintextFinding>` |
 | `InfraFiles` | `Vec<InfraFile>` |
@@ -66,6 +75,8 @@ Um erro vem como `{"Err":{"code":"…","message":"…"}}`.
 | `OAuthUrl` | `String` |
 | `GitRepos` | `Vec<GitRepo>` |
 | `GitBranches` | `Vec<GitBranch>` |
+| `GitRepoRefs` | `Vec<GitRepoRef>` |
+| `GitRepoPins` | `Vec<GitRepoPinResult>` |
 | `PruneResult` | `count: u32`, `reclaimed_bytes: u64` |
 | `RuntimeCleanupConfig` | `config: RuntimeCleanupConfig`, `last_run: Option<RuntimeCleanupLastRun>` |
 | `EnvBackupSnapshots` | `Vec<String>` |

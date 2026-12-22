@@ -89,6 +89,37 @@ Rustploy checks that the Dockerfile exists before calling Docker.
   Git submodules: they are not downloaded.
 </Aside>
 
+## Renaming the repository
+
+Rustploy stores the repository's **ID** at the provider, which does not change when the repository gets a new name
+or owner. Before each clone, the server uses the ID to find where the repository is and updates the service's
+**URL** if it changed. Listing repositories or branches on the screen updates it too. If the old name now belongs
+to a **different** repository, the deploy stops with an error instead of shipping the wrong code, and the running
+version stays up.
+
+Services and jobs created from version `v0.1.149` on already have the ID. Older ones need one pass, **before** you
+rename anything:
+
+<Steps>
+1. Update Rustploy on the server.
+2. Review the list. This command writes nothing:
+   ```bash
+   sudo rustploy-cli repos check
+   ```
+3. If every service points at the right repository, store the IDs. No service is stopped or redeployed:
+   ```bash
+   sudo rustploy-cli repos fix
+   ```
+4. Rename the repository at the provider. Running `repos fix` again updates the URLs right away; otherwise each one
+   is updated on its next deploy.
+</Steps>
+
+<Aside type="note" title="When the reference is still the URL">
+  SSH addresses (`git@…`) and servers other than GitHub or a Gitea with a connected account have no ID to look up:
+  after renaming, change the service URL by hand. Public repositories with no connected account depend on GitHub's anonymous limit of 60
+  requests per hour; if it runs out, the command says so and you can run it again later.
+</Aside>
+
 ## Automatic deploy on every push
 
 See [Deploy webhooks](/en/guias/webhooks/). If the service has a branch configured, pushes to other branches are ignored.

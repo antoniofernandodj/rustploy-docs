@@ -217,7 +217,8 @@ Comandos, por área (campos entre chaves):
   `DeployDelete{deployment_id}` · `RecentDeployments{limit}` ·
   `GetBuildLogs{deployment_id}` · `DeployEngineStatus` ·
   `DeployQueuePromote{deployment_id}` · `DeployQueueReorder{order}` ·
-  `DeployQueuePause{paused}`. A fila também leva **execuções de job** (`jrun_…`) e **aquecimentos**
+  `DeployQueuePause{paused}` (a pausa e a espera de cada deploy por suas dependências **sobrevivem a um reinício**;
+  parar o daemon é gracioso: encerra as conexões, aborta os deploys em andamento e sai em segundos). A fila também leva **execuções de job** (`jrun_…`) e **aquecimentos**
   (`jwarm_…`): em `DeployEngineStatus` cada item traz `kind` (`Deploy`, `Job` ou `Warm`) e o `deployment_id`
   é o id do item, que serve a `DeployQueuePromote`/`Reorder` e a `DeployAbort` (cancela o job, na fila ou
   rodando; `jwarm_…` só sai da fila antes de começar). `DeployRollback` só **consulta** o deploy Live
@@ -388,8 +389,13 @@ Comandos, por área (campos entre chaves):
   "Carregar arquivo de recuperação" preenche os quatro campos.
 - **Provedores git**: `GitProviderList` · `GitProviderCreate{…}` ·
   `GitProviderDelete{id, force?}` (**recusa** com `InUse` e a lista enquanto serviços ou jobs ainda usam a conta; `force: true` remove mesmo assim — eles deixam de clonar até serem reapontados) · `GitRepoList{provider_id}` ·
-  `GitBranchList{provider_id, repo_full_name}`
-- **Daemon**: `Ping` · `DaemonStatus` · `CheckUpdate{force?}` (há release nova? só
+  `GitBranchList{provider_id, repo_full_name}` · `GitRepoRefList` (cada repositório em uso e se está
+  referenciado por **ID**; `Ready` = ainda só por URL, `Renamed` = por ID, com a URL no nome antigo) · `GitRepoRefPin{pins: [{id, is_job, repo_id}]}` (grava
+  os IDs, sem redeploy; mostre a lista à pessoa antes). Com `repo_id` na fonte Git, um rename no provedor não
+  quebra o serviço: a URL é atualizada no próximo clone, no `GitRepoList`/`GitBranchList` ou no `GitRepoRefPin`. Para apontar para **outro** repositório, troque a
+  `url`: o `repo_id` antigo é descartado sozinho
+- **Daemon**: `Ping` · `DaemonStatus` (traz `server_time`: o horário **do servidor**, ISO 8601 com o fuso dele, para você
+  não confiar no relógio de quem pergunta; a ferramenta `status` já devolve isso em `daemon`) · `CheckUpdate{force?}` (há release nova? só
   consulta, nunca instala; cache de horas) · `Snapshot` (o painel inteiro, JSON
   dentro de uma string) · `GetDaemonSettings` ·
   `SetDaemonSettings{acme_email?, registry_domain?}` · `EnvBackupList` ·
@@ -415,6 +421,53 @@ Comandos, por área (campos entre chaves):
   `warm_after_cleanup`, sem os quais nada é aquecido) · `WarmAfterCleanupChoiceSet{id, warm}` (escolhe um
   item; responde a lista atualizada). Padrão sem escolha: serviço com build aquece; job, só se for
   pré-deploy de algum serviço. O `RuntimeCleanupConfigSet` não mexe nas escolhas.
+
+- **Rede de servidores** (outros rustploy que este controla; o token deles fica cifrado aqui e
+  nunca aparece): `RemoteServerList` (cadastrados, com `last_status`) · `RemoteServerTest{id}` ·
+  `RemoteServerSave{id?, name?, access_key?, scheme?}` e `RemoteServerDelete{id}` (cadastro: peça o
+  token de conexão a uma pessoa, não o invente) · `RemoteRpc{remote_server_id, command}` (executa no
+  remoto um comando de uma lista fechada: leitura (inclui `InfraList`, a Infra de lá), `ProjectCreate`, `ServiceCreate`, `ServiceUpdate`,
+  `ServiceImport`, `SecretGenerate`, `DeployStart`, `DeployWithDependencies`, `ProjectDeploy`; apagar,
+  revelar e restaurar ficam fora) · `RemoteSecretCopy{source, destination, name, destination_name?,
+  generate_if_missing?, kind?, on_exists?}` (cada ponta é `{remote_server_id?, project_id,
+  service_id?}`, vazio = este servidor; a origem sela para a chave do destino e as duas impressões
+  digitais são conferidas: **você nunca vê o valor**) · `RemoteServiceSecretsCopy{remote_server_id,
+  remote_service_id, project_id, on_exists?}` (todos os secrets que o serviço remoto usa vão, selados,
+  para o projeto daqui; padrão `Keep`, um que já exista com outro valor volta com `error`: use-o junto
+  do `ServiceExport`→`ServiceImport` ao copiar um serviço de lá para cá) · `RemoteEnvImportPlan{source, destination}` (prévia: as
+  variáveis e os nomes dos secrets de um projeto ou serviço remoto, cada um com `here`
+  `absent`/`same`/`different` ou `exists_here` no destino daqui) e `RemoteEnvImport{source,
+  destination, variables, secrets, on_exists?}` (traz os escolhidos por nome; secrets selados, padrão
+  `Keep`; uma variável `secret:X` sem o X aqui falha sozinha: traga o secret junto). Exemplo: `RemoteEnvImportPlan{source:
+  {remote_server_id:"rserver_…", project_id:"prj_…", service_id?}, destination:{project_id:"prj_…", service_id?}}`,
+  depois `RemoteEnvImport` com as mesmas duas pontas e as chaves escolhidas (as mesmas operações do botão
+  "Importar variáveis e secrets para…" da GUI/webui) · `RemoteLinkPlan{service_id, remote_server_id,
+  remote_project_id, remote_service_id, endpoint?, env_prefix?, env_names?, secret_name?}` (prévia) ·
+  `RemoteLinkSet{service_id, link, allow_plain?}` e `RemoteLinkDelete{service_id, remote_server_id,
+  remote_service_id}` (o link entrega `<PREFIXO>_URL`, `_HOST`, `_PORT` e `_API_KEY` no próximo deploy).
+  `SecretsPublicKey` é a chave pública `age` deste daemon. `SecretSealedSet` e `SecretSealedExport`
+  são internos da cópia (o segundo é **proibido** ao agente): use `RemoteSecretCopy`.
+  Receita "suba Y aqui, Z no rustploy-2 e ligue Y a Z com uma chave": `RemoteServerList` → no remoto,
+  `RemoteRpc` com `ServiceCreate`/`DeployStart` de Z → `RemoteSecretCopy` com
+  `source = {remote_server_id, project_id, service_id: z}`, `destination = {project_id, service_id: y}`
+  e `generate_if_missing: true` → `RemoteLinkPlan` + `RemoteLinkSet` em Y → `DeployStart` de Y.
+  Receita "dois apps, um em cada servidor, que validam o acesso entre si" (ex.: A aqui chama a API de B
+  no rustploy-2, e B só aceita quem traz a senha): a forma segura é **um servidor gerar a senha e o
+  outro receber uma cópia selada**, e os dois apps lerem a mesma senha de uma variável de ambiente.
+  1. Gere no servidor de B, dentro do `RemoteRpc`: `SecretGenerate{project_id, service_id: b, name:
+     "B_API_KEY", kind: "Hex", on_exists: "Keep"}` (ou deixe a cópia gerar, com `generate_if_missing`).
+  2. Copie para A: `RemoteSecretCopy{source: {remote_server_id, project_id, service_id: b}, destination:
+     {project_id, service_id: a}, name: "B_API_KEY", on_exists: "Keep"}`. Confira que as impressões
+     digitais da resposta batem: é a mesma senha dos dois lados, e ela nunca passou pela conversa.
+  3. B lê a senha de uma variável que referencia o secret (`{"Secret":"B_API_KEY"}` em `env_vars`, por
+     `RemoteRpc` com `ServiceGet` → `ServiceUpdate` do spec inteiro) e recusa a chamada sem ela.
+  4. A recebe a senha também como variável: com `RemoteLinkSet` (`secret_name: "B_API_KEY"`) ela chega
+     como `<PREFIXO>_API_KEY`, junto com o endereço de B; ou acrescente você `{"Secret":"B_API_KEY"}` nas
+     `env_vars` de A.
+  5. Deploye B, depois A. Para trocar a senha: `SecretGenerate{… on_exists: "Replace"}` em B,
+     `RemoteSecretCopy{… on_exists: "Replace"}` e deploy dos dois; nunca troque só um lado.
+  Nunca escolha a senha você mesmo, nunca use `SecretSet` com um valor inventado, e nunca a ponha no
+  código, numa variável comum ou na conversa.
 
 Quando não souber a forma de um tipo (`ServiceSpec`, `JobCreate`…), leia um
 existente primeiro (`ServiceGet`, `JobListAll`) e use-o de molde.

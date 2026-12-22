@@ -94,6 +94,36 @@ existe antes de chamar o Docker.
   submódulos Git: eles não são baixados.
 </Aside>
 
+## Renomear o repositório
+
+O Rustploy guarda o **ID** do repositório no provedor, que não muda quando ele troca de nome ou de dono. Antes de
+cada clone, o servidor descobre pelo ID onde o repositório está e atualiza a **URL** do serviço, se ela mudou.
+Listar os repositórios ou as branches na tela também atualiza. Se o nome antigo passar a ser de **outro**
+repositório, o deploy para com erro em vez de publicar o código errado, e a versão no ar continua rodando.
+
+Serviços e jobs criados a partir da versão `v0.1.149` já nascem com o ID. Os que existiam antes precisam de uma
+passada, **antes** de você renomear qualquer coisa:
+
+<Steps>
+1. Atualize o Rustploy no servidor.
+2. Confira a lista. Este comando não grava nada:
+   ```bash
+   sudo rustploy-cli repos check
+   ```
+3. Se cada serviço aponta para o repositório certo, grave os IDs. Nenhum serviço para nem é redeployado:
+   ```bash
+   sudo rustploy-cli repos fix
+   ```
+4. Renomeie o repositório no provedor. Rodar `repos fix` de novo atualiza as URLs na hora; sem isso, cada uma se
+   atualiza no próximo deploy.
+</Steps>
+
+<Aside type="note" title="Quando a referência continua sendo a URL">
+  Endereços SSH (`git@…`) e servidores que não são o GitHub nem um Gitea com conta conectada não têm ID para
+  consultar: depois de renomear, troque a URL do serviço à mão. Repositórios públicos sem conta conectada dependem do limite anônimo do GitHub, de 60
+  consultas por hora; se ele acabar, o comando avisa e basta repetir mais tarde.
+</Aside>
+
 ## Deploy automático a cada push
 
 Veja [Webhooks de deploy](/guias/webhooks/). Se o serviço tem uma branch

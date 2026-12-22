@@ -1,9 +1,9 @@
 ---
 title: Protocol commands
-description: "Reference of the 179 Rustploy API commands (POST /api/rpc): name, fields, JSON example and whether the GUI or the web UI use them."
+description: "Reference of the 196 Rustploy API commands (POST /api/rpc): name, fields, JSON example and whether the GUI or the web UI use them."
 ---
 
-The whole Rustploy API goes through **one** endpoint, `POST /api/rpc`, which takes a JSON **command** and returns a **response**. This page lists the **179 commands**. The same list applies to the `rpc` tool of the [MCP](/en/agentes/ferramentas/).
+The whole Rustploy API goes through **one** endpoint, `POST /api/rpc`, which takes a JSON **command** and returns a **response**. This page lists the **196 commands**. The same list applies to the `rpc` tool of the [MCP](/en/agentes/ferramentas/).
 
 ## How to call
 
@@ -51,6 +51,7 @@ A failure comes as `{"Err":{"code":"…","message":"…"}}`. The examples below 
 - [Git providers](#git-providers)
 - [Wizard and templates](#wizard-and-templates)
 - [Built-in registry](#built-in-registry)
+- [── Rede de servidores (docs/plano-rede-entre-servidores.md) ──](#rede-de-servidores-docs-plano-rede-entre-servidores-md)
 
 ## Projects
 
@@ -114,7 +115,7 @@ Sets the display order of a project's services: `service_ids` in the desired ord
 | `project_id` | `String` |
 | `service_ids` | `Vec<String>` |
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### EnvironmentCreate
 
@@ -129,7 +130,7 @@ Creates an **environment** (staging, preview…) from project `project_id`: a ne
 | `project_id` | `String` |
 | `name` | `String` |
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### EnvironmentList
 
@@ -143,7 +144,7 @@ The environments of origin project `project_id`. Response: `Environments`.
 |---|---|
 | `project_id` | `String` |
 
-**Used by:** GUI and web UI.
+**Used by:** web UI.
 
 ### EnvironmentCompare
 
@@ -217,7 +218,7 @@ Deploys **every service of the project** and its dependencies, queued in the ord
 | `project_id` | `String` |
 | `skip_running` | `bool` |
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### ProjectDeployPlan
 
@@ -232,7 +233,7 @@ Dry run of `ProjectDeploy`: returns the order in which each service would be que
 | `project_id` | `String` |
 | `skip_running` | `bool` |
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ## Services
 
@@ -288,7 +289,7 @@ Deletes the service. `delete_volumes`: also deletes its named volumes (the **dat
 | `delete_volumes` | `bool` |
 | `delete_external_volumes` | `bool`<br />Apaga também os volumes **emprestados** (os `external: true` do Compose, que já existiam antes da stack). Sem isso eles ficam, mesmo com `delete_volumes`. |
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### ServiceVolumeAttach
 
@@ -330,7 +331,7 @@ Removes the mount at `container_path` (the data stays on the server). Applies on
 |---|---|
 | `project_id` | `String` |
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI and web UI.
 
 ### ServiceGet
 
@@ -366,7 +367,7 @@ Removes the mount at `container_path` (the data stays on the server). Applies on
 |---|---|
 | `service_id` | `String` |
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### ServiceConnectionInfo
 
@@ -962,7 +963,7 @@ Removes the old database (**deletes its data**) after the observation period.
 "Ping"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### DaemonStatus
 
@@ -1074,7 +1075,7 @@ Lista o que está em claro (ou parece estar) no estado de infra — a trava para
 "InfraAudit"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### StateGitStatus
 
@@ -1084,7 +1085,7 @@ Situação da sincronização do estado de infra com o git.
 "StateGitStatus"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### StateGitConfigure
 
@@ -1111,7 +1112,7 @@ Liga/desliga/configura a sincronização. `mode`: `off` | `commit` | `sync`. Lig
 "StateGitSyncNow"
 ```
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### StateGitResume
 
@@ -1121,7 +1122,7 @@ Retoma a sincronização pausada por histórico divergido (depois de resolver no
 "StateGitResume"
 ```
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### StateGitResolve
 
@@ -1254,6 +1255,51 @@ Renames a **secret** (project-wide, or a service's if `service_id` is given) and
 
 **Used by:** GUI and web UI.
 
+### SecretsPublicKey
+
+A chave pública `age` deste daemon (`age1…`), para onde outro daemon sela um secret. Resposta: `SecretsPublicKey`.
+
+```json
+"SecretsPublicKey"
+```
+
+**Used by:** GUI.
+
+### SecretSealedExport
+
+Decifra um secret aqui e o sela **só** para `recipient_public_key`. Interno da rede de servidores (o `RemoteSecretCopy` de outro daemon chama): exige a chave mestra (ou a única) e fica fora do agente e do `RemoteRpc`. Resposta: `SecretSealed`.
+
+```json
+{"SecretSealedExport":{"project_id":"prj_…","service_id":null,"name":"…","recipient_public_key":"…"}}
+```
+
+| Field | Type |
+|---|---|
+| `project_id` | `String` |
+| `service_id` | `Option<String>` |
+| `name` | `String` |
+| `recipient_public_key` | `String` |
+
+**Used by:** only by the API and the MCP (no screen).
+
+### SecretSealedSet
+
+Recebe um envelope selado para a identidade deste daemon e o grava como secret. Interno da rede de servidores. Resposta: `SecretGenerated` (nome, gravou?, tamanho, impressão digital).
+
+```json
+{"SecretSealedSet":{"project_id":"prj_…","service_id":null,"name":"…","envelope":"…","on_exists":"{…}"}}
+```
+
+| Field | Type |
+|---|---|
+| `project_id` | `String` |
+| `service_id` | `Option<String>` |
+| `name` | `String` |
+| `envelope` | `String` |
+| `on_exists` | `SecretOnExists` |
+
+**Used by:** only by the API and the MCP (no screen).
+
 ## Infra (download)
 
 ### InfraDownload
@@ -1264,7 +1310,7 @@ Downloads the infra: the same files git sync writes to the repository (`settings
 "InfraDownload"
 ```
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ## Copy a service between servers
 
@@ -1296,7 +1342,7 @@ Generates the service package (YAML). `project_env_keys` are the project variabl
 | `include_values` | `bool` |
 | `project_env_keys` | `Vec<String>` |
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### ServiceImport
 
@@ -1308,7 +1354,7 @@ Creates ONE new service from a package, overwriting nothing. `dry_run` only retu
 
 The value is a `ServiceImportReq`.
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ## Pacote de serviço (copiar um serviço entre servidores)
 
@@ -1499,7 +1545,7 @@ Recuperação (passo 2): restaura os dados e sobe cada serviço na ordem das dep
 "ServerRecoverRun"
 ```
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### ServerRecoverCancel
 
@@ -1509,7 +1555,7 @@ Desiste: esquece a chave de recuperação da memória. A infra restaurada contin
 "ServerRecoverCancel"
 ```
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### RecoveryKeyStatus
 
@@ -1559,7 +1605,7 @@ A chave **pública** de recuperação deste servidor (`[secrets] recovery_recipi
 | `env_comments` | `Vec<EnvComment>` |
 | `recurrence` | `Option<Recurrence>` |
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### JobUpdate
 
@@ -1646,7 +1692,7 @@ All jobs, from all projects (the global "Schedules" screen in the sidebar).
 "JobListAll"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### JobRunNow
 
@@ -1713,7 +1759,7 @@ Single source of truth for "is this job warm?": checks whether its images and bu
 |---|---|
 | `job_id` | `String` |
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### JobWarm
 
@@ -1740,7 +1786,7 @@ The warm-up status (`ServiceWarmStatus`) of every service with a Git or zip sour
 "ServiceWarmStatusList"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### ServiceWarm
 
@@ -1801,7 +1847,7 @@ Warms the service: builds its image in the single queue slot so the next deploy 
 "PruneBuildCache"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### PruneNetworks
 
@@ -1867,7 +1913,7 @@ Stops every container labeled `rustploy.managed=true`, regardless of what the DB
 "StopAllManaged"
 ```
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ## Limpeza automática (agendada) dos recursos acima
 
@@ -1932,7 +1978,7 @@ Escolhe se `id` (serviço ou job) é aquecido depois da limpeza. Escolher o padr
 "RuntimeImages"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### RuntimeVolumes
 
@@ -1940,7 +1986,7 @@ Escolhe se `id` (serviço ou job) é aquecido depois da limpeza. Escolher o padr
 "RuntimeVolumes"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### RuntimeNetworks
 
@@ -1948,7 +1994,7 @@ Escolhe se `id` (serviço ou job) é aquecido depois da limpeza. Escolher o padr
 "RuntimeNetworks"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### RuntimeContainers
 
@@ -1958,7 +2004,7 @@ Todo container do host (rodando + parado), para a sub-aba Containers.
 "RuntimeContainers"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ## Remoção INDIVIDUAL de um recurso Docker (o par por-item dos `Prune*`)
 
@@ -1997,7 +2043,7 @@ Reads the ingress route table (domains + ports). 502 diagnosis: does the route e
 "IngressRoutes"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### IngressReconcile
 
@@ -2063,7 +2109,7 @@ Lists the available snapshots (returns Vec&lt;String&gt; with file names).
 "EnvBackupList"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### EnvBackupRestore
 
@@ -2087,7 +2133,7 @@ Restores the snapshot with the given name (path relative to backup_dir).
 "DeployEngineStatus"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### DeployQueuePromote
 
@@ -2179,7 +2225,7 @@ Volta os binários para os do backup da última atualização (o único caminho 
 "UpdateRollback"
 ```
 
-**Used by:** web UI.
+**Used by:** GUI and web UI.
 
 ### ApplyAppUpdate
 
@@ -2189,7 +2235,7 @@ Atualiza o **app desktop** (`rustploy-gui`) desta máquina para o da última rel
 "ApplyAppUpdate"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ## Git providers
 
@@ -2273,6 +2319,30 @@ Returns the Gitea authorization URL for the client to open in a browser.
 
 **Used by:** web UI.
 
+### GitRepoRefList
+
+Os repositórios em uso por serviços e jobs e se cada um está referenciado por ID. Só consulta.
+
+```json
+"GitRepoRefList"
+```
+
+**Used by:** GUI.
+
+### GitRepoRefPin
+
+Grava os IDs conferidos. Não redeploya nem reinicia nada.
+
+```json
+{"GitRepoRefPin":{"pins":[]}}
+```
+
+| Field | Type |
+|---|---|
+| `pins` | `Vec<GitRepoPin>` |
+
+**Used by:** only by the API and the MCP (no screen).
+
 ## Wizard and templates
 
 ### WizardCatalog
@@ -2305,7 +2375,7 @@ The value is a `WizardCreateReq`.
 "RegistryStatus"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### RegistryRepoList
 
@@ -2313,7 +2383,7 @@ The value is a `WizardCreateReq`.
 "RegistryRepoList"
 ```
 
-**Used by:** only by the API and the MCP (no screen).
+**Used by:** GUI.
 
 ### RegistryTagList
 
@@ -2410,5 +2480,200 @@ Creates an access token (Basic auth) — `scope` is `"pull"` or `"push"`. The re
 | Field | Type |
 |---|---|
 | `name` | `String` |
+
+**Used by:** GUI and web UI.
+
+## ── Rede de servidores (docs/plano-rede-entre-servidores.md) ──
+
+### RemoteServerList
+
+Os servidores rustploy remotos cadastrados **neste daemon**, sem credencial. Resposta: `RemoteServers`.
+
+```json
+"RemoteServerList"
+```
+
+**Used by:** GUI and web UI.
+
+### RemoteServerSave
+
+Cadastra (sem `id`) ou atualiza (com `id`) um servidor remoto. `access_key` é o token de conexão do remoto (`base64(host:porta::token)`); só o token da API é guardado, cifrado. Atualizar sem `access_key` mantém o token e o endereço (só renomeia). `scheme` vazio = tenta `https` e, se não houver resposta, `http` — e grava o que respondeu. Cadastrar testa a conexão antes de gravar: token recusado não é gravado. Resposta: `RemoteServer`.
+
+```json
+{"RemoteServerSave":{"id":null,"name":null,"access_key":null,"scheme":null}}
+```
+
+| Field | Type |
+|---|---|
+| `id` | `Option<String>` |
+| `name` | `Option<String>` |
+| `access_key` | `Option<String>` |
+| `scheme` | `Option<RemoteServerScheme>` |
+
+**Used by:** GUI and web UI.
+
+### RemoteServerDelete
+
+Remove o cadastro. Não altera nada no servidor remoto; os remote links que apontavam para ele continuam entregando o que gravaram. Resposta: `Ok`.
+
+```json
+{"RemoteServerDelete":{"id":"…"}}
+```
+
+| Field | Type |
+|---|---|
+| `id` | `String` |
+
+**Used by:** GUI and web UI.
+
+### RemoteServerTest
+
+Conecta, confere o token, lê a versão e a chave pública de secrets do remoto e grava o resultado. Resposta: `RemoteServer` (com `last_status`).
+
+```json
+{"RemoteServerTest":{"id":"…"}}
+```
+
+| Field | Type |
+|---|---|
+| `id` | `String` |
+
+**Used by:** GUI and web UI.
+
+### RemoteRpc
+
+Executa um `Command` **no servidor remoto**, com o token cadastrado. Só passa o que está na lista permitida (leitura, criar/alterar/importar serviço, gerar secret, deploy); revelar secret, apagar e restaurar ficam sempre fora. A resposta é a do remoto, como ele a deu.
+
+```json
+{"RemoteRpc":{"remote_server_id":"…","command":"{…}"}}
+```
+
+| Field | Type |
+|---|---|
+| `remote_server_id` | `String` |
+| `command` | `Box<Command>` |
+
+**Used by:** GUI and web UI.
+
+### RemoteSecretCopy
+
+Copia um secret de um servidor para outro **sem o valor passar por cliente nenhum**: a origem sela para a chave pública do destino, o destino abre e grava, e as duas impressões digitais são conferidas. Cada ponta é este daemon (`remote_server_id` vazio) ou um remoto cadastrado. `generate_if_missing` sorteia o secret na origem antes (com `kind`). Resposta: `RemoteSecretCopied`.
+
+```json
+{"RemoteSecretCopy":{"source":"{…}","destination":"{…}","name":"…","destination_name":null,"generate_if_missing":false,"kind":"{…}","on_exists":"{…}"}}
+```
+
+| Field | Type |
+|---|---|
+| `source` | `RemoteSecretLocation` |
+| `destination` | `RemoteSecretLocation` |
+| `name` | `String` |
+| `destination_name` | `Option<String>`<br />Nome no destino; vazio = o mesmo da origem. |
+| `generate_if_missing` | `bool` |
+| `kind` | `SecretKind` |
+| `on_exists` | `SecretOnExists` |
+
+**Used by:** GUI and web UI.
+
+### RemoteServiceSecretsCopy
+
+Copia para o projeto `project_id` **daqui** todos os secrets que o serviço remoto usa (env `secret:NOME` e a chave dos remote links dele), selados como no `RemoteSecretCopy`. Vale o secret do serviço remoto, senão o do projeto remoto; aqui grava no escopo do projeto, que o serviço importado depois enxerga. `on_exists` padrão `Keep`: um que já exista aqui com outro valor fica como está e volta com erro. É o "Exportar para cá". Resposta: `RemoteServiceSecretsCopied`.
+
+```json
+{"RemoteServiceSecretsCopy":{"remote_server_id":"…","remote_service_id":"…","project_id":"prj_…","on_exists":null}}
+```
+
+| Field | Type |
+|---|---|
+| `remote_server_id` | `String` |
+| `remote_service_id` | `String` |
+| `project_id` | `String` |
+| `on_exists` | `Option<SecretOnExists>`<br />`None` = `Keep`. |
+
+**Used by:** GUI and web UI.
+
+### RemoteEnvImportPlan
+
+Prévia do "Importar de outro servidor": as variáveis (com valor) e os nomes dos secrets de `source` (um projeto ou um serviço de um servidor da Rede), cada um marcado com como está em `destination` (projeto ou serviço **daqui**). Não grava nada. Resposta: `RemoteEnvImportPlan`.
+
+```json
+{"RemoteEnvImportPlan":{"source":"{…}","destination":"{…}"}}
+```
+
+| Field | Type |
+|---|---|
+| `source` | `RemoteSecretLocation` |
+| `destination` | `RemoteSecretLocation` |
+
+**Used by:** GUI and web UI.
+
+### RemoteEnvImport
+
+Traz de `source` para `destination` as variáveis `variables` e os secrets `secrets` (por nome). Os secrets vão selados como no `RemoteSecretCopy` (o valor não passa por cliente); as variáveis vão com o valor da origem. `on_exists`: `Keep` (padrão) deixa o que já existe aqui; `Replace` troca. Uma variável que aponta para um secret que não existe aqui falha sozinha (traga o secret junto). Resposta: `RemoteEnvImported`.
+
+```json
+{"RemoteEnvImport":{"source":"{…}","destination":"{…}","variables":[],"secrets":[],"on_exists":null}}
+```
+
+| Field | Type |
+|---|---|
+| `source` | `RemoteSecretLocation` |
+| `destination` | `RemoteSecretLocation` |
+| `variables` | `Vec<String>` |
+| `secrets` | `Vec<String>` |
+| `on_exists` | `Option<SecretOnExists>`<br />`None` = `Keep`. |
+
+**Used by:** web UI.
+
+### RemoteLinkPlan
+
+O que `RemoteLinkSet` gravaria no serviço local `service_id`: endereços oferecidos pelo serviço remoto, variáveis entregues e se o secret local já existe. Não grava nada. Resposta: `RemoteLinkPlan`.
+
+```json
+{"RemoteLinkPlan":{"service_id":"svc_…","remote_server_id":"…","remote_project_id":"…","remote_service_id":"…","endpoint":null,"env_prefix":null,"env_names":"{…}","secret_name":null}}
+```
+
+| Field | Type |
+|---|---|
+| `service_id` | `String` |
+| `remote_server_id` | `String` |
+| `remote_project_id` | `String` |
+| `remote_service_id` | `String` |
+| `endpoint` | `Option<RemoteEndpoint>`<br />Vazio = o primeiro endereço oferecido (domínio HTTPS antes de porta). |
+| `env_prefix` | `Option<String>` |
+| `env_names` | `std::collections::BTreeMap<String, String>` |
+| `secret_name` | `Option<String>`<br />Vazio = `<PREFIXO>_API_KEY`. |
+
+**Used by:** GUI and web UI.
+
+### RemoteLinkSet
+
+Grava (ou troca, pelo mesmo serviço remoto) um remote link no serviço local. Endereço `PlainHostPort` exige `allow_plain`. Não faz deploy. Resposta: `Service`.
+
+```json
+{"RemoteLinkSet":{"service_id":"svc_…","link":"{…}","allow_plain":false}}
+```
+
+| Field | Type |
+|---|---|
+| `service_id` | `String` |
+| `link` | `RemoteLink` |
+| `allow_plain` | `bool` |
+
+**Used by:** GUI and web UI.
+
+### RemoteLinkDelete
+
+Tira o remote link para `remote_service_id` do serviço local. Resposta: `Service`.
+
+```json
+{"RemoteLinkDelete":{"service_id":"svc_…","remote_server_id":"…","remote_service_id":"…"}}
+```
+
+| Field | Type |
+|---|---|
+| `service_id` | `String` |
+| `remote_server_id` | `String` |
+| `remote_service_id` | `String` |
 
 **Used by:** GUI and web UI.
