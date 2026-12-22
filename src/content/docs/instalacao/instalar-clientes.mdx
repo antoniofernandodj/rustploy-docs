@@ -45,8 +45,18 @@ irm https://raw.githubusercontent.com/antoniofernandodj/rustploy/main/install.ps
 
 Baixa o zip portátil da última release, confere o SHA-256 e a assinatura minisign (recusa o zip se não bater com
 uma chave do Rustploy; para conferir, baixa o `minisign.exe` oficial e confere o SHA-256 dele), instala em
-`%LOCALAPPDATA%\Rustploy` e cria o atalho no Menu Iniciar. As opções e o que fazer se ainda não houver release estão em
+`%LOCALAPPDATA%\Rustploy` e cria os atalhos na Área de Trabalho e no Menu Iniciar. As opções e o que fazer se ainda não houver release estão em
 [Instalação rápida](/instalacao/instalacao-rapida/).
+
+### O app não abre no Windows
+
+1. **Rode o instalador de novo.** Ele troca os arquivos do app e refaz os atalhos; os servidores salvos ficam.
+2. **Smart App Control ou antivírus.** O executável ainda não tem uma assinatura que o Windows reconheça. O instalador
+   avisa quando o Smart App Control está ligado ou quando o antivírus removeu o arquivo. Nesse caso, use a
+   [web UI](/instalacao/instalar-clientes/#web-ui-zero-instalação) do servidor pelo navegador.
+3. **Driver de vídeo.** Se o app cair ao abrir por causa do driver, ele se abre de novo sozinho desenhando sem a placa
+   de vídeo, e continua assim até a próxima versão.
+4. **O log** fica em `%APPDATA%\rustploy\rustploy-gui.log` e diz por que o app não abriu. Mande esse arquivo ao pedir ajuda.
 
 ### Pelo crates.io (Linux, Windows, macOS)
 

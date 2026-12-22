@@ -39,7 +39,8 @@ Cada parte do Rustploy se instala com **um comando**. Escolha o que você quer i
     irm https://raw.githubusercontent.com/antoniofernandodj/rustploy/main/install.ps1 | iex
     ```
 
-    Depois abra **Rustploy** no Menu Iniciar.
+    Depois abra **Rustploy** pelo atalho na Área de Trabalho ou no Menu Iniciar.
+    O app não abriu? Veja [o que fazer](/instalacao/instalar-clientes/#o-app-não-abre-no-windows).
   </TabItem>
   <TabItem label="Web UI">
     Não há nada para instalar: o daemon já serve a interface. Abra no navegador:
@@ -78,7 +79,7 @@ Cada parte do Rustploy se instala com **um comando**. Escolha o que você quer i
 | **Servidor** | baixa o `.deb` do `rustployd` da última release, **confere o SHA-256 e a assinatura minisign**, **instala o motor de containers se faltar** (Docker Engine pelo repositório oficial da Docker, ou Podman com `--engine podman`), instala com `apt`, instala o `git` se faltar, **gera um token forte**, grava o `[api]` no `config.toml`, sobe o serviço e **mostra o token de conexão** |
 | **Servidor com `--remote`** | o mesmo, mas a API escuta em `0.0.0.0:9797` (sem a opção, escuta só em `127.0.0.1`, e nada fica exposto à internet) |
 | **Desktop (Linux)** | baixa o `.deb` do app, confere o SHA-256 e a assinatura minisign e instala com `apt` |
-| **Desktop (Windows)** | baixa o zip portátil, confere o SHA-256, instala em `%LOCALAPPDATA%\Rustploy` e cria o atalho no Menu Iniciar |
+| **Desktop (Windows)** | baixa o zip portátil, confere o SHA-256, instala em `%LOCALAPPDATA%\Rustploy` e cria os atalhos na Área de Trabalho e no Menu Iniciar |
 
 ## Antes de rodar um `curl | sh`
 
@@ -105,6 +106,7 @@ sh install.sh --dry-run
 | usar o Podman no lugar do Docker | `sudo sh install.sh --engine podman` (ou `RUSTPLOY_ENGINE=podman`). Veja [Docker ou Podman](/instalacao/instalar-daemon/#escolher-o-motor-de-containers-docker-ou-podman) |
 | atualizar | rode o mesmo comando de novo. O `config.toml` e os dados são mantidos |
 | instalar o desktop no Windows numa versão específica | `$env:RUSTPLOY_VERSION = 'v0.1.1'` antes do `irm … \| iex` |
+| instalar o desktop no Windows sem o atalho na Área de Trabalho | `$env:RUSTPLOY_NO_DESKTOP = '1'` antes do `irm … \| iex` |
 | instalar o desktop no Windows sem conferir a assinatura (não recomendado) | `$env:RUSTPLOY_NO_VERIFY = '1'` antes do `irm … \| iex` |
 
 <Aside type="note" title="O que o instalador não faz">

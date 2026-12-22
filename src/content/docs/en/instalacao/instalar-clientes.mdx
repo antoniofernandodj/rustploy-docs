@@ -45,8 +45,18 @@ irm https://raw.githubusercontent.com/antoniofernandodj/rustploy/main/install.ps
 
 Downloads the portable zip from the latest release, checks the SHA-256 and the minisign signature (refuses the zip if
 it does not match a Rustploy key; to check it, it downloads the official `minisign.exe` and checks its SHA-256),
-installs it in `%LOCALAPPDATA%\Rustploy` and creates the Start menu shortcut. The options and what to do if there is no release
+installs it in `%LOCALAPPDATA%\Rustploy` and creates the desktop and Start menu shortcuts. The options and what to do if there is no release
 yet are in [Quick install](/en/instalacao/instalacao-rapida/).
+
+### The app does not open on Windows
+
+1. **Run the installer again.** It replaces the app files and recreates the shortcuts; the saved servers stay.
+2. **Smart App Control or antivirus.** The executable does not have a signature Windows recognizes yet. The installer
+   warns you when Smart App Control is on or when the antivirus removed the file. In that case, use the server's
+   [web UI](/en/instalacao/instalar-clientes/#web-ui-nothing-to-install) in the browser.
+3. **Video driver.** If the app crashes on startup because of the driver, it opens again by itself, drawing without the
+   video card, and keeps doing so until the next version.
+4. **The log** is at `%APPDATA%\rustploy\rustploy-gui.log` and says why the app did not open. Send that file when asking for help.
 
 ### From crates.io (Linux, Windows, macOS)
 
