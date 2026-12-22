@@ -97,27 +97,35 @@ or owner. Before each clone, the server uses the ID to find where the repository
 to a **different** repository, the deploy stops with an error instead of shipping the wrong code, and the running
 version stays up.
 
-Services and jobs created from version `v0.1.149` on already have the ID. Older ones need one pass, **before** you
-rename anything:
+The IDs are stored automatically. Since version `v0.1.150`, the server checks every repository shortly after starting
+and once a day: it stores the ID of those that lack one and updates the URL of those that were renamed. No service is
+stopped or redeployed.
 
-<Steps>
-1. Update Rustploy on the server.
-2. Review the list. This command writes nothing:
-   ```bash
-   sudo rustploy-cli repos check
-   ```
-3. If every service points at the right repository, store the IDs. No service is stopped or redeployed:
-   ```bash
-   sudo rustploy-cli repos fix
-   ```
-4. Rename the repository at the provider. Running `repos fix` again updates the URLs right away; otherwise each one
-   is updated on its next deploy.
-</Steps>
+Before renaming a repository, confirm it is already referenced by ID, in the service details or with a command that
+writes nothing:
+
+```bash
+sudo rustploy-cli repos check
+```
+
+### Warnings
+
+- **Repository unreachable:** the server can no longer read the repository, because it was deleted, the Git account
+  lost access, or the name now belongs to a different repository. What is running stays up, but the next deploy will
+  fail. Reconnect the Git account or fix the service source; the warning goes away within an hour, or right after a
+  `repos check`.
+- **Check repository:** the saved address redirects to another name, and there is no ID yet to prove it is the same
+  repository. If it is the right one, store the reference on the server:
+  ```bash
+  sudo rustploy-cli repos fix
+  ```
+
+A provider outage raises no warning: the server keeps what it already knew and tries again later.
 
 <Aside type="note" title="When the reference is still the URL">
   SSH addresses (`git@…`) and servers other than GitHub or a Gitea with a connected account have no ID to look up:
   after renaming, change the service URL by hand. Public repositories with no connected account depend on GitHub's anonymous limit of 60
-  requests per hour; if it runs out, the command says so and you can run it again later.
+  requests per hour; if it runs out, the server tries again later.
 </Aside>
 
 ## Automatic deploy on every push
