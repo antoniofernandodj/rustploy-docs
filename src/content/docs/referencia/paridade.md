@@ -23,7 +23,7 @@ Nenhuma tela dispara estes comandos diretamente. Alguns dados (as listas do Dock
 - [`SecretSealedExport`](/referencia/comandos/#secretsealedexport)
 - [`SecretSealedSet`](/referencia/comandos/#secretsealedset)
 
-## Só na GUI desktop (20)
+## Só na GUI desktop (19)
 
 - [`InfraAudit`](/referencia/comandos/#infraaudit)
 - [`StateGitStatus`](/referencia/comandos/#stategitstatus)
@@ -31,7 +31,6 @@ Nenhuma tela dispara estes comandos diretamente. Alguns dados (as listas do Dock
 - [`JobListAll`](/referencia/comandos/#joblistall)
 - [`JobWarmStatus`](/referencia/comandos/#jobwarmstatus)
 - [`ServiceWarmStatusList`](/referencia/comandos/#servicewarmstatuslist)
-- [`PruneBuildCache`](/referencia/comandos/#prunebuildcache)
 - [`RuntimeImages`](/referencia/comandos/#runtimeimages)
 - [`RuntimeVolumes`](/referencia/comandos/#runtimevolumes)
 - [`RuntimeNetworks`](/referencia/comandos/#runtimenetworks)

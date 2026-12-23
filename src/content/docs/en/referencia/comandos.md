@@ -786,6 +786,8 @@ Quem depende de quem, para desenhar o mapa: os projetos com seus serviços e as 
 "DependencyGraph"
 ```
 
+**Used by:** GUI and web UI.
+
 ### InfraCreate
 
 Cria um item de infra (o wizard de banco/broker/storage; `project_id` é ignorado).
@@ -1859,7 +1861,7 @@ Warms the service: builds its image in the single queue slot so the next deploy 
 "PruneBuildCache"
 ```
 
-**Used by:** GUI.
+**Used by:** GUI and web UI.
 
 ### PruneNetworks
 
