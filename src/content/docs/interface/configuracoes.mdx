@@ -13,7 +13,8 @@ import manutencaoFim from '../../../assets/ui/settings-manutencao-fim.png';
 
 **Settings** (no rodapé do menu lateral) tem as seções numa lista vertical à esquerda, como as configurações de um
 IDE: **Web Server**, **Git**, **Manutenção**, **Sincronização**, **Backups**, **Chave de recuperação**, **Recuperar**,
-**Atualizações** e **Idioma**. A seção escolhida abre à direita.
+**Atualizações** e **Idioma**. A tela abre sem nenhuma seção; a que você escolher abre à direita. O ícone do Git na barra do app abre direto em
+**Sincronização**.
 
 Com a janela estreita (até 1100 px de largura), a lista dá lugar a uma fileira de **abas acima da seção**, que passa a
 usar a largura toda; se as abas não couberem, a fileira rola para o lado. A web UI faz o mesmo.
@@ -181,9 +182,9 @@ ou os binários anteriores voltam sozinhos. **Reverter para a versão anterior**
 atualização. Os detalhes estão em [Atualizar o Rustploy](/instalacao/atualizar/#atualizar-pelo-settings) e o modelo de
 segurança em [o helper de atualização](/operacao/seguranca-do-servidor/#o-helper-de-atualização).
 
-O daemon reinicia no meio (os containers dos serviços continuam rodando). No app desktop a janela volta ao login, com um aviso de que o daemon está atualizando: entre de
-novo e a aba mostra o resultado (por exemplo "Atualizado para 0.1.11" ou a causa de uma falha). Na web UI o progresso aparece
-ao vivo. Sem o helper (instalação sem `.deb` ou sem systemd) a aba mostra, em vez do botão, o comando de instalação com
+O daemon reinicia no meio (os containers dos serviços continuam rodando). A tela pergunta a cada 5 segundos se ele
+já voltou e mostra a versão nova sozinha, com o resultado (por exemplo "Atualizado para 0.1.114" ou a causa de uma falha). Na
+web UI aparece também o botão **Recarregar a página**, para usar a página da versão nova. Sem o helper (instalação sem `.deb` ou sem systemd) a aba mostra, em vez do botão, o comando de instalação com
 **Copiar** e o endereço das notas da release.
 
 Se a VPS não alcança o GitHub, a aba mostra a causa (sem internet, limite de consultas, nenhuma release publicada).

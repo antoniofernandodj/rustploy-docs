@@ -26,8 +26,7 @@ O daemon reinicia, mas os containers dos seus serviços **continuam rodando**.
   Num servidor nesse estado, reinstale à mão com `sudo dpkg -i --force-confold rustployd_<versão>_amd64.deb` (o `dpkg -i`
   reinstala a mesma versão; o `.deb` está na [página de releases](https://github.com/antoniofernandodj/rustploy/releases))
   e reinicie com `sudo systemctl restart rustployd`.
-- No app desktop a janela volta ao login quando o daemon reinicia, e a tela de login mostra um aviso de que ele está atualizando; entre de novo e a aba mostra o resultado. Na web UI o
-  progresso aparece ao vivo.
+- O app desktop e a web UI perguntam a cada 5 segundos se o daemon voltou e mostram a versão nova sozinhos, sem novo login (no app, desde a versão 0.2.11).
 
 O botão só aparece se o helper existe (instalação pelo `.deb`, com systemd). Em outras instalações use o comando abaixo.
 A **primeira** atualização para uma versão que traz esse recurso precisa ser feita pelo comando abaixo, porque a versão anterior

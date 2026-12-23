@@ -1,6 +1,6 @@
 ---
 title: Protocol responses
-description: "The 99 response variants of POST /api/rpc on Rustploy, the type each one carries, and how to recognize an error."
+description: "The 100 response variants of POST /api/rpc on Rustploy, the type each one carries, and how to recognize an error."
 ---
 
 Each [command](/en/referencia/comandos/) returns one of these variants. A response **with fields** is a one-key object; **without fields**, the bare string (`"Ok"`).
@@ -40,6 +40,7 @@ An error comes as `{"Err":{"code":"…","message":"…"}}`.
 | `WebhookUrl` | `Option<String>` |
 | `SharedAccessList` | `Vec<SharedAccess>` |
 | `Infra` | `Vec<crate::domain::InfraItem>` |
+| `DependencyGraph` | `crate::domain::DependencyGraph` |
 | `InfraAdoptPlan` | `crate::domain::InfraAdoptPlan` |
 | `InfraDeliveredEnv` | `Vec<crate::domain::InfraDeliveredEnv>` |
 | `Migration` | `Migration` |

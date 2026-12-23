@@ -1,9 +1,9 @@
 ---
 title: Comandos do protocolo
-description: "Referência dos 196 comandos da API do Rustploy (POST /api/rpc): nome, campos, exemplo JSON e se a GUI ou a web UI os usam."
+description: "Referência dos 197 comandos da API do Rustploy (POST /api/rpc): nome, campos, exemplo JSON e se a GUI ou a web UI os usam."
 ---
 
-Toda a API do Rustploy passa por **um** endpoint, `POST /api/rpc`, que recebe um **comando** em JSON e devolve uma **resposta**. Esta página lista os **196 comandos**. A mesma lista vale para a ferramenta `rpc` do [MCP](/agentes/ferramentas/).
+Toda a API do Rustploy passa por **um** endpoint, `POST /api/rpc`, que recebe um **comando** em JSON e devolve uma **resposta**. Esta página lista os **197 comandos**. A mesma lista vale para a ferramenta `rpc` do [MCP](/agentes/ferramentas/).
 
 ## Como chamar
 
@@ -210,13 +210,14 @@ Compara o ambiente `project_id` com a origem: serviço a serviço, a release no 
 Faz o deploy de **todos os serviços do projeto**, cada um com as suas dependências, na ordem necessária para todos funcionarem (o mesmo plano do `DeployWithDependencies`, para o projeto inteiro). Resposta: `DeployBatch`.
 
 ```json
-{"ProjectDeploy":{"project_id":"prj_…","skip_running":false}}
+{"ProjectDeploy":{"project_id":"prj_…","skip_running":false,"skip":[]}}
 ```
 
 | Campo | Tipo |
 |---|---|
 | `project_id` | `String` |
 | `skip_running` | `bool` |
+| `skip` | `Vec<String>`<br />Serviços (ids) a deixar de fora: não entram na fila, e quem depende deles não os espera. |
 
 **Usado por:** GUI e web UI.
 
@@ -225,13 +226,14 @@ Faz o deploy de **todos os serviços do projeto**, cada um com as suas dependên
 Como `DeployWithDependenciesPlan`, para o `ProjectDeploy` (o projeto inteiro).
 
 ```json
-{"ProjectDeployPlan":{"project_id":"prj_…","skip_running":false}}
+{"ProjectDeployPlan":{"project_id":"prj_…","skip_running":false,"skip":[]}}
 ```
 
 | Campo | Tipo |
 |---|---|
 | `project_id` | `String` |
 | `skip_running` | `bool` |
+| `skip` | `Vec<String>`<br />Serviços (ids) a deixar de fora: não entram na fila, e quem depende deles não os espera. |
 
 **Usado por:** GUI e web UI.
 
@@ -402,13 +404,14 @@ Host e URL de conexão **dentro** da rede Docker do projeto (montada no daemon p
 Faz o deploy de um serviço **e da árvore de dependências dele**: enfileira, na ordem certa (quem não depende de ninguém primeiro), todas as dependências (diretas e indiretas, inclusive o banco compartilhado a que o projeto tem acesso) e por último o serviço. Se o deploy de uma dependência falhar, quem depende dela **não roda** (fica "Failed: a dependência … não foi implantada"). Com `skip_running`, as dependências que já estão no ar não entram na fila. Resposta: `DeployBatch`.
 
 ```json
-{"DeployWithDependencies":{"service_id":"svc_…","skip_running":false}}
+{"DeployWithDependencies":{"service_id":"svc_…","skip_running":false,"skip":[]}}
 ```
 
 | Campo | Tipo |
 |---|---|
 | `service_id` | `String` |
 | `skip_running` | `bool` |
+| `skip` | `Vec<String>`<br />Serviços (ids) a deixar de fora: não entram na fila, e quem depende deles não os espera. |
 
 **Usado por:** GUI e web UI.
 
@@ -417,13 +420,14 @@ Faz o deploy de um serviço **e da árvore de dependências dele**: enfileira, n
 **Só mostra** o plano de `DeployWithDependencies`, sem enfileirar nada: a ordem em que os serviços entrariam na fila (`Queued` = entraria; `Skipped` = ficaria de fora, com o motivo em `message`). É o que a tela mostra antes de a pessoa confirmar. Resposta: `DeployBatch` (sem `deployment_id`).
 
 ```json
-{"DeployWithDependenciesPlan":{"service_id":"svc_…","skip_running":false}}
+{"DeployWithDependenciesPlan":{"service_id":"svc_…","skip_running":false,"skip":[]}}
 ```
 
 | Campo | Tipo |
 |---|---|
 | `service_id` | `String` |
 | `skip_running` | `bool` |
+| `skip` | `Vec<String>`<br />Serviços (ids) a deixar de fora: não entram na fila, e quem depende deles não os espera. |
 
 **Usado por:** GUI e web UI.
 
@@ -773,6 +777,14 @@ Seção Infra: itens com seus recursos e projetos autorizados.
 ```
 
 **Usado por:** GUI e web UI.
+
+### DependencyGraph
+
+Quem depende de quem, para desenhar o mapa: os projetos com seus serviços e as ligações entre eles (vínculos, `depends_on`, uso e acesso a um servidor compartilhado). Só leitura e sem valor de variável nenhum. Resposta: `DependencyGraph`.
+
+```json
+"DependencyGraph"
+```
 
 ### InfraCreate
 

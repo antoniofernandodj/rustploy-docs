@@ -28,6 +28,22 @@ The **project** screen has a **Deploy** button: the modal shows the order of
 everything that will be deployed, with **Accept** and **Reject**. If a
 dependency fails, the services that depend on it are skipped in the queue.
 
+### Skipping some services
+
+Next to each service in the modal there is a **Skip** box. Tick whatever should **not**
+be part of the deploy (for example, a database that is already running) and confirm. The
+skipped services stay exactly as they are, and the others do not wait for them. If you
+skip every service, nothing is sent.
+
+The option works for a service's deploy, a project's deploy and several items selected in
+the app. It needs daemon 0.1.114 or newer; with an older daemon the screen warns you and
+deploys nothing.
+
+## Seeing who depends on whom
+
+The [Dependencies](/en/interface/dependencias/) screen draws the map of the links between
+projects.
+
 ## Start on daemon boot
 
 With **Start on daemon boot** on (`autostart`), the service comes back

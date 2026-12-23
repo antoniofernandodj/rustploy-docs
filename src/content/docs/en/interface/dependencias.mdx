@@ -1,0 +1,52 @@
+---
+title: Dependency map between projects
+description: Rustploy's Dependencies screen draws which project relies on which - links, depends_on, shared Infra servers - and shows every connection service by service.
+---
+
+import Shot from '../../../../components/Shot.astro';
+import mapa from '../../../../assets/ui/dependencias.png';
+
+The **Dependencies** screen answers "if I touch this project, who feels it?". It exists in the
+desktop app (**Start → Dependencies**) and in the web UI (side menu, **MANAGEMENT** group).
+
+<Shot
+  src={mapa}
+  alt="The Dependencies screen with the loja project selected: its card and the dados card highlighted, joined by an arrow, and the side panel with the reason for each link."
+  caption='The "loja" project selected: it depends on "dados" through a link. The app is in Portuguese in this image.'
+/>
+
+## How to read it
+
+- Each card is a **project**, with how many of its services are running.
+- The **arrow points to the project being used**. The projects others rely on are on the left;
+  the ones that depend on them, on the right.
+- **Solid line**: some service really uses the other project.
+- **Dashed line**: the project only has **access** to a shared server, and no service uses it.
+- Projects with no link to another one are listed below the map.
+
+## A project's details
+
+Click a card to highlight its links. The panel beside it shows:
+
+| Group | What it lists |
+|---|---|
+| **Depends on** | the services of other projects that its own services use |
+| **Used by** | the services of other projects that use its services |
+| **Inside the project** | the links between the project's own services |
+
+Each line gives the reason:
+
+- **link**: created in the service's links section;
+- **declared dependency**: the [Depends on](/en/guias/dependencias-e-religar/) field;
+- **uses the shared server**: the service receives a database, queue or bucket from
+  [Infra](/en/guias/infra/), or mentions its address in a variable;
+- **has access, not using it**: access was granted, but no service uses it.
+
+**Open** takes you to the project. Clicking the card again, or **Clear selection**, goes back to
+the whole map.
+
+## Requirements
+
+The daemon builds the map starting with version 0.1.114. With an older daemon the screen tells you
+to update it. Agents read the same graph with the
+[`DependencyGraph`](/en/referencia/comandos/) command, which is read-only.

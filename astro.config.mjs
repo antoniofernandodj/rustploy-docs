@@ -74,6 +74,7 @@ export default defineConfig({
           { slug: 'interface/servico' },
           { slug: 'interface/servico-configuracao' },
           { slug: 'interface/em-execucao' },
+          { slug: 'interface/dependencias' },
           { slug: 'interface/deploy-engine' },
           { slug: 'interface/ingress' },
           { slug: 'interface/schedules' },

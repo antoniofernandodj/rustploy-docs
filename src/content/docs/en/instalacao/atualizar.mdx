@@ -27,8 +27,7 @@ containers **keep running**.
   server in that state, reinstall by hand with `sudo dpkg -i --force-confold rustployd_<version>_amd64.deb` (`dpkg -i`
   reinstalls the same version; the `.deb` is on the [releases page](https://github.com/antoniofernandodj/rustploy/releases))
   and restart with `sudo systemctl restart rustployd`.
-- In the desktop app the window returns to the login when the daemon restarts, and the login screen shows a notice that it is updating; sign in again and the tab shows the result. In
-  the web UI the progress shows live.
+- The desktop app and the web UI ask every 5 seconds whether the daemon is back and show the new version by themselves, with no new login (in the app, since version 0.2.11).
 
 The button only appears if the helper exists (a `.deb` install, with systemd). For other installs use the command below. The
 **first** update to a version that has this feature has to be done with the command below, because the previous version

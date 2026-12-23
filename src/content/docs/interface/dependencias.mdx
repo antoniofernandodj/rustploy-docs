@@ -1,0 +1,53 @@
+---
+title: Mapa de dependências entre projetos
+description: A tela Dependências do Rustploy desenha quem depende de quem entre os projetos - vínculos, depends_on, servidores compartilhados da Infra - e mostra cada ligação serviço por serviço.
+---
+
+import Shot from '../../../components/Shot.astro';
+import mapa from '../../../assets/ui/dependencias.png';
+
+A tela **Dependências** responde "se eu mexer neste projeto, quem sente?". Existe no app
+desktop (menu **Iniciar → Dependências**) e na web UI (menu lateral, grupo **MANAGEMENT**).
+
+<Shot
+  src={mapa}
+  alt="Tela Dependências com o projeto loja escolhido: o cartão dele e o do projeto dados em destaque, ligados por uma seta, e o painel ao lado com o motivo de cada ligação."
+  caption='O projeto "loja" escolhido: ele depende de "dados" por um vínculo.'
+/>
+
+## Como ler
+
+- Cada cartão é um **projeto**, com quantos serviços dele estão no ar.
+- A **seta aponta para o projeto usado**. Os projetos de que os outros precisam ficam à
+  esquerda; quem depende deles, à direita.
+- **Linha contínua**: algum serviço usa o outro projeto de verdade.
+- **Linha tracejada**: o projeto só tem **acesso** a um servidor compartilhado, sem que
+  nenhum serviço o use.
+- Projetos sem ligação com outro ficam numa lista embaixo do mapa.
+
+## O detalhe de um projeto
+
+Clique num cartão para destacar as ligações dele. O painel ao lado mostra:
+
+| Grupo | O que lista |
+|---|---|
+| **Depende de** | os serviços de outros projetos que os dele usam |
+| **Usado por** | os serviços de outros projetos que usam os dele |
+| **Dentro do projeto** | as ligações entre os serviços do próprio projeto |
+
+Cada linha diz o motivo:
+
+- **vínculo**: criado na seção de vínculos do serviço;
+- **dependência declarada**: o campo [Depende de](/guias/dependencias-e-religar/);
+- **usa o servidor compartilhado**: o serviço recebe um banco, uma fila ou um bucket da
+  [Infra](/guias/infra/), ou cita o endereço dele numa variável;
+- **tem acesso, sem usar**: o acesso foi liberado, mas nenhum serviço o usa.
+
+**Abrir** leva ao projeto. Clicar de novo no cartão, ou em **Limpar escolha**, volta ao mapa
+inteiro.
+
+## Requisitos
+
+O mapa é montado pelo daemon a partir da versão 0.1.114. Com um daemon anterior, a tela avisa
+que é preciso atualizá-lo. Agentes leem o mesmo grafo com o comando
+[`DependencyGraph`](/referencia/comandos/), que é só leitura.

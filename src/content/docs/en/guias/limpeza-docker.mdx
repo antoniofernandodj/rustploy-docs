@@ -18,8 +18,9 @@ Each row has a remove action. Docker **refuses** to remove what is in use, and t
 
 ## Clean by hand
 
-The cleanup buttons remove everything that is not in use, by type: stopped containers, images, volumes, networks
-and build cache.
+The cleanup buttons remove everything that is not in use, by type: stopped containers, images, volumes and networks.
+**Clear build cache** is in **Runtime → Images**: it deletes the build cache and nothing else. The next build of each
+service and job starts from scratch and takes longer.
 
 ## Automatic cleanup
 

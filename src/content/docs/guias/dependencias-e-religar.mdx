@@ -28,6 +28,22 @@ Na tela do **projeto** há um botão **Deploy**: o modal mostra a ordem de tudo
 que será deployado, com **Aceitar** e **Rejeitar**. Se uma dependência falha, os
 serviços que dependem dela são pulados na fila.
 
+### Pular alguns serviços
+
+Ao lado de cada serviço do modal há uma caixa **Pular**. Marque o que **não** deve entrar
+no deploy (por exemplo, um banco que já está no ar) e confirme. Os pulados ficam
+exatamente como estão, e os outros não esperam por eles. Se você pular todos, nada é
+enviado.
+
+A opção vale para o deploy do serviço, do projeto e de vários itens escolhidos no app.
+Precisa do daemon 0.1.114 ou mais novo; com um daemon anterior, a tela avisa e não faz
+deploy de nada.
+
+## Ver quem depende de quem
+
+A tela [Dependências](/interface/dependencias/) desenha o mapa das ligações entre os
+projetos.
+
 ## Religar quando o daemon subir
 
 Com **Religar quando o daemon subir** ligado (`autostart`), o serviço volta
