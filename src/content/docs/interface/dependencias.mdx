@@ -1,21 +1,34 @@
 ---
-title: Mapa de dependências entre projetos
-description: A tela Dependências do Rustploy desenha quem depende de quem entre os projetos - vínculos, depends_on, servidores compartilhados da Infra - e mostra cada ligação serviço por serviço.
+title: "Dependências: plana, árvore e grafo"
+description: A tela Dependências do Rustploy mostra quem depende de quem de três formas - um mapa dos projetos, uma árvore e um grafo dos serviços - com o motivo de cada ligação.
 ---
 
 import Shot from '../../../components/Shot.astro';
 import mapa from '../../../assets/ui/dependencias.png';
+import arvore from '../../../assets/ui/dependencias-arvore.png';
+import grafo from '../../../assets/ui/dependencias-grafo.png';
 
-A tela **Dependências** responde "se eu mexer neste projeto, quem sente?". Existe no app
+A tela **Dependências** responde "se eu mexer nisto, quem sente?". Existe no app
 desktop (menu **Iniciar → Dependências**) e na web UI (menu lateral, grupo **MANAGEMENT**).
+
+As abas do topo trocam a exibição:
+
+| Aba | Cada item é | Use para |
+|---|---|---|
+| **Plana** | um projeto | ver que projeto depende de qual |
+| **Árvore** | um serviço, na pasta do projeto | descer a partir de um serviço e ver do que ele precisa |
+| **Grafo** | um serviço, desenhado uma vez só | ver todas as setas que chegam num banco ou numa fila |
+
+O projeto escolhido na Plana já vem como filtro nas outras duas; o seletor à direita troca o
+filtro ou volta para **Todos os projetos**.
+
+## Plana
 
 <Shot
   src={mapa}
-  alt="Tela Dependências com o projeto loja escolhido: o cartão dele e o do projeto dados em destaque, ligados por uma seta, e o painel ao lado com o motivo de cada ligação."
-  caption='O projeto "loja" escolhido: ele depende de "dados" por um vínculo.'
+  alt="Aba Plana: o projeto dados à esquerda, usado por loja com uma linha contínua, e por blog e vazio com linhas tracejadas."
+  caption='"loja" usa "dados"; "blog" e "vazio" só têm acesso.'
 />
-
-## Como ler
 
 - Cada cartão é um **projeto**, com quantos serviços dele estão no ar.
 - A **seta aponta para o projeto usado**. Os projetos de que os outros precisam ficam à
@@ -25,9 +38,42 @@ desktop (menu **Iniciar → Dependências**) e na web UI (menu lateral, grupo **
   nenhum serviço o use.
 - Projetos sem ligação com outro ficam numa lista embaixo do mapa.
 
-## O detalhe de um projeto
+## Árvore
 
-Clique num cartão para destacar as ligações dele. O painel ao lado mostra:
+<Shot
+  src={arvore}
+  alt="Aba Árvore: na pasta loja, web usa api, que usa cache e db; db aparece de novo embaixo de web com o aviso também via api."
+  caption='"web" usa "api" e "db", e "api" também usa "db".'
+/>
+
+Cada projeto é uma pasta. Dentro dela ficam os serviços que nenhum outro do projeto usa, e
+embaixo de cada um, os que ele usa, com o motivo ao lado.
+
+- Um serviço usado por mais de um **se repete**. **Também via api** avisa que outro caminho já
+  passa por ele: a ligação direta existe, mas `api` também leva até lá.
+- Um ramo que já apareceu aberto na pasta nasce fechado; a seta abre.
+- **Ciclo: já está acima** marca dois serviços que dependem um do outro.
+
+## Grafo
+
+<Shot
+  src={grafo}
+  alt="Aba Grafo com o serviço db escolhido: as setas que saem de web e de api e chegam em db estão em destaque."
+  caption='O serviço "db" escolhido: "web" e "api" apontam para ele.'
+/>
+
+Cada serviço aparece uma vez, e a **seta aponta para o serviço usado**: quem ninguém usa fica em
+cima, o mais usado embaixo. A linha tracejada tem o mesmo sentido da Plana. Clique num serviço para
+destacar as ligações dele.
+
+Serviços sem nenhuma ligação ficam fora da árvore e do grafo; a tela diz quantos são.
+
+## O painel ao lado
+
+Na árvore e no grafo, o painel mostra o serviço escolhido: de que ele **depende** e por quem é
+**usado**. **Abrir** leva ao serviço.
+
+Na Plana, ele mostra o projeto:
 
 | Grupo | O que lista |
 |---|---|
@@ -43,11 +89,12 @@ Cada linha diz o motivo:
   [Infra](/guias/infra/), ou cita o endereço dele numa variável;
 - **tem acesso, sem usar**: o acesso foi liberado, mas nenhum serviço o usa.
 
-**Abrir** leva ao projeto. Clicar de novo no cartão, ou em **Limpar escolha**, volta ao mapa
+**Abrir** leva ao projeto. Clicar de novo no cartão, ou em **Limpar escolha**, volta ao desenho
 inteiro.
 
 ## Requisitos
 
-O mapa é montado pelo daemon a partir da versão 0.1.114. Com um daemon anterior, a tela avisa
+Os dados vêm do daemon a partir da versão 0.1.114. A árvore e o grafo existem no app desde a
+0.2.12 e na web UI desde o daemon 0.1.115. Com um daemon anterior, a tela avisa
 que é preciso atualizá-lo. Agentes leem o mesmo grafo com o comando
 [`DependencyGraph`](/referencia/comandos/), que é só leitura.

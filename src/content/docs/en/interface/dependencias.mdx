@@ -1,21 +1,34 @@
 ---
-title: Dependency map between projects
-description: Rustploy's Dependencies screen draws which project relies on which - links, depends_on, shared Infra servers - and shows every connection service by service.
+title: "Dependencies: flat, tree and graph"
+description: Rustploy's Dependencies screen shows what relies on what in three ways - a map of projects, a tree and a graph of services - with the reason for each link.
 ---
 
 import Shot from '../../../../components/Shot.astro';
 import mapa from '../../../../assets/ui/dependencias.png';
+import arvore from '../../../../assets/ui/dependencias-arvore.png';
+import grafo from '../../../../assets/ui/dependencias-grafo.png';
 
-The **Dependencies** screen answers "if I touch this project, who feels it?". It exists in the
+The **Dependencies** screen answers "if I touch this, who feels it?". It exists in the
 desktop app (**Start → Dependencies**) and in the web UI (side menu, **MANAGEMENT** group).
+
+The tabs at the top switch the view:
+
+| Tab | Each item is | Use it to |
+|---|---|---|
+| **Flat** | a project | see which project relies on which |
+| **Tree** | a service, inside its project's folder | go down from a service and see what it needs |
+| **Graph** | a service, drawn only once | see every arrow that reaches a database or a queue |
+
+The project picked in Flat becomes the filter in the other two; the selector on the right changes
+the filter or goes back to **All projects**. The app is in Portuguese in these images.
+
+## Flat
 
 <Shot
   src={mapa}
-  alt="The Dependencies screen with the loja project selected: its card and the dados card highlighted, joined by an arrow, and the side panel with the reason for each link."
-  caption='The "loja" project selected: it depends on "dados" through a link. The app is in Portuguese in this image.'
+  alt="Flat tab: the dados project on the left, used by loja with a solid line, and by blog and vazio with dashed lines."
+  caption='"loja" uses "dados"; "blog" and "vazio" only have access.'
 />
-
-## How to read it
 
 - Each card is a **project**, with how many of its services are running.
 - The **arrow points to the project being used**. The projects others rely on are on the left;
@@ -24,9 +37,42 @@ desktop app (**Start → Dependencies**) and in the web UI (side menu, **MANAGEM
 - **Dashed line**: the project only has **access** to a shared server, and no service uses it.
 - Projects with no link to another one are listed below the map.
 
-## A project's details
+## Tree
 
-Click a card to highlight its links. The panel beside it shows:
+<Shot
+  src={arvore}
+  alt="Tree tab: in the loja folder, web uses api, which uses cache and db; db appears again under web with the note also via api."
+  caption='"web" uses "api" and "db", and "api" also uses "db".'
+/>
+
+Each project is a folder. Inside it are the services no other service of the project uses, and below
+each one, the services it uses, with the reason beside them.
+
+- A service used by more than one is **repeated**. **Also via api** means another path already goes
+  through it: the direct link exists, but `api` leads there too.
+- A branch already shown open in the folder starts closed; the arrow opens it.
+- **Cycle: already above** marks two services that depend on each other.
+
+## Graph
+
+<Shot
+  src={grafo}
+  alt="Graph tab with the db service selected: the arrows from web and api to db are highlighted."
+  caption='The "db" service selected: "web" and "api" point to it.'
+/>
+
+Each service appears once, and the **arrow points to the service being used**: the ones nobody uses
+are at the top, the most used at the bottom. A dashed line means the same as in Flat. Click a service
+to highlight its links.
+
+Services with no links are left out of the tree and the graph; the screen tells you how many.
+
+## The side panel
+
+In the tree and the graph, the panel shows the selected service: what it **depends on** and what it
+is **used by**. **Open** takes you to the service.
+
+In Flat, it shows the project:
 
 | Group | What it lists |
 |---|---|
@@ -43,10 +89,11 @@ Each line gives the reason:
 - **has access, not using it**: access was granted, but no service uses it.
 
 **Open** takes you to the project. Clicking the card again, or **Clear selection**, goes back to
-the whole map.
+the whole drawing.
 
 ## Requirements
 
-The daemon builds the map starting with version 0.1.114. With an older daemon the screen tells you
+The data comes from the daemon, starting with version 0.1.114. The tree and the graph exist in the app
+since 0.2.12 and in the web UI since daemon 0.1.115. With an older daemon the screen tells you
 to update it. Agents read the same graph with the
 [`DependencyGraph`](/en/referencia/comandos/) command, which is read-only.
