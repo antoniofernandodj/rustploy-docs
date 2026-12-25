@@ -8,6 +8,7 @@ import Shot from '../../../components/Shot.astro';
 import login from '../../../assets/ui/webui-login.png';
 import deployments from '../../../assets/ui/webui-deployments.png';
 import janelas from '../../../assets/ui/webui-janelas.png';
+import celular from '../../../assets/ui/webui-celular.png';
 
 A **web UI** é a interface do Rustploy no navegador. Não há nada para instalar:
 o próprio daemon a serve na porta da API, e ela mostra **o mesmo servidor** e as mesmas
@@ -68,8 +69,7 @@ O layout é o do app desktop: **menu lateral** à esquerda, **barra superior** e
   [visão geral](/interface/visao-geral/#a-tela-deployments).
 
 A interface acompanha o tamanho da janela do navegador: abaixo de **900 px** o menu
-encolhe e mostra só os ícones, e os indicadores do topo das telas somem em larguras
-menores.
+encolhe e mostra só os ícones. Até **760 px** vale o [desenho de celular](#no-celular).
 
 ## Janelas flutuantes
 
@@ -99,10 +99,27 @@ serviço**, **Novo projeto**, **Exportar serviço**, **Novo token** do registry,
 job**, as ações de um job e os logs de um job.
 
 <Aside type="note" title="Em tela pequena">
-  Abaixo de **700 px** de largura (celular), toda janela abre **em tela cheia**, sem arrastar nem
-  redimensionar. Dá para operar o servidor pelo telefone, mas o uso mais confortável é em tela
-  grande.
+  Até **760 px** de largura (celular), toda janela abre **em tela cheia**, sem arrastar nem
+  redimensionar. Feche no **✕**.
 </Aside>
+
+## No celular
+
+<Shot
+  src={celular}
+  alt="Web UI em três telas de celular: o menu aberto como gaveta, a lista de deployments em cartões e a tela de um serviço."
+  caption="No celular: o menu, a tela Deployments e um serviço (dados de exemplo)."
+/>
+
+Até **760 px** de largura a tela muda de desenho:
+
+- **Menu:** toque em **☰** para abrir. Ele fecha quando você escolhe uma tela ou toca fora. No fim dele ficam
+  **Stop All**, **Disconnect**, a versão do daemon e o horário do servidor.
+- **Tabelas:** cada linha vira um cartão, com o nome da coluna ao lado do valor.
+- **Abas:** deslize para o lado para ver as outras.
+- **Serviço:** as ações (Deploy, Reload, Rebuild, Stop, Exportar) são os botões de ícone abaixo da descrição.
+
+Para usar como um app, instale a web UI na tela inicial, como descrito abaixo.
 
 ## Instalar como aplicativo (PWA)
 

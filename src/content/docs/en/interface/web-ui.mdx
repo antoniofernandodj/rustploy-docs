@@ -8,6 +8,7 @@ import Shot from '../../../../components/Shot.astro';
 import login from '../../../../assets/ui/webui-login.png';
 import deployments from '../../../../assets/ui/webui-deployments.png';
 import janelas from '../../../../assets/ui/webui-janelas.png';
+import celular from '../../../../assets/ui/webui-celular.png';
 
 The **web UI** is Rustploy's interface in the browser. There is nothing to install: the
 daemon itself serves it on the API port, and it shows **the same server** and the same
@@ -66,8 +67,8 @@ The layout is the desktop app's: **side menu** on the left, **top bar** above an
 - The **Deployments** screen, the **STATUS**/**UPTIME** indicators and the clear-finished
   button work as described in the [overview](/en/interface/visao-geral/).
 
-The interface follows the browser window size: below **900 px** the menu shrinks to icons only,
-and the indicators at the top of the screens disappear at smaller widths.
+The interface follows the browser window size: below **900 px** the menu shrinks to icons only.
+Up to **760 px** the [phone layout](#on-a-phone) applies.
 
 ## Floating windows
 
@@ -97,9 +98,27 @@ The floating windows are: deploy detail, build log, live service logs, **New ser
 and a job's logs.
 
 <Aside type="note" title="On a small screen">
-  Below **700 px** wide (phone), every window opens **full screen**, with no dragging or
-  resizing. You can operate the server from a phone, but the comfortable way is a large screen.
+  Up to **760 px** wide (phone), every window opens **full screen**, with no dragging or
+  resizing. Close it with **✕**.
 </Aside>
+
+## On a phone
+
+<Shot
+  src={celular}
+  alt="Web UI on three phone screens: the menu open as a drawer, the deployments list as cards and a service screen."
+  caption="On a phone: the menu, the Deployments screen and a service (sample data)."
+/>
+
+Up to **760 px** wide, the layout changes:
+
+- **Menu:** tap **☰** to open it. It closes when you pick a screen or tap outside. At the bottom are
+  **Stop All**, **Disconnect**, the daemon version and the server time.
+- **Tables:** each row becomes a card, with the column name next to the value.
+- **Tabs:** swipe sideways to see the others.
+- **Service:** the actions (Deploy, Reload, Rebuild, Stop, Export) are the icon buttons below the description.
+
+To use it like an app, install the web UI on the home screen, as described below.
 
 ## Install it as an app (PWA)
 
