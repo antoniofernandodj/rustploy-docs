@@ -44,7 +44,8 @@ o certificado ao Let's Encrypt em segundo plano, pelo desafio HTTP-01, e o
 carrega sem reiniciar. Por isso:
 
 - o **primeiro acesso** pode demorar alguns segundos, ou falhar logo após o primeiro deploy, até o certificado sair;
-- a **renovação** é automática, em segundo plano;
+- a **renovação** é automática, em segundo plano, quando resta um terço da validade (30 dias num certificado de 90). Se ela
+  falhar e o prazo apertar, sai um [aviso](/guias/lembretes-e-notificacoes/#avisos-que-o-rustploy-cria-sozinho) no app e na web UI;
 - os certificados ficam em `<db_path>/certs/<domínio>/`.
 
 <Aside type="caution" title="Se o certificado não sai">

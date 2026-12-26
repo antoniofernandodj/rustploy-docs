@@ -113,6 +113,7 @@ export default defineConfig({
           { slug: 'guias/backup-no-s3' },
           { slug: 'guias/recuperar-servidor' },
           { slug: 'guias/sincronizacao-git' },
+          { slug: 'guias/lembretes-e-notificacoes' },
         ]},
         { label: 'Agentes de IA (MCP)', translations: { en: 'AI agents (MCP)' }, items: [
           { slug: 'agentes/visao-geral' },

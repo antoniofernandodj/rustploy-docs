@@ -35,9 +35,9 @@ inclusive quando não é o Rustploy.
 | **Docker Compose** | sim | sim | sim | não consta |
 | **Templates de um clique** | 386 (formato Dokploy) | sim (ex.: Plausible, Pocketbase, Cal.com) | 280+ a 300+ serviços | bancos por menu; catálogo geral não consta |
 | **Bancos gerenciados** | Postgres, MySQL, MariaDB, MongoDB, Redis, mais brokers Kafka, RabbitMQ e NATS | MySQL, PostgreSQL, MongoDB, MariaDB, libsql, Redis | sim, com armazenamento persistente | MariaDB, MySQL, MongoDB e outros por menu |
-| **Backup dos dados** | **não** | sim: backups automáticos de bancos para storage externo | sim: backup de bancos configurável | não consta |
+| **Backup dos dados** | sim, [para S3](/guias/backup-no-s3/), cifrado | sim: backups automáticos de bancos para storage externo | sim: backup de bancos configurável | não consta |
 | **Monitoramento** | valor atual, **sem histórico** | CPU, memória, disco e rede; envio de métricas e logs a Grafana, Datadog, Splunk | logs e health checks | NetData |
-| **Notificações** | notificação do SO no app desktop | Slack, Discord, Telegram, e-mail e outros | consta na navegação | não consta |
+| **Notificações** | no app (SO), na web UI e, para lembretes, por [e-mail](/guias/lembretes-e-notificacoes/) | Slack, Discord, Telegram, e-mail e outros | consta na navegação | não consta |
 | **CLI** | **não** | CLI e API | dashboard e API | CLI e interface web |
 | **MCP para agentes de IA** | **sim, nativo** (10 ferramentas) | não consta | não consta | não consta |
 | **Interface** | app desktop (Linux, Windows) e web UI | web | web | web |
@@ -55,7 +55,7 @@ inclusive quando não é o Rustploy.
 ## Onde o Rustploy é pior
 
 - **Um servidor só.** Sem cluster nem multi-servidor. Se você precisa de mais de uma máquina, escolha outro.
-- **Sem backups de dados**, sem notificações em Slack, Discord ou e-mail, sem histórico de métricas e sem CLI.
+- **Sem notificações em Slack, Discord ou Telegram** (o e-mail só cobre lembretes, não deploys), sem histórico de métricas e sem CLI.
 - **Só Dockerfile.** Sem buildpacks.
 - **Sem controle de acesso.** Um único token de administrador, sem usuários nem escopos.
 - **Projeto novo e pequeno.** Comunidade, documentação de terceiros e histórico de uso em produção são bem menores. Alguns recursos têm lacunas conhecidas, listadas na documentação.
@@ -65,7 +65,7 @@ inclusive quando não é o Rustploy.
 | Se você... | Escolha |
 |---|---|
 | tem **uma VPS**, usa Docker e quer o mínimo de peças, e quer operar por agente de IA | **Rustploy** |
-| precisa de **vários servidores**, backups de banco automáticos e notificações | **Dokploy** ou **Coolify** |
+| precisa de **vários servidores** ou de avisos de deploy em Slack, Discord ou e-mail | **Dokploy** ou **Coolify** |
 | quer o **maior catálogo** de serviços de um clique e previews de pull request | **Coolify** |
 | já usa **Docker Swarm** e prefere CLI e nginx | **CapRover** |
 | quer uma **opção hospedada** ao lado da self-hosted | **Dokploy Cloud** ou **Coolify Cloud** |

@@ -1,9 +1,9 @@
 ---
 title: Comandos do protocolo
-description: "Referência dos 197 comandos da API do Rustploy (POST /api/rpc): nome, campos, exemplo JSON e se a GUI ou a web UI os usam."
+description: "Referência dos 217 comandos da API do Rustploy (POST /api/rpc): nome, campos, exemplo JSON e se a GUI ou a web UI os usam."
 ---
 
-Toda a API do Rustploy passa por **um** endpoint, `POST /api/rpc`, que recebe um **comando** em JSON e devolve uma **resposta**. Esta página lista os **197 comandos**. A mesma lista vale para a ferramenta `rpc` do [MCP](/agentes/ferramentas/).
+Toda a API do Rustploy passa por **um** endpoint, `POST /api/rpc`, que recebe um **comando** em JSON e devolve uma **resposta**. Esta página lista os **217 comandos**. A mesma lista vale para a ferramenta `rpc` do [MCP](/agentes/ferramentas/).
 
 ## Como chamar
 
@@ -1447,6 +1447,272 @@ Testa a conexão: grava, lê e apaga um objeto pequeno. `destination: None` test
 | `destination` | `Option<BackupDestination>` |
 
 **Usado por:** GUI e web UI.
+
+### NotificationList
+
+As notificações, da mais nova para a mais antiga, com a situação de cada e-mail. `before`: o id da última já recebida (página seguinte). Resposta: `Notifications`.
+
+```json
+{"NotificationList":{"unread_only":false,"before":null,"limit":20}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `unread_only` | `bool` |
+| `before` | `Option<String>` |
+| `limit` | `u32` |
+
+**Usado por:** GUI e web UI.
+
+### NotificationMarkRead
+
+"Entendi": marca como lidas, para todos os clientes. Resposta: `Ok`.
+
+```json
+{"NotificationMarkRead":{"ids":[]}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `ids` | `Vec<String>` |
+
+**Usado por:** GUI e web UI.
+
+### NotificationMarkAllRead
+
+Marca todas como lidas. Resposta: `Ok`.
+
+```json
+"NotificationMarkAllRead"
+```
+
+**Usado por:** GUI e web UI.
+
+### NotificationEmailRetry
+
+"Reenviar": devolve à fila os e-mails da notificação que falharam. Resposta: `Ok`.
+
+```json
+{"NotificationEmailRetry":{"id":"…"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `id` | `String` |
+
+**Usado por:** web UI.
+
+### ReminderList
+
+Os lembretes com o próximo vencimento e os próximos avisos já calculados. Resposta: `Reminders`.
+
+```json
+"ReminderList"
+```
+
+**Usado por:** GUI e web UI.
+
+### ReminderPreview
+
+As datas dos avisos e o e-mail montado, sem gravar. `template`: um modelo ainda em edição. Resposta: `ReminderPreview`.
+
+```json
+{"ReminderPreview":{"reminder":"{…}","template":null}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `reminder` | `ReminderInput` |
+| `template` | `Option<NotificationTemplate>` |
+
+**Usado por:** GUI e web UI.
+
+### ReminderCalendar
+
+O lembrete como arquivo de calendário (`.ics`). Resposta: `ReminderCalendar`.
+
+```json
+{"ReminderCalendar":{"id":"…"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `id` | `String` |
+
+**Usado por:** GUI e web UI.
+
+### ReminderCreate
+
+Cria um lembrete. Resposta: `Reminder`.
+
+```json
+{"ReminderCreate":{"reminder":"{…}"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `reminder` | `ReminderInput` |
+
+**Usado por:** web UI.
+
+### ReminderUpdate
+
+Troca o cadastro inteiro do lembrete. Mudar a data recomeça os avisos. Resposta: `Reminder`.
+
+```json
+{"ReminderUpdate":{"id":"…","reminder":"{…}"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `id` | `String` |
+| `reminder` | `ReminderInput` |
+
+**Usado por:** web UI.
+
+### ReminderDelete
+
+Apaga o lembrete e cancela os avisos dele. Resposta: `Ok`.
+
+```json
+{"ReminderDelete":{"id":"…"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `id` | `String` |
+
+**Usado por:** web UI.
+
+### ReminderMarkHandled
+
+"Resolvido": encerra o vencimento `due_at` e cancela os avisos que faltavam dele; se repete, passa a valer o próximo. Resposta: `Reminder`.
+
+```json
+{"ReminderMarkHandled":{"id":"…","due_at":"{…}"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `id` | `String` |
+| `due_at` | `chrono::DateTime<chrono::FixedOffset>` |
+
+**Usado por:** GUI e web UI.
+
+### NotificationTemplateList
+
+Os modelos de e-mail; o primeiro é o padrão, com id vazio. Resposta: `NotificationTemplates`.
+
+```json
+"NotificationTemplateList"
+```
+
+**Usado por:** GUI e web UI.
+
+### NotificationTemplateSave
+
+Cria (id vazio) ou altera um modelo. Resposta: `NotificationTemplate`.
+
+```json
+{"NotificationTemplateSave":{"template":"{…}"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `template` | `NotificationTemplate` |
+
+**Usado por:** web UI.
+
+### NotificationTemplateDelete
+
+Recusa um modelo em uso. Resposta: `Ok`.
+
+```json
+{"NotificationTemplateDelete":{"id":"…"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `id` | `String` |
+
+**Usado por:** web UI.
+
+### EmailSettingsGet
+
+O servidor de e-mail (**sem** a senha), os destinatários e o último teste. Resposta: `EmailSettings`.
+
+```json
+"EmailSettingsGet"
+```
+
+**Usado por:** GUI e web UI.
+
+### EmailSettingsSet
+
+Grava o servidor de e-mail. `password: None` mantém a senha gravada. Resposta: `EmailSettings`.
+
+```json
+{"EmailSettingsSet":{"settings":"{…}"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `settings` | `EmailSettings` |
+
+**Usado por:** web UI.
+
+### EmailSettingsTest
+
+Conecta e faz login; com `recipient_id`, manda um e-mail de teste. `settings: None` testa o gravado; com valor, o rascunho da tela. Resposta: `Ok`.
+
+```json
+{"EmailSettingsTest":{"settings":null,"recipient_id":null}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `settings` | `Option<EmailSettings>` |
+| `recipient_id` | `Option<String>` |
+
+**Usado por:** web UI.
+
+### EmailSettingsClear
+
+Apaga o servidor de e-mail (destinatários e lembretes ficam). Resposta: `EmailSettings`.
+
+```json
+"EmailSettingsClear"
+```
+
+**Usado por:** GUI e web UI.
+
+### EmailRecipientSave
+
+Cria (id vazio) ou altera um destinatário. Resposta: `EmailRecipient`.
+
+```json
+{"EmailRecipientSave":{"recipient":"{…}"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `recipient` | `EmailRecipient` |
+
+**Usado por:** web UI.
+
+### EmailRecipientDelete
+
+Recusa um destinatário em uso por um lembrete. Resposta: `Ok`.
+
+```json
+{"EmailRecipientDelete":{"id":"…"}}
+```
+
+| Campo | Tipo |
+|---|---|
+| `id` | `String` |
+
+**Usado por:** web UI.
 
 ### ServiceBackupList
 

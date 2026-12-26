@@ -42,7 +42,8 @@ When a service with a **TLS** domain finishes a deploy (`Live`), the daemon requ
 Let's Encrypt in the background, using the HTTP-01 challenge, and loads it without restarting. So:
 
 - the **first access** may take a few seconds, or fail right after the first deploy, until the certificate is issued;
-- **renewal** is automatic, in the background;
+- **renewal** is automatic, in the background, when a third of the validity is left (30 days on a 90-day certificate). If it
+  fails and time is running out, you get a [warning](/en/guias/lembretes-e-notificacoes/#warnings-rustploy-creates-by-itself) in the app and the web UI;
 - certificates live in `<db_path>/certs/<domain>/`.
 
 <Aside type="caution" title="If the certificate is not issued">

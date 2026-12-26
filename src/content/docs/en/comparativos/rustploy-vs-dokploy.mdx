@@ -21,7 +21,7 @@ scope: Dokploy covers several servers; Rustploy chooses to do one machine well.
 | **Servers** | **one**, its own | several: *"Multi Server"* (remote servers) and *"Multi Node"* (cluster with Docker Swarm) |
 | **Proxy** | built into the daemon (hyper) with ACME | Traefik |
 | **Orchestration** | Docker Engine directly, no Swarm | Docker Swarm for multi-node |
-| **Data backups** | **none** | automatic database backups to external storage |
+| **Data backups** | yes, [to S3](/en/guias/backup-no-s3/): databases and volumes, encrypted | automatic database backups to external storage |
 | **Monitoring** | current values; no history | CPU, memory, disk and network per resource; ships logs and metrics to Grafana, Datadog and Splunk |
 | **Notifications** | operating system, in the desktop app | Slack, Discord, Telegram, email and others |
 | **Build** | Dockerfile only | Node.js, PHP, Python, Go, Ruby and other apps |
@@ -48,7 +48,6 @@ scope: Dokploy covers several servers; Rustploy chooses to do one machine well.
 ## Where Dokploy has the edge (per the sources consulted)
 
 - **More than one server**, and clustering.
-- **Automatic backups** of databases and volumes.
 - **Notifications** on several channels and metrics shipping to external tools.
 - Greater **maturity and community**.
 
@@ -62,5 +61,5 @@ secrets or volumes, and the direct write can delete services with the same name.
 ## Summary
 
 Pick **Rustploy** if you have one machine, want the fewest moving parts and value operating through an
-AI agent. Pick **Dokploy** if you need more than one server, automatic backups or notifications. You can
+AI agent. Pick **Dokploy** if you need more than one server or deploy alerts on Slack, Discord or e-mail. You can
 start on Rustploy and move later: the templates and the service format are similar.

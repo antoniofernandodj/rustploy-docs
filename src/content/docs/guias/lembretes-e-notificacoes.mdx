@@ -1,0 +1,154 @@
+---
+title: Lembretes, notificações e e-mail
+description: Como cadastrar um lembrete com data de vencimento no Rustploy (a VPS, um domínio, uma senha), receber o aviso no app, na web UI e por e-mail, configurar o servidor SMTP, os modelos de mensagem e o teste automático.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Shot from '../../../components/Shot.astro';
+import lembretes from '../../../assets/ui/notificacoes-lembretes.png';
+import formulario from '../../../assets/ui/notificacoes-novo-lembrete.png';
+import email from '../../../assets/ui/settings-email.png';
+
+Você alugou uma VPS e ela vence daqui a um ano. O Rustploy fica ligado o ano inteiro, então ele pode lembrar por você:
+na hora marcada, **o próprio servidor** registra o aviso e manda o e-mail, mesmo sem ninguém conectado. Quem abrir o app
+ou a web UI depois encontra o aviso esperando no sininho.
+
+Disponível a partir do daemon **0.1.117** e do app desktop **0.2.14**.
+
+## Criar um lembrete
+
+Abra **Notificações → Lembretes → + Novo lembrete** (no app, pelo sininho em **Ver todas** ou pelo menu; na web UI, no
+menu lateral).
+
+<Shot
+  src={formulario}
+  alt="Formulário de lembrete na web UI com título, data do vencimento, repetição, lista de antecedências, descrição e link."
+  caption="Um lembrete com três antecedências (dados de exemplo)."
+/>
+
+| Campo | O que é |
+|---|---|
+| **O que é?** | o título: "Renovar a VPS" |
+| **Vence em** | a data e a hora do **vencimento**, e não do aviso. Os botões **+1 mês**, **+11 meses** e **+1 ano** contam a partir de hoje |
+| **Repete a cada** | um número de meses. 12 = todo ano |
+| **Avisar** | de 1 a 20 antecedências, em horas, dias, semanas ou meses. **0** avisa na hora do vencimento |
+| **+ Neste dia** | escolha uma data no calendário, e a tela a transforma em "N dias antes" |
+| **Descrição** e **Link** | aparecem no aviso e no e-mail. O link vira um botão |
+| **E-mail** | quem também recebe por e-mail. Sem ninguém marcado, avisa só no app |
+
+O quadro **Você será avisado em** mostra as datas exatas, calculadas pelo servidor. Confira ali antes de salvar.
+
+- **"1 mês antes" é o mesmo dia do mês anterior**, e não 30 dias: um mês antes de 26/12 é 26/11.
+- **Dia 31** funciona: em fevereiro o aviso cai no último dia do mês, e em março volta ao dia 31.
+- A hora é a do **seu** fuso, mesmo com o servidor em outro país.
+- Se o servidor estava desligado na hora do aviso, ele sai quando o servidor voltar. Se três avisos venceram nesse meio
+  tempo, sai só o mais recente.
+
+<Shot
+  src={lembretes}
+  alt="Aba Lembretes com a lista dos lembretes, o próximo aviso de cada um e os botões Resolvido, Calendário, editar e remover."
+  caption="A lista de lembretes (dados de exemplo)."
+/>
+
+### Resolvido
+
+Pagou, renovou, trocou? Clique em **Resolvido**. Os avisos que faltavam para aquele vencimento são cancelados e, se o
+lembrete repete, passa a valer o próximo. **Marcar como lida** é outra coisa: só limpa o sininho, e os avisos seguintes
+continuam.
+
+<Aside type="tip" title="Leve uma cópia no celular">
+  O lembrete mora no servidor cujo vencimento ele avisa: se a VPS sair do ar antes, o aviso não sai. O botão
+  **Calendário (.ics)** baixa um arquivo que o Google Agenda, o Outlook e o Apple Calendário abrem.
+</Aside>
+
+## O sininho
+
+O sininho fica na barra do app desktop e no topo da web UI. Cada aviso tem dois lugares para clicar:
+
+| Onde | O que faz |
+|---|---|
+| **a bolinha** | marca como lido, sem abrir nada |
+| **o cartão** | abre a tela do assunto e marca como lido |
+
+Leu num lugar, some nos outros: quem guarda se o aviso foi lido é o servidor. Por isso a leitura vale para todos que
+usam aquele servidor.
+
+- **App desktop:** o aviso também sai como notificação do sistema, inclusive com o app recolhido na bandeja. Com o app
+  **encerrado**, ele espera a próxima abertura (é para esse caso que existe o e-mail).
+- **Web UI:** em **Notificações**, clique em **Ativar avisos do navegador** para receber a notificação do navegador
+  enquanto a página estiver aberta. Exige HTTPS. Sem isso, o aviso aparece no canto da tela.
+
+## Configurar o e-mail
+
+Uma vez por servidor, em **Settings → E-mail**.
+
+<Shot
+  src={email}
+  alt="Settings, seção E-mail, com servidor, porta, segurança, usuário, senha, remetente e destinatários."
+  caption="O servidor de e-mail (dados de exemplo)."
+/>
+
+1. Preencha **servidor**, **porta**, **segurança**, **usuário**, **senha** e **endereço do remetente**, os dados de SMTP do seu
+   provedor de e-mail. O comum é a porta **587** com **STARTTLS**, ou a **465** com **TLS**.
+2. Salve e acrescente os **destinatários**.
+3. Clique em **Enviar teste**. Se falhar, a mensagem diz em que ponto parou.
+
+| O teste diz | O que fazer |
+|---|---|
+| **login recusado** | Gmail e parecidos pedem uma **senha de app**, criada na conta, e não a senha normal |
+| **o servidor não respondeu nesta porta** | muitos provedores de VPS bloqueiam a saída de e-mail. Tente a 587, depois a 2525 se o serviço oferecer, ou peça o desbloqueio |
+| **a conexão segura (TLS) foi recusada** | a segurança não combina com a porta: 465 é TLS e 587 é STARTTLS. O certificado precisa ser de uma autoridade pública; um autoassinado é recusado |
+| **o servidor recusou a mensagem** | confira o remetente e o destinatário: muitos serviços só enviam de um endereço verificado |
+
+A senha fica **cifrada** no servidor e nunca volta para a tela. Sem criptografia (**Nenhuma**), o Rustploy não aceita
+usuário e senha, para que ela nunca viaje aberta.
+
+Se o servidor de e-mail estiver fora do ar na hora do aviso, o Rustploy tenta de novo por **três dias**. A situação de
+cada e-mail aparece na **Caixa de entrada**, e o que falhou de vez tem o botão **Reenviar**.
+
+### Teste automático
+
+Um lembrete para daqui a onze meses tem um ponto fraco: se a senha do e-mail mudar em março, você só descobriria em
+novembro. Por isso o servidor **entra na conta todo dia**, sem enviar nada, e avisa no app se não conseguir. Dá para mudar
+o intervalo (de 1 a 30 dias), o horário, mandar um e-mail de verdade em cada teste, ou desligar.
+
+### Modelos de e-mail
+
+O modelo padrão já funciona. Para escrever o seu, use **+ Novo modelo** e estas variáveis no assunto e no texto:
+
+| Variável | Exemplo |
+|---|---|
+| `{{title}}`, `{{description}}`, `{{link}}` | o que está no lembrete |
+| `{{due_date}}`, `{{due_time}}` | `26/12/2027`, `09:00` |
+| `{{days_left}}`, `{{days_left_text}}` | `30`, `faltam 30 dias` |
+| `{{server_name}}` | o domínio do servidor |
+
+Qualquer outro nome, como `{{provedor}}`, vira um campo a preencher em cada lembrete que usa o modelo. **Ver prévia** mostra
+a mensagem como ela será enviada.
+
+## Avisos que o Rustploy cria sozinho
+
+- **Certificado HTTPS que não se renovou:** o Rustploy renova sozinho os certificados dos seus domínios. Se a renovação falhar
+  e o prazo apertar, sai um aviso com o domínio e o motivo.
+- **Problema no e-mail:** o teste automático falhou, ou um aviso não pôde ser enviado.
+
+Esses aparecem no app e na web UI, e não vão por e-mail.
+
+## Onde fica guardado
+
+Lembretes, destinatários, modelos e o servidor de e-mail ficam no `notifications.yml`, junto da configuração do servidor.
+Eles vão para o git na [sincronização](/guias/sincronizacao-git/) e voltam ao
+[recuperar um servidor](/guias/recuperar-servidor/).
+
+<Aside type="caution" title="Os endereços ficam legíveis no git">
+  A senha vai cifrada, mas os endereços dos destinatários não. Mantenha o repositório da sincronização **privado**.
+</Aside>
+
+Um [agente de IA](/agentes/visao-geral/) pode criar lembretes ("me lembre de renovar o domínio em março"), mas só escolhe
+entre os destinatários que uma pessoa cadastrou. Servidor de e-mail e destinatários são proibidos a ele.
+
+## Limites
+
+- Os avisos por fora do app são só por **e-mail**: ainda não há Telegram, Discord nem webhook.
+- Deploy ou backup que falhou **não** gera e-mail.
+- Num país com horário de verão, o aviso pode sair com uma hora de diferença em parte do ano.

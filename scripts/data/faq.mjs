@@ -222,10 +222,17 @@ export const sections = [
     title: { pt: 'Dados, backup e segurança', en: 'Data, backups and security' },
     items: [
       {
+        q: { pt: 'O Rustploy me avisa antes de a VPS vencer?', en: 'Can Rustploy warn me before the VPS expires?' },
+        a: {
+          pt: 'Sim, com um lembrete: cadastre a data do vencimento e quantos avisos quiser (1 mês, 7 dias, na hora). O próprio servidor avisa no app, na web UI e por e-mail, e o lembrete pode repetir todo ano. O certificado HTTPS dos seus domínios não precisa de lembrete: ele se renova sozinho, e você é avisado se falhar. Veja [Lembretes, notificações e e-mail](/guias/lembretes-e-notificacoes/).',
+          en: 'Yes, with a reminder: enter the due date and as many warnings as you want (1 month, 7 days, at the due time). The server itself warns you in the app, in the web UI and by e-mail, and the reminder can repeat every year. Your domains\' HTTPS certificates need no reminder: they renew by themselves, and you are warned if that fails. See [Reminders, notifications and e-mail](/guias/lembretes-e-notificacoes/).',
+        },
+      },
+      {
         q: { pt: 'O Rustploy faz backup dos meus bancos de dados?', en: 'Does Rustploy back up my databases?' },
         a: {
-          pt: 'Não, o Rustploy não faz backup dos dados dos seus bancos nem dos volumes. Use um job agendado que roda `pg_dump`, `mysqldump` ou `mongodump` para um caminho do host e copie esse caminho para fora do servidor. Faça também backup do estado do próprio Rustploy e do `age.key`. Veja [Backup e restauração](/guias/backup/).',
-          en: 'No, Rustploy does not back up the data in your databases or volumes. Use a scheduled job that runs `pg_dump`, `mysqldump` or `mongodump` to a host path and copy that path off the server. Also back up Rustploy\'s own state and the `age.key`. See [Backup and restore](/guias/backup/).',
+          pt: 'Sim, desde que você configure um S3. O Rustploy copia os volumes e faz o dump dos bancos (Postgres, MySQL, MariaDB e MongoDB), cifrados, na frequência que você escolher por serviço, e restaura com um clique. Sem destino S3 configurado, nada é copiado. Veja [Backup dos dados no S3](/guias/backup-no-s3/).',
+          en: 'Yes, once you set up an S3 destination. Rustploy copies the volumes and dumps the databases (Postgres, MySQL, MariaDB and MongoDB), encrypted, as often as you choose for each service, and restores them in one click. With no S3 destination set, nothing is copied. See [Backing up data to S3](/guias/backup-no-s3/).',
         },
       },
       {

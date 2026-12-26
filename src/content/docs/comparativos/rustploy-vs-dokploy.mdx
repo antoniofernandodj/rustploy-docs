@@ -21,7 +21,7 @@ A diferença é de escopo: o Dokploy cobre vários servidores; o Rustploy escolh
 | **Servidores** | **um só**, o próprio | vários: *"Multi Server"* (servidores remotos) e *"Multi Node"* (cluster com Docker Swarm) |
 | **Proxy** | proxy embutido no daemon (hyper) com ACME | Traefik |
 | **Orquestração** | Docker Engine direto, sem Swarm | Docker Swarm para multi-nó |
-| **Backups de dados** | **não faz** | backups automáticos de bancos para storage externo |
+| **Backups de dados** | sim, [para S3](/guias/backup-no-s3/): bancos e volumes, cifrado | backups automáticos de bancos para storage externo |
 | **Monitoramento** | valor atual; sem histórico | CPU, memória, disco e rede por recurso; envia logs e métricas a Grafana, Datadog e Splunk |
 | **Notificações** | do sistema operacional, no app desktop | Slack, Discord, Telegram, e-mail e outros |
 | **Build** | só Dockerfile | aplicações Node.js, PHP, Python, Go, Ruby e outras |
@@ -48,7 +48,6 @@ A diferença é de escopo: o Dokploy cobre vários servidores; o Rustploy escolh
 ## Onde o Dokploy leva vantagem (nas fontes consultadas)
 
 - **Mais de um servidor**, e cluster.
-- **Backups automáticos** de bancos e volumes.
 - **Notificações** em vários canais e envio de métricas para ferramentas externas.
 - **Maturidade e comunidade** maiores.
 
@@ -62,5 +61,5 @@ secrets nem volumes, e a gravação direta pode apagar serviços de mesmo nome. 
 ## Resumo
 
 Escolha o **Rustploy** se você tem uma máquina, quer o mínimo de peças e valoriza operar por
-agente de IA. Escolha o **Dokploy** se precisa de mais de um servidor, de backups automáticos
-ou de notificações. Dá para começar no Rustploy e mudar: os templates e o formato dos serviços são parecidos.
+agente de IA. Escolha o **Dokploy** se precisa de mais de um servidor ou de
+avisos de deploy por Slack, Discord ou e-mail. Dá para começar no Rustploy e mudar: os templates e o formato dos serviços são parecidos.

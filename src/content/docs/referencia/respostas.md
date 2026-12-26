@@ -1,6 +1,6 @@
 ---
 title: Respostas do protocolo
-description: "As 100 variantes de resposta de POST /api/rpc no Rustploy, com o tipo que cada uma carrega, e como reconhecer um erro."
+description: "As 109 variantes de resposta de POST /api/rpc no Rustploy, com o tipo que cada uma carrega, e como reconhecer um erro."
 ---
 
 Cada [comando](/referencia/comandos/) devolve uma destas variantes. Uma resposta **com campos** é um objeto de uma chave; **sem campos**, a string nua (`"Ok"`).
@@ -68,6 +68,15 @@ Um erro vem como `{"Err":{"code":"…","message":"…"}}`.
 | `ServiceDataPlan` | `ServiceDataPlan` |
 | `ServicePortSuggestions` | `Vec<PortSuggestion>` |
 | `BackupDestination` | `BackupDestinationView` |
+| `Notifications` | `Vec<Notification>` |
+| `Reminders` | `Vec<ReminderView>` |
+| `Reminder` | `ReminderView` |
+| `ReminderPreview` | `ReminderPreview` |
+| `ReminderCalendar` | `filename: String`, `content: String` |
+| `NotificationTemplates` | `Vec<NotificationTemplate>` |
+| `NotificationTemplate` | `NotificationTemplate` |
+| `EmailSettings` | `EmailSettingsView` |
+| `EmailRecipient` | `EmailRecipient` |
 | `ServiceBackups` | `ServiceBackups` |
 | `ServerRecover` | `ServerRecoverInfo` |
 | `ServiceImportReport` | `ServiceImportReport` |

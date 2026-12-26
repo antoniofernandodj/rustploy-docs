@@ -11,7 +11,7 @@ import gitOauth from '../../../../assets/ui/settings-git-oauth.png';
 import manutencao from '../../../../assets/ui/settings-manutencao.png';
 import manutencaoFim from '../../../../assets/ui/settings-manutencao-fim.png';
 
-**Settings** (at the foot of the side menu) lists its sections vertically on the left, like an IDE's settings: **Web Server**, **Git**, **Maintenance**, **Sync**, **Backups**, **Recovery key**, **Recover**, **Updates** and **Language**. The screen opens with no section; the one you choose opens on the right. The Git icon in the app's taskbar opens **Sync** directly.
+**Settings** (at the foot of the side menu) lists its sections vertically on the left, like an IDE's settings: **Web Server**, **Git**, **Maintenance**, **Sync**, **Backups**, **E-mail**, **Recovery key**, **Recover**, **Updates** and **Language**. The screen opens with no section; the one you choose opens on the right. The Git icon in the app's taskbar opens **Sync** directly.
 
 In a narrow window (up to 1100 px wide) the list gives way to a row of **tabs above the section**, which then uses the
 full width; if the tabs don't fit, the row scrolls sideways. The web UI does the same.
@@ -94,6 +94,11 @@ the same on the [web UI](/en/interface/web-ui/). Details in [Download the infra]
 The **Backups** tab holds the **S3 destination** of the [services' data backups](/en/guias/backup-no-s3/): endpoint, bucket,
 region, folder, path-style and the credential. **Test connection** writes, reads and deletes a small object. The secret
 key is stored encrypted and never comes back to the screen. Each service's schedule lives in its own **Data** tab.
+
+## E-mail
+
+The **E-mail** section holds the SMTP server, the recipients, the automatic test and the message templates used by
+[reminders](/en/guias/lembretes-e-notificacoes/#set-up-e-mail). The password is stored encrypted and never comes back to the screen.
 
 ## Recovery key
 

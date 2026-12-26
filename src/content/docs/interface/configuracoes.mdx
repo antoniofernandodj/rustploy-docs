@@ -12,7 +12,7 @@ import manutencao from '../../../assets/ui/settings-manutencao.png';
 import manutencaoFim from '../../../assets/ui/settings-manutencao-fim.png';
 
 **Settings** (no rodapé do menu lateral) tem as seções numa lista vertical à esquerda, como as configurações de um
-IDE: **Web Server**, **Git**, **Manutenção**, **Sincronização**, **Backups**, **Chave de recuperação**, **Recuperar**,
+IDE: **Web Server**, **Git**, **Manutenção**, **Sincronização**, **Backups**, **E-mail**, **Chave de recuperação**, **Recuperar**,
 **Atualizações** e **Idioma**. A tela abre sem nenhuma seção; a que você escolher abre à direita. O ícone do Git na barra do app abre direto em
 **Sincronização**.
 
@@ -98,6 +98,11 @@ Detalhes em [Baixar a infra](/guias/infra-as-code/).
 A aba **Backups** guarda o **destino S3** dos [backups dos dados dos serviços](/guias/backup-no-s3/): endereço, bucket,
 região, pasta, path-style e a credencial. **Testar conexão** grava, lê e apaga um objeto pequeno. A chave secreta fica
 cifrada e nunca volta para a tela. O agendamento de cada serviço fica na aba **Dados** dele.
+
+## E-mail
+
+A seção **E-mail** guarda o servidor SMTP, os destinatários, o teste automático e os modelos de mensagem usados pelos
+[lembretes](/guias/lembretes-e-notificacoes/#configurar-o-e-mail). A senha fica cifrada e nunca volta para a tela.
 
 ## Chave de recuperação
 

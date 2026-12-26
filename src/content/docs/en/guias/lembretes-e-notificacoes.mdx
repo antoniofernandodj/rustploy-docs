@@ -1,0 +1,153 @@
+---
+title: Reminders, notifications and e-mail
+description: How to create a reminder with a due date in Rustploy (the VPS, a domain, a password), get the warning in the app, in the web UI and by e-mail, and set up the SMTP server, the message templates and the automatic test.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import lembretes from '../../../../assets/ui/notificacoes-lembretes-en.png';
+import formulario from '../../../../assets/ui/notificacoes-novo-lembrete-en.png';
+import email from '../../../../assets/ui/settings-email-en.png';
+
+You rented a VPS and it expires in a year. Rustploy is on all year round, so it can remember for you: at the right time
+**the server itself** records the warning and sends the e-mail, even with nobody connected. Whoever opens the app or the web
+UI later finds the warning waiting under the bell.
+
+Available from daemon **0.1.117** and desktop app **0.2.14**.
+
+## Create a reminder
+
+Open **Notifications → Reminders → + New reminder** (in the app, through **See all** under the bell or the menu; in the web
+UI, in the side menu).
+
+<Shot
+  src={formulario}
+  alt="The reminder form in the web UI with title, due date, repetition, list of advance warnings, description and link."
+  caption="A reminder with three advance warnings (sample data)."
+/>
+
+| Field | What it is |
+|---|---|
+| **What is it?** | the title: "Renew the VPS" |
+| **Due** | the date and time it is **due**, not when to warn. The **+1 month**, **+11 months** and **+1 year** buttons count from today |
+| **Repeats every** | a number of months. 12 = every year |
+| **Warn me** | from 1 to 20 advance warnings, in hours, days, weeks or months. **0** warns at the due time |
+| **+ On this day** | pick a date in the calendar and the screen turns it into "N days before" |
+| **Description** and **Link** | shown in the warning and in the e-mail. The link becomes a button |
+| **E-mail** | who also gets it by e-mail. With nobody checked, it warns only in the app |
+
+The **You will be warned on** box shows the exact dates, computed by the server. Check them before saving.
+
+- **"1 month before" is the same day of the previous month**, not 30 days: one month before Dec 26 is Nov 26.
+- **The 31st** works: in February the warning falls on the last day of the month, and in March it is back on the 31st.
+- The time is in **your** time zone, even if the server is in another country.
+- If the server was off at the time of the warning, it goes out when the server is back. If three warnings came due in the
+  meantime, only the latest goes out.
+
+<Shot
+  src={lembretes}
+  alt="The Reminders tab with the list of reminders, the next warning of each one and the Resolved, Calendar, edit and remove buttons."
+  caption="The reminder list (sample data)."
+/>
+
+### Resolved
+
+Paid, renewed, changed? Click **Resolved**. The remaining warnings for that due date are canceled and, if the reminder repeats,
+the next due date takes over. **Mark as read** is something else: it only clears the bell, and the next warnings still go out.
+
+<Aside type="tip" title="Keep a copy on your phone">
+  The reminder lives on the very server whose expiry it warns about: if the VPS goes down first, the warning does not go out. The
+  **Calendar (.ics)** button downloads a file that Google Calendar, Outlook and Apple Calendar open.
+</Aside>
+
+## The bell
+
+The bell is in the desktop app's bar and at the top of the web UI. Each warning has two places to click:
+
+| Where | What it does |
+|---|---|
+| **the dot** | marks it as read, without opening anything |
+| **the card** | opens the related screen and marks it as read |
+
+Read it in one place and it disappears from the others: the server keeps track of what was read. So reading applies to
+everyone who uses that server.
+
+- **Desktop app:** the warning is also shown as a system notification, even with the app collapsed to the tray. With the
+  app **quit**, it waits until you open it again (that is what the e-mail is for).
+- **Web UI:** in **Notifications**, click **Turn on browser alerts** to get browser notifications while the page is open.
+  It requires HTTPS. Without it, the warning shows in the corner of the screen.
+
+## Set up e-mail
+
+Once per server, in **Settings → E-mail**.
+
+<Shot
+  src={email}
+  alt="Settings, E-mail section, with server, port, security, user, password, sender and recipients."
+  caption="The e-mail server (sample data)."
+/>
+
+1. Fill in **server**, **port**, **security**, **user**, **password** and **sender address**: the SMTP details of your e-mail
+   provider. The usual choice is port **587** with **STARTTLS**, or **465** with **TLS**.
+2. Save, then add the **recipients**.
+3. Click **Send test**. If it fails, the message says where it stopped (these messages are in Portuguese for now).
+
+| The test failed at | What to do |
+|---|---|
+| **sign-in** (*login recusado*) | Gmail and similar services want an **app password**, created in the account, not the normal password |
+| **no answer on this port** (*não respondeu nesta porta*) | many VPS providers block outgoing e-mail. Try 587, then 2525 if the service offers it, or ask them to unblock it |
+| **secure connection** (*TLS foi recusada*) | the security does not match the port: 465 is TLS and 587 is STARTTLS. The certificate must come from a public authority; a self-signed one is refused |
+| **message refused** (*recusou a mensagem*) | check the sender and the recipient: many services only send from a verified address |
+
+The password is stored **encrypted** on the server and never comes back to the screen. Without encryption (**None**),
+Rustploy does not accept a user and password, so the password never travels in the clear.
+
+If the e-mail server is down when a warning is due, Rustploy keeps trying for **three days**. The status of each e-mail is
+in the **Inbox**, and one that failed for good has a **Send again** button.
+
+### Automatic test
+
+A reminder eleven months away has a weak spot: if the e-mail password changes in March, you would only find out in November.
+So the server **signs in every day**, without sending anything, and warns you in the app if it cannot. You can change
+the interval (1 to 30 days) and the time, send a real e-mail in each test, or turn it off.
+
+### E-mail templates
+
+The default template already works. To write your own, use **+ New template** and these variables in the subject and the text:
+
+| Variable | Example |
+|---|---|
+| `{{title}}`, `{{description}}`, `{{link}}` | what is in the reminder |
+| `{{due_date}}`, `{{due_time}}` | the due date and time |
+| `{{days_left}}`, `{{days_left_text}}` | `30`, `30 days left` |
+| `{{server_name}}` | the server's domain |
+
+Any other name, such as `{{provider}}`, becomes a field to fill in on each reminder that uses the template. **Preview** shows
+the message as it will be sent.
+
+## Warnings Rustploy creates by itself
+
+- **An HTTPS certificate that was not renewed:** Rustploy renews your domains' certificates by itself. If renewal fails and time
+  is running out, you get a warning with the domain and the reason.
+- **A problem with e-mail:** the automatic test failed, or a warning could not be sent.
+
+These show in the app and in the web UI, and are not sent by e-mail.
+
+## Where it is stored
+
+Reminders, recipients, templates and the e-mail server live in `notifications.yml`, next to the server's configuration.
+They go to git with the [sync](/en/guias/sincronizacao-git/) and come back when you
+[recover a server](/en/guias/recuperar-servidor/).
+
+<Aside type="caution" title="The addresses are readable in git">
+  The password is encrypted, but the recipients' addresses are not. Keep the sync repository **private**.
+</Aside>
+
+An [AI agent](/en/agentes/visao-geral/) can create reminders ("remind me to renew the domain in March"), but it can only pick
+from the recipients a person has registered. The e-mail server and the recipients are off limits to it.
+
+## Limits
+
+- Outside the app, warnings go only by **e-mail**: there is no Telegram, Discord or webhook yet.
+- A failed deploy or backup does **not** send an e-mail.
+- In a country with daylight saving time, the warning may be off by one hour during part of the year.
