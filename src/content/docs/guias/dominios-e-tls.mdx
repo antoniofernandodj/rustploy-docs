@@ -60,6 +60,17 @@ carrega sem reiniciar. Por isso:
 Sem marcar **TLS**, o domínio responde em HTTP pela porta do ingress (`80` por
 padrão), sem certificado. Serve para testes e redes internas.
 
+## O IP de quem acessa
+
+O app recebe as conexões do proxy, então o endereço da conexão é sempre o do proxy. O IP de quem
+acessou vem em dois cabeçalhos, com o mesmo valor: `X-Real-IP` e `X-Forwarded-For`. O proxy
+**substitui** o que o visitante mandar neles, então o app pode confiar no valor (num limite de
+tentativas por IP, por exemplo). Disponível a partir do daemon **0.1.118**; antes disso, o visitante
+conseguia forjar os dois.
+
+Se houver outro proxy na frente do servidor (uma CDN, por exemplo), o IP que chega é o dele. Vale só
+para domínios: uma [porta TCP](#porta-tcp-do-host-bancos-e-brokers) repassa os bytes sem cabeçalhos.
+
 ## Porta TCP do host (bancos e brokers)
 
 Serviços que **não são HTTP** não usam domínio: eles ganham **portas TCP no servidor**

@@ -57,6 +57,17 @@ Let's Encrypt in the background, using the HTTP-01 challenge, and loads it witho
 Without ticking **TLS**, the domain answers over HTTP on the ingress port (`80` by default), with no
 certificate. It suits tests and internal networks.
 
+## The visitor's IP
+
+The app receives its connections from the proxy, so the connection address is always the proxy's. The
+visitor's IP comes in two headers with the same value: `X-Real-IP` and `X-Forwarded-For`. The proxy
+**replaces** whatever the visitor sends in them, so the app can trust the value (for a per-IP rate
+limit, for example). Available from daemon **0.1.118**; before that, visitors could forge both.
+
+If there is another proxy in front of the server (a CDN, for example), the IP that arrives is that
+proxy's. This applies to domains only: a [TCP port](#host-tcp-port-databases-and-brokers) passes the
+bytes through without headers.
+
 ## Host TCP port (databases and brokers)
 
 Services that are **not HTTP** do not use a domain: they get **TCP ports on the server** that forward straight
