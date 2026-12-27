@@ -31,7 +31,7 @@ If none works, the built-in defaults apply (see the *no file* column below).
 | Section | Required? |
 |---|---|
 | `[daemon]`, `[ingress]` with `[ingress.acme]`, `[docker]`, `[deploy]`, `[metrics]`, `[secrets]` | **yes**, and all their keys (except `acme.email`) |
-| `[api]`, `[env_backup]`, `[external_ports]`, `[registry]` | no: when absent, they use the default. Inside them, **each key** is optional |
+| `[api]`, `[env_backup]`, `[external_ports]`, `[registry]`, `[logs]`, `[update]`, `[honeypot]` | no: when absent, they use the default. Inside them, **each key** is optional |
 
 That is why `[registry]` with just `enabled = true` is enough. But inside `[ingress]`, omitting
 `https_port` invalidates the whole file.

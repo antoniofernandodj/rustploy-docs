@@ -32,7 +32,7 @@ Se nenhum servir, valem os padrões embutidos (veja a coluna *sem arquivo* abaix
 | Seção | Obrigatória? |
 |---|---|
 | `[daemon]`, `[ingress]` com `[ingress.acme]`, `[docker]`, `[deploy]`, `[metrics]`, `[secrets]` | **sim**, e todas as chaves delas (exceto `acme.email`) |
-| `[api]`, `[env_backup]`, `[external_ports]`, `[registry]` | não: ausentes, usam o padrão. Dentro delas, **cada chave** é opcional |
+| `[api]`, `[env_backup]`, `[external_ports]`, `[registry]`, `[logs]`, `[update]`, `[honeypot]` | não: ausentes, usam o padrão. Dentro delas, **cada chave** é opcional |
 
 Por isso `[registry]` com só `enabled = true` basta. Mas dentro de `[ingress]`,
 omitir `https_port` invalida o arquivo todo.
