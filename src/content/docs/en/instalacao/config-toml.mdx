@@ -73,6 +73,7 @@ Under systemd, the unit sets `RUSTPLOY_DB_PATH`, which **takes priority** over t
 | `master_token` | none | the **master** key (optional): only it has full access. Generate it with `rustployd access-key --master`. See [master and visitor keys](/en/agentes/seguranca/#master-key-and-visitor-key) |
 | `visitor_level` | `operator` | how far the visitor key goes: `observer`, `operator` or `admin` |
 | `domain` | none | with a domain, the API terminates TLS **on its own port** (ACME) |
+| `mcp_on_https` | `true` | also publishes the MCP at `https://<domain>/mcp`, on the ingress' HTTPS port (that path only). Requires `domain`, `token` and a public `bind_address`. `false` = only on the API port |
 | `max_connections` | `32` | |
 
 <Aside type="caution">

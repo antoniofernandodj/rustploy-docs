@@ -85,6 +85,20 @@ or ServiceUpdate). In future sessions, ask for my confirmation before any
 destructive command. Warn me that the tools only show up in a new session.
 ```
 
+## Claude on your phone and on the web
+
+claude.ai connectors only accept port **443**. When `[api]` has `domain`, `token` and a public `bind_address`, the daemon
+also publishes the MCP at `https://YOUR_DOMAIN/mcp`, without port 9797.
+
+1. In the GUI or the webui, go to **Settings → Web Server → Claude on your phone and on the web** and copy the URL and the API token.
+2. In claude.ai, open **Settings → Connectors** and add a custom connector with that URL.
+3. Sign-in method: **API key**. Send as: **Authorization: Bearer**. Paste the API token (not the connection token).
+4. In the phone app, with the same account, turn the connector on in the conversation.
+
+Only the `/mcp` path goes out on 443; the webui and the rest of the API stay on the API port. `/mcp` gives control of the
+server to whoever has the token: if you restrict 9797 by IP and do not want this, set `mcp_on_https = false` in `[api]`. A
+service published on the API's own domain takes priority over the MCP.
+
 ## More than one server
 
 The name `rustploy` is just a label. Give each server its own:

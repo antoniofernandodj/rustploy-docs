@@ -80,7 +80,10 @@ Podman's DNS (`aardvark-dns`) listens on the **host address** of each network (f
 outbound traffic is routed traffic. With Docker this does not happen.
 
 **From daemon 0.1.32 on** (release v0.1.38), the installer fixes this by itself when you pick `--engine podman`, and so does a package upgrade (if `ufw` is
-active), through the helper `/usr/libexec/rustploy-podman-ufw`. On earlier versions, apply the rules below by hand. It:
+active), through the helper `/usr/libexec/rustploy-podman-ufw`. On earlier versions, apply the rules below by hand.
+
+**From daemon 0.1.116 on** you do not have to run anything, not even if you enable `ufw` after installing: the daemon checks the rules
+on start, before every deploy and every 5 minutes, through `rustployd-fw`. The command is there for diagnosis. It:
 
 - detects the containers' network ranges (the `rp_net_*` networks that already exist and the `default_subnet_pools` of `containers.conf`; default
   `10.89.0.0/16`) and does **not** touch the default `podman` network (`10.88.0.0/16`);
@@ -101,8 +104,9 @@ sudo ufw route deny  from 10.89.0.0/16 to 10.89.0.0/16
 sudo ufw route allow from 10.89.0.0/16
 ```
 
-For another range: `RUSTPLOY_PODMAN_SUBNET=10.50.0.0/16 sudo -E /usr/libexec/rustploy-podman-ufw apply`. To manage `ufw` by hand, set
-`RUSTPLOY_PODMAN_UFW=0`. `rustployd-fw` **does not change**: external ports are a TCP proxy inside the daemon itself.
+For another range, put `RUSTPLOY_PODMAN_SUBNET=10.50.0.0/16` in `/etc/rustploy/environment`; to manage `ufw` by hand,
+`RUSTPLOY_PODMAN_UFW=0` in the same file. Then `sudo systemctl restart rustployd-fw.socket`. Setting the variable only in the terminal
+is not enough: the daemon's periodic check reads that file.
 
 <Aside type="note" title="What was and was not tested">
   On a real server (Podman and `ufw`): DNS by name, internet access and communication inside the network, with isolation on.

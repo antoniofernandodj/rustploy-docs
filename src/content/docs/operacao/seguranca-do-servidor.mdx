@@ -87,7 +87,10 @@ Com o **Podman** como motor e o `ufw` ativo (o padrão é `deny incoming` e `den
 dos containers é tráfego roteado. Com Docker isso não acontece.
 
 **A partir do daemon 0.1.32** (release v0.1.38), o instalador resolve isso sozinho quando você escolhe `--engine podman`, e a atualização do pacote também
-(se o ufw estiver ativo), com o auxiliar `/usr/libexec/rustploy-podman-ufw`. Em versões anteriores, aplique à mão as regras abaixo. Ele:
+(se o ufw estiver ativo), com o auxiliar `/usr/libexec/rustploy-podman-ufw`. Em versões anteriores, aplique à mão as regras abaixo.
+
+**A partir do daemon 0.1.116**, você não precisa rodar nada, nem se ativar o `ufw` depois de instalar: o daemon confere as regras
+ao iniciar, antes de cada deploy e a cada 5 minutos, pelo `rustployd-fw`. O comando fica para diagnóstico. Ele:
 
 - detecta as faixas de rede dos containers (as redes `rp_net_*` que já existem e o `default_subnet_pools` do `containers.conf`; padrão
   `10.89.0.0/16`) e **não** mexe na rede `podman` padrão (`10.88.0.0/16`);
@@ -108,8 +111,9 @@ sudo ufw route deny  from 10.89.0.0/16 to 10.89.0.0/16
 sudo ufw route allow from 10.89.0.0/16
 ```
 
-Para outra faixa: `RUSTPLOY_PODMAN_SUBNET=10.50.0.0/16 sudo -E /usr/libexec/rustploy-podman-ufw apply`. Para gerir o `ufw` à mão, defina
-`RUSTPLOY_PODMAN_UFW=0`. O `rustployd-fw` **não muda**: as portas externas são um proxy TCP do próprio daemon.
+Para outra faixa, ponha `RUSTPLOY_PODMAN_SUBNET=10.50.0.0/16` em `/etc/rustploy/environment`; para gerir o `ufw` à mão,
+`RUSTPLOY_PODMAN_UFW=0` no mesmo arquivo. Depois, `sudo systemctl restart rustployd-fw.socket`. Definir a variável só no terminal
+não basta: a conferência periódica do daemon lê esse arquivo.
 
 <Aside type="note" title="O que foi e o que não foi testado">
   Num servidor real (Podman e `ufw`): DNS por nome, saída para a internet e comunicação dentro da rede, com o isolamento ativo.
