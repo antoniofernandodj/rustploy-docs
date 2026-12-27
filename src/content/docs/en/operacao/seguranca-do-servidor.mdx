@@ -82,7 +82,7 @@ outbound traffic is routed traffic. With Docker this does not happen.
 **From daemon 0.1.32 on** (release v0.1.38), the installer fixes this by itself when you pick `--engine podman`, and so does a package upgrade (if `ufw` is
 active), through the helper `/usr/libexec/rustploy-podman-ufw`. On earlier versions, apply the rules below by hand.
 
-**From daemon 0.1.116 on** you do not have to run anything, not even if you enable `ufw` after installing: the daemon checks the rules
+**From daemon 0.1.121 on** you do not have to run anything, not even if you enable `ufw` after installing: the daemon checks the rules
 on start, before every deploy and every 5 minutes, through `rustployd-fw`. The command is there for diagnosis. It:
 
 - detects the containers' network ranges (the `rp_net_*` networks that already exist and the `default_subnet_pools` of `containers.conf`; default

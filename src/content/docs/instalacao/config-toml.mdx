@@ -75,7 +75,7 @@ arquivo. Editar `db_path` no arquivo não muda nada nesse caso.
 | `master_token` | nenhum | a chave **mestra** (opcional): só ela tem acesso total. Gere com `rustployd access-key --master`. Veja [chave mestra e visitante](/agentes/seguranca/#chave-mestra-e-chave-de-visitante) |
 | `visitor_level` | `operator` | até onde vai a chave de visitante: `observer`, `operator` ou `admin` |
 | `domain` | nenhum | com domínio, a API termina TLS **na própria porta** (ACME) |
-| `mcp_on_https` | `true` | publica o MCP também em `https://<domain>/mcp`, na porta HTTPS do ingress (só esse caminho). Exige `domain`, `token` e `bind_address` público. `false` = só na porta da API |
+| `mcp_on_https` | `false` | `true` publica o MCP também em `https://<domain>/mcp`, na porta HTTPS do ingress (só esse caminho). Exige `domain`, `token` e `bind_address` público. O instalador grava `true` nas instalações novas |
 | `max_connections` | `32` | |
 
 <Aside type="caution">
