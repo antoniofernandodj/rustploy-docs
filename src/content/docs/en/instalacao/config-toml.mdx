@@ -175,6 +175,13 @@ The domain set in **Settings → Web Server** takes precedence over the file's.
 | `check_interval_hours` | `6` | how often the daemon checks on its own, so the "new version" dot lights up in open windows without anyone clicking "Check". `0`: only when asked |
 | `allow_agent_apply` | `false` | `true`: the MCP agent may request `ApplyUpdate` and `UpdateRollback`. See [the update helper](/en/operacao/seguranca-do-servidor/#the-update-helper) |
 
+### `[honeypot]` (optional)
+
+| Key | Default | |
+|---|---|---|
+| `enabled` | `false` | turns on the [trap for bots](/en/operacao/seguranca-do-servidor/#trap-for-bots-and-ai-agents) on the published sites. The installer writes `true` on new installs; updating a server does not turn it on |
+| `exclude_domains` | `[]` | domains where it stays out, for example `["app.example.com"]` |
+
 ## Environment variables
 
 They **override** the file (and the defaults):

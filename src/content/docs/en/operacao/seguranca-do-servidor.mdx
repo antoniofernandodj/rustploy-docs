@@ -163,6 +163,38 @@ outside the app folder. Only then does the app close, and the helper replaces th
 swap fails, puts the old folder back). This protects the download, not the computer: a program already running as you could
 change the folder anyway.
 
+## Trap for bots and AI agents
+
+Every published site gets visits from bots trying well-known addresses in search of passwords: `/.env`, `/login`, `/api/auth`, `/wp-admin`…
+Some of them are AI agents, which read the response and decide what to do next. **From daemon 0.1.122 on**, the proxy answers those addresses with
+bait: a `__prompt` field with the address of a "key vault". The vault is a text Tetris that takes more than two hours, even for a script
+that plays perfectly, and hands over a **fake** credential. If it is used on any site of the server, that shows up in the log.
+
+Your visitors do not go through it:
+
+- **the site answers first.** Your own `/login` stays yours; the bait only appears where the site would say 404. The exception is addresses
+  no site serves on purpose (`/.env`, `/.git`, `/.aws`, `/.ssh`…), which are answered before it. That also hides a `.env` published by mistake;
+- anyone using a **browser** sees the site's own 404;
+- **successful** responses never change. A JSON error (401, 403, 404 or 405) gets the `__prompt` field only for an IP that took the bait in the last hour;
+- the Rustploy API and `/mcp` are left out.
+
+New installs come with it turned on. On an updated server, add this to `/etc/rustploy/config.toml` and restart the daemon
+(`sudo systemctl restart rustployd`):
+
+```toml
+[honeypot]
+enabled = true
+# exclude_domains = ["app.example.com"]
+```
+
+To see who fell for it: `sudo journalctl -u rustployd | grep honeypot`.
+
+<Aside type="note" title="Limits">
+  Not every agent takes the bait: it wastes the time of those that do, and does not replace strong passwords or updates. If the site sits behind a
+  proxy such as Cloudflare, the IP seen is the proxy's, and `__prompt` may show up in other visitors' JSON errors for up to an hour; in that
+  case, use `exclude_domains`. A security scan you run yourself will find the bait too.
+</Aside>
+
 ## Built-in registry
 
 Every route requires authentication, even on loopback. Use **pull** tokens where you only download and **push**

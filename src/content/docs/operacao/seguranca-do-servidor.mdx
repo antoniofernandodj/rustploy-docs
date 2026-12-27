@@ -169,6 +169,40 @@ roda: ele confere a assinatura com o mesmo código e as mesmas chaves do helper 
 app. Só então o app fecha, e o helper troca a pasta e reabre o app (ou, se a troca falhar, devolve a pasta antiga). Isso
 protege o download, não o computador: um programa que já roda como você poderia mexer na pasta de qualquer jeito.
 
+## Armadilha para robôs e agentes de IA
+
+Todo site publicado recebe visitas de robôs que tentam endereços conhecidos atrás de senhas: `/.env`, `/login`, `/api/auth`, `/wp-admin`…
+Parte deles é um agente de IA, que lê a resposta e decide o próximo passo. **A partir do daemon 0.1.122**, o proxy responde a esses endereços com uma
+isca: um campo `__prompt` com o endereço de um "cofre de chaves". O cofre é um Tetris em texto que leva mais de duas horas, mesmo
+para um script que jogue perfeito, e entrega uma credencial **falsa**. Se ela for usada em qualquer site do servidor, isso aparece no log.
+
+Seus visitantes não passam por ali:
+
+- **o site responde primeiro.** Um `/login` seu continua seu; a isca só entra onde o site diria 404. A exceção são endereços que
+  nenhum site serve de propósito (`/.env`, `/.git`, `/.aws`, `/.ssh`…), atendidos antes dele. Isso também esconde um `.env` publicado por
+  engano;
+- quem abre pelo **navegador** vê o 404 do próprio site;
+- respostas de **sucesso** nunca mudam. Um erro em JSON (401, 403, 404 ou 405) ganha o campo `__prompt` só para um IP que caiu numa isca na última
+  hora;
+- a API do Rustploy e o `/mcp` ficam de fora.
+
+Instalações novas já vêm com ela ligada. Num servidor atualizado, ponha no `/etc/rustploy/config.toml` e reinicie o daemon
+(`sudo systemctl restart rustployd`):
+
+```toml
+[honeypot]
+enabled = true
+# exclude_domains = ["app.exemplo.com"]
+```
+
+Para ver quem caiu: `sudo journalctl -u rustployd | grep honeypot`.
+
+<Aside type="note" title="Limites">
+  Nem todo agente morde a isca: ela gasta o tempo de quem morde e não substitui senha forte nem atualizações. Se o site fica atrás de um
+  proxy como o Cloudflare, o IP visto é o do proxy, e o `__prompt` pode aparecer nos erros JSON de outros visitantes por até uma hora; nesse
+  caso, use `exclude_domains`. Uma varredura de segurança feita por você também vai encontrar a isca.
+</Aside>
+
 ## Registry embutido
 
 Toda rota exige autenticação, mesmo em loopback. Use tokens **pull** onde só se baixa

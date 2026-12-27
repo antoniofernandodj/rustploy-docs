@@ -177,6 +177,13 @@ O domínio definido em **Settings → Web Server** tem precedência sobre o do a
 | `check_interval_hours` | `6` | de quantas em quantas horas o daemon consulta sozinho, para o selo de versão nova acender nas janelas abertas sem ninguém clicar em "Verificar". `0`: só quando pedem |
 | `allow_agent_apply` | `false` | `true`: o agente MCP pode pedir `ApplyUpdate` e `UpdateRollback`. Veja [o helper de atualização](/operacao/seguranca-do-servidor/#o-helper-de-atualização) |
 
+### `[honeypot]` (opcional)
+
+| Chave | Padrão | |
+|---|---|---|
+| `enabled` | `false` | liga a [armadilha para robôs](/operacao/seguranca-do-servidor/#armadilha-para-robôs-e-agentes-de-ia) nos sites publicados. O instalador grava `true` nas instalações novas; atualizar um servidor não liga |
+| `exclude_domains` | `[]` | domínios em que ela não atua, por exemplo `["app.exemplo.com"]` |
+
 ## Variáveis de ambiente
 
 Elas **sobrescrevem** o arquivo (e os padrões):
