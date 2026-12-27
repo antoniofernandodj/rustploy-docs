@@ -64,6 +64,10 @@ visitor's IP comes in two headers with the same value: `X-Real-IP` and `X-Forwar
 **replaces** whatever the visitor sends in them, so the app can trust the value (for a per-IP rate
 limit, for example). Available from daemon **0.1.118**; before that, visitors could forge both.
 
+The protocol comes in `X-Forwarded-Proto`: `https` or `http`, again without trusting what the visitor sends. It is what the app
+uses to build links, mark cookies as `Secure` and require HTTPS. Up to daemon **0.1.122** it always came as `http`; from
+**0.1.123** on, it is correct.
+
 If there is another proxy in front of the server (a CDN, for example), the IP that arrives is that
 proxy's. This applies to domains only: a [TCP port](#host-tcp-port-databases-and-brokers) passes the
 bytes through without headers.

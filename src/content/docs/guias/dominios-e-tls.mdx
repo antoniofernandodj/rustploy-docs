@@ -68,6 +68,10 @@ acessou vem em dois cabeçalhos, com o mesmo valor: `X-Real-IP` e `X-Forwarded-F
 tentativas por IP, por exemplo). Disponível a partir do daemon **0.1.118**; antes disso, o visitante
 conseguia forjar os dois.
 
+O protocolo vem em `X-Forwarded-Proto`: `https` ou `http`, também sem confiar no que o visitante mandar. É o que o app usa
+para montar links, marcar cookies como `Secure` e exigir HTTPS. Até o daemon **0.1.122** ele vinha sempre como `http`; a partir
+do **0.1.123**, vem certo.
+
 Se houver outro proxy na frente do servidor (uma CDN, por exemplo), o IP que chega é o dele. Vale só
 para domínios: uma [porta TCP](#porta-tcp-do-host-bancos-e-brokers) repassa os bytes sem cabeçalhos.
 
