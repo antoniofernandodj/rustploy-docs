@@ -47,7 +47,7 @@ An error comes as `{"Err":{"code":"…","message":"…"}}`.
 | `Migrations` | `Vec<Migration>` |
 | `ManagedDatabases` | `Vec<ManagedDatabase>` |
 | `ConnectionInfo` | `host: String`, `internal_url: String` |
-| `DaemonSettings` | `public_base_url: String`, `acme_email: Option<String>`, `registry_domain: Option<String>` |
+| `DaemonSettings` | `public_base_url: String`, `acme_email: Option<String>`, `registry_domain: Option<String>`, `mcp_https_url: Option<String>` |
 | `SecretNames` | `Vec<String>` |
 | `SecretGenerated` | `name: String`, `created: bool`, `length: u32`, `fingerprint: String` |
 | `RemoteServers` | `Vec<RemoteServer>` |
