@@ -60,6 +60,18 @@ carrega sem reiniciar. Por isso:
 Sem marcar **TLS**, o domínio responde em HTTP pela porta do ingress (`80` por
 padrão), sem certificado. Serve para testes e redes internas.
 
+## A porta 80 ou 443 já está em uso
+
+Só um programa por vez pode usar cada porta. Se outro (um nginx instalado na máquina, por exemplo) estiver com a **80** ou
+a **443** quando o Rustploy inicia, os sites não respondem por ela. Veja quem é, no servidor:
+
+```bash
+sudo ss -ltnp '( sport = :80 or sport = :443 )'
+```
+
+Pare esse programa. A partir do daemon **0.1.124**, o Rustploy tenta de novo a cada 2 segundos e assume a porta sozinho assim
+que ela é liberada; antes disso, era preciso reiniciar o serviço (`sudo systemctl restart rustployd`).
+
 ## O IP de quem acessa
 
 O app recebe as conexões do proxy, então o endereço da conexão é sempre o do proxy. O IP de quem

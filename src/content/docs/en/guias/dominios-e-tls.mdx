@@ -57,6 +57,18 @@ Let's Encrypt in the background, using the HTTP-01 challenge, and loads it witho
 Without ticking **TLS**, the domain answers over HTTP on the ingress port (`80` by default), with no
 certificate. It suits tests and internal networks.
 
+## Port 80 or 443 is already in use
+
+Only one program at a time can use each port. If another one (an nginx installed on the machine, for example) holds **80** or
+**443** when Rustploy starts, sites do not answer on it. Find out which one, on the server:
+
+```bash
+sudo ss -ltnp '( sport = :80 or sport = :443 )'
+```
+
+Stop that program. From daemon **0.1.124** on, Rustploy tries again every 2 seconds and takes the port by itself as soon as it
+is released; before that, you had to restart the service (`sudo systemctl restart rustployd`).
+
 ## The visitor's IP
 
 The app receives its connections from the proxy, so the connection address is always the proxy's. The
