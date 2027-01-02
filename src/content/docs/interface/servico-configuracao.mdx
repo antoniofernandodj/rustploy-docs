@@ -90,7 +90,7 @@ de usar em produção.
 | Campo | O que faz |
 |---|---|
 | **REPLICAS** | quantos containers do serviço rodam. Todos recebem o mesmo nome na rede e o DNS distribui |
-| **RUN COMMAND** | sobrescreve o comando da imagem. Em branco, vale o `(padrão da imagem)`. **Run args atuais** mostra os argumentos gravados |
+| **RUN COMMAND** | sobrescreve o comando da imagem (o `CMD`; um `ENTRYPOINT` continua valendo). Escreva o programa e os argumentos numa linha, como no terminal: `/app/worker --log=debug`. Use aspas num argumento com espaços. Não passa por um shell: `$VAR` e `&&` são texto comum. Em branco, vale o `(padrão da imagem)`. A mudança vale no próximo **Deploy** |
 | **Redeployar a cada push no registry embutido** | só aparece num serviço cuja origem é uma **imagem** (Registry). Ligado, cada `docker push` da mesma imagem e tag para o [registry embutido](/interface/docker-e-registry/#push-to-deploy) redeploya o serviço sozinho. Desligado por padrão |
 
 Clique em **Save**.
